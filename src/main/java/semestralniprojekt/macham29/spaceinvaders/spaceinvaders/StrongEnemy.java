@@ -4,7 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class StrongEnemy extends Enemy{
     public StrongEnemy(int x, int y, int health) {
-        super(x, y, health);
+        super(x, y, health, EnemyType.STRONG);
     }
 
     public Projectile shoot(){return null;}

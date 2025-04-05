@@ -3,10 +3,10 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.scene.canvas.GraphicsContext;
 
 public class BasicEnemy extends Enemy{
-
-    public BasicEnemy(int x, int y, int health) {
-        super(x, y, health);
+    public BasicEnemy(int x, int y, int health, EnemyType type) {
+        super(x, y, health, EnemyType.BASIC);
     }
+
 
     public Projectile shoot(){return null;}
 

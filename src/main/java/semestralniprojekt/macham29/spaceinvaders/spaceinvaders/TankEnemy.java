@@ -4,7 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class TankEnemy extends Enemy{
     public TankEnemy(int x, int y, int health) {
-        super(x, y, health);
+        super(x, y, health, EnemyType.TANK);
     }
 
     public Projectile shoot(){return null;}
