@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>semestralniprojekt.macham29.spaceinvaders</groupId>
-    <artifactId>Space-Invaders</artifactId>
+    <groupId>cz.cvut.fel.pjv.semproj109</groupId>
+    <artifactId>semestralni-projekt-demo-110</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>Space-Invaders</name>
+    <name>semestralni-projekt-demo-110</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -56,7 +56,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                semestralniprojekt.macham29.spaceinvaders.spaceinvaders/semestralniprojekt.macham29.spaceinvaders.spaceinvaders.HelloApplication
+                                cz.cvut.fel.pjv.semestralniprojektdemo110/cz.cvut.fel.pjv.semestralniprojektdemo110.FlappyBird
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
