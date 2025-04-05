@@ -9,7 +9,7 @@ public class Game {
     private List<Enemy> enemies;
     private List<Projectile> projectiles;
     private List<Powerup> powerups;
-    private double score;
+    private double score = 0;
 
     public Game(Player player, List<Enemy> enemies, List<Projectile> projectiles, List<Powerup> powerups, double score) {
         this.player = player;
@@ -20,7 +20,7 @@ public class Game {
     }
 
     public void addScore(double points) {
-        this.score += points;
+        score += points;
     }
 
     public double getScore() {
