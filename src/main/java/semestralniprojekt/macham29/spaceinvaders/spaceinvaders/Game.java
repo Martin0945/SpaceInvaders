@@ -9,6 +9,8 @@ public class Game {
     private List<Enemy> enemies;
     private List<Projectile> projectiles;
     private List<Powerup> powerups;
+    private List<Level> levels;
+    private int currentLevelIndex;
     private double score = 0;
 
     public Game(Player player, List<Enemy> enemies, List<Projectile> projectiles, List<Powerup> powerups, double score) {
@@ -31,6 +33,13 @@ public class Game {
     }
 
     public void update() {
+    }
+
+    public void loadLevel(String fileName) {
+    }
+
+    public Level getCurrentLevel() {
+        return levels.get(currentLevelIndex);
     }
 
     public void render(GraphicsContext gc) {

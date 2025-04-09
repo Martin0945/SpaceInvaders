@@ -2,11 +2,11 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public abstract class Entities {
+public abstract class Entity {
     protected int x, y;
     protected int health;
 
-    public Entities(int x, int y, int health) {
+    public Entity(int x, int y, int health) {
         this.x = x;
         this.y = y;
         this.health = health;

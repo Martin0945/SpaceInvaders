@@ -1,6 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-public abstract class Enemy extends Entities{
+public abstract class Enemy extends Entity {
     private final EnemyType type;
 
     public Enemy(int x, int y, int health, EnemyType type) {

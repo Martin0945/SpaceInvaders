@@ -2,7 +2,7 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class Player extends Entities {
+public class Player extends Entity {
     private Inventory inventory;
 
     public Player(int x, int y) {
