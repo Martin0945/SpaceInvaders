@@ -10,5 +10,8 @@ public class BombProjectile extends Projectile {
     @Override
     public void render(GraphicsContext gc) {
     }
+
+    public void explode() {}
+
 }
 
