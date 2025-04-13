@@ -5,7 +5,7 @@ public enum ImageId {
     BASICENEMY("BasicEnemy.png", 40,32),
     STRONGENEMY("StrongEnemy.png", 40, 32),
     TANKENEMY("TankEnemy.png", 40, 32),
-    BOSS("Boss.png", 150, 60),
+    BOSS("zbleb.png", 260, 190),
     PLAYER("Player2.png", 50, 40),
     HEART("Heart.png",35,35),
     TIMESTWO("Timestwo.png",20,20),

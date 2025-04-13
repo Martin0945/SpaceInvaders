@@ -19,40 +19,28 @@ import static javafx.application.Platform.exit;
 
 
 public class SpaceInvadersUI extends Application {
-    Player player = new Player(ImageId.BACKGROUND.getWidth()/2,550);
-    Game game;
+    Player player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
+    Game game = new Game(player);
+    final double bgrWidth = ImageId.BACKGROUND.getWidth();
+    final double bgrHeight = ImageId.BACKGROUND.getHeight();
 
 
     @Override
     public void start(Stage stage) {
-        final double bgrWidth = ImageId.BACKGROUND.getWidth();
-        final double bgrHeight = ImageId.BACKGROUND.getHeight();
-        this.game = new Game(player);
-
         Canvas canvas = new Canvas(bgrWidth, bgrHeight);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         Image bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
         Image playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
         Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
+        Image bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
 
+        double bossCenterX = (bgrWidth/2 - ImageId.BOSS.getWidth()/2);
+        double bossCenterY = (bgrHeight/2 - ImageId.BOSS.getHeight()/2);
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
-                gc.clearRect(0, 0, bgrWidth, bgrHeight);
-                gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
-                gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
-
-                for(int i = 0; i < player.getHealth(); ++i){
-                    gc.drawImage(heartImage, 20 + i*6, 40, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
-                }
-
-                for(Projectile p : game.getProjectiles()){
-                    p.update();
-                    gc.setFill(Color.WHITE);
-                    gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
-                }
-                game.getProjectiles().removeIf(Projectile::isOffScrean);
+                drawImages(gc, bgrImage, playerImage, bossImage, bossCenterX, bossCenterY, heartImage);
             }
         };
 
@@ -84,6 +72,24 @@ public class SpaceInvadersUI extends Application {
         stage.setScene(scene);
         timer.start();
         stage.show();
+    }
+
+    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image bossImage, double bossCenterX, double bossCenterY, Image heartImage) {
+        gc.clearRect(0, 0, bgrWidth, bgrHeight);
+        gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
+        gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+        gc.drawImage(bossImage, bossCenterX, bossCenterY, ImageId.BOSS.getWidth(), ImageId.BOSS.getHeight());
+
+        for(int i = 0; i < player.getHealth(); ++i){
+            gc.drawImage(heartImage, 20 + i*6, 40, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+        }
+
+        for(Projectile p : game.getProjectiles()){
+            p.update();
+            gc.setFill(Color.WHITE);
+            gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
+        }
+        game.getProjectiles().removeIf(Projectile::isOffScrean);
     }
 
     public static void main(String[] args) {
