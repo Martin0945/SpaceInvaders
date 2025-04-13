@@ -12,6 +12,8 @@ public abstract class Enemy extends Entity {
         return type;
     }
 
+    public void move(){}
+
     public abstract Projectile shoot();
 
 

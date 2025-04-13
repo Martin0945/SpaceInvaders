@@ -6,10 +6,11 @@ public enum ImageId {
     STRONGENEMY("StrongEnemy.png", 40, 32),
     TANKENEMY("TankEnemy.png", 40, 32),
     BOSS("Boss.png", 150, 60),
-    PLAYER("Player.png", 60, 30),
+    PLAYER("Player2.png", 50, 40),
     HEART("Heart.png",20,20),
     TIMESTWO("Timestwo.png",20,20),
-    BOMB("Bomb.png",20,20);
+    BOMB("Bomb.png",20,20),
+    BACKGROUND("background.png",800,600);
 
     private final String fileName;
     private double width;
