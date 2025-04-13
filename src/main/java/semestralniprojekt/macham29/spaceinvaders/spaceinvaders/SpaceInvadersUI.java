@@ -13,32 +13,46 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.scene.paint.Color;
 
 import static javafx.application.Platform.exit;
 
 
 public class SpaceInvadersUI extends Application {
+    Player player = new Player(ImageId.BACKGROUND.getWidth()/2,550);
+    Game game;
 
 
     @Override
     public void start(Stage stage) {
         final double bgrWidth = ImageId.BACKGROUND.getWidth();
         final double bgrHeight = ImageId.BACKGROUND.getHeight();
-
-        Player player = new Player(bgrWidth/2,550);
-
+        this.game = new Game(player);
 
         Canvas canvas = new Canvas(bgrWidth, bgrHeight);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         Image bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
         Image playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
+        Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
+
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
                 gc.clearRect(0, 0, bgrWidth, bgrHeight);
                 gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
                 gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+
+                for(int i = 0; i < player.getHealth(); ++i){
+                    gc.drawImage(heartImage, 20 + i*6, 40, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+                }
+
+                for(Projectile p : game.getProjectiles()){
+                    p.update();
+                    gc.setFill(Color.WHITE);
+                    gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
+                }
+                game.getProjectiles().removeIf(Projectile::isOffScrean);
             }
         };
 
@@ -56,19 +70,21 @@ public class SpaceInvadersUI extends Application {
                 System.out.println("Exiting game after pressing ESCAPE");
                 exit();
             }
+            if(event.getCode() == KeyCode.SHIFT){
+                player.loseLife();
+            }
+            if(event.getCode() == KeyCode.SPACE){
+                game.getProjectiles().add(game.getPlayer().shoot());
+            }
         });
+
 
         stage.setTitle("Space Invaders");
         stage.setResizable(false);
         stage.setScene(scene);
         timer.start();
         stage.show();
-
-
-
     }
-
-
 
     public static void main(String[] args) {
         launch();

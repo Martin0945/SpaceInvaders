@@ -4,18 +4,13 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Player extends Entity {
     private Inventory inventory;
-    private double speed = 5;
+    private double speed = 20;
+    private double projectileSpeed = 8;
 
     public Player(double x, double y) {
         super(x, y, 3);
         this.inventory = new Inventory();
     }
-
-    public void spawnPlayer(){
-        x = ImageId.BACKGROUND.getWidth()/2;
-        y = 20;
-    }
-
 
     public void moveLeft() {
         if (x > 0) {
@@ -37,14 +32,17 @@ public class Player extends Entity {
         }
     }
 
+    public Projectile shoot(){
+        System.out.println("Player shot a shot at: "+getX());
+        return new Projectile(getX() + ImageId.PLAYER.getWidth()/2, getY(), projectileSpeed);
+    }
+
     @Override
     public void render(GraphicsContext gc) {
     }
 
-
-
     public void loseLife() { health--; }
-    public int getLives() { return health; }
+    public void addLife() { health++; }
 
     public void usePowerup(int index) {
         inventory.use(index, this);
@@ -52,22 +50,9 @@ public class Player extends Entity {
 
     public Inventory getInventory() { return inventory; }
 
-    public void addLife() { health++; }
-
-
-    /*
     public static void main(String[] args) {
-        Player player = new Player(0, 0);
-        player.spawnPlayer();
-        player.moveLeft();
-        player.moveRight();
-        player.moveLeft();
-        player.moveLeft();
-        player.moveLeft();
-        player.moveLeft();
-
+        Player p = new Player(ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+        p.shoot();
     }
-
-     */
 }
 

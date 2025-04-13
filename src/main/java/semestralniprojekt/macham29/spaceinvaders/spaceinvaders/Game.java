@@ -2,23 +2,20 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.scene.canvas.GraphicsContext;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
     private Player player;
     private List<Enemy> enemies;
-    private List<Projectile> projectiles;
+    private List<Projectile> projectiles = new ArrayList<>();
     private List<Powerup> powerups;
     private List<Level> levels;
     private int currentLevelIndex;
     private double score = 0;
 
-    public Game(Player player, List<Enemy> enemies, List<Projectile> projectiles, List<Powerup> powerups, double score) {
+    public Game(Player player) {
         this.player = player;
-        this.enemies = enemies;
-        this.projectiles = projectiles;
-        this.powerups = powerups;
-        this.score = score;
     }
 
     public void addScore(double points) {
@@ -46,5 +43,9 @@ public class Game {
     }
 
     public Player getPlayer() { return player; }
+
+    public List<Projectile> getProjectiles() {
+        return projectiles;
+    }
 }
 
