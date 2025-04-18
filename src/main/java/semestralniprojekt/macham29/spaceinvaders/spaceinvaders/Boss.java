@@ -15,6 +15,4 @@ public class Boss extends Enemy{
     @Override
     public void takeDamage(int dmg) {}
 
-    @Override
-    public void render(GraphicsContext gc) {}
 }

@@ -23,7 +23,7 @@ public class Projectile {
 
     public void update() {
         y -= speed;
-        System.out.println("shot is at " + getX() + " " + getY());
+        System.out.println("shot is at " + x + " " + y);
     }
 
     public double getX() { return x; }

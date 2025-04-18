@@ -6,17 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
-    private Player player;
-    private List<Enemy> enemies;
     private List<Projectile> projectiles = new ArrayList<>();
-    private List<Powerup> powerups;
-    private List<Level> levels;
-    private int currentLevelIndex;
     private double score = 0;
+    private GameState gameState = GameState.PLAYING;
 
-    public Game(Player player) {
-        this.player = player;
-    }
+    Player player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
+
 
     public void addScore(double points) {
         score += points;
@@ -35,14 +30,22 @@ public class Game {
     public void loadLevel(String fileName) {
     }
 
+    /*
     public Level getCurrentLevel() {
         return levels.get(currentLevelIndex);
     }
 
-    public void render(GraphicsContext gc) {
-    }
+     */
 
     public Player getPlayer() { return player; }
+
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    public void setGameState(GameState gameState) {
+        this.gameState = gameState;
+    }
 
     public List<Projectile> getProjectiles() {
         return projectiles;

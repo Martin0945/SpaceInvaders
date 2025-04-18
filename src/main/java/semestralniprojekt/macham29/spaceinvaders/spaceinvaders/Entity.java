@@ -12,8 +12,6 @@ public abstract class Entity {
         this.health = health;
     }
 
-    public abstract void render(GraphicsContext gc);
-
     public void takeDamage(int dmg) {
         health -= dmg;
     }

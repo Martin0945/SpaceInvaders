@@ -34,12 +34,9 @@ public class Player extends Entity {
 
     public Projectile shoot(){
         System.out.println("Player shot a shot at: "+getX());
-        return new Projectile(getX() + ImageId.PLAYER.getWidth()/2, getY(), projectileSpeed);
+        return new Projectile(x + ImageId.PLAYER.getWidth()/2, y, projectileSpeed);
     }
 
-    @Override
-    public void render(GraphicsContext gc) {
-    }
 
     public void loseLife() { health--; }
     public void addLife() { health++; }
@@ -50,9 +47,5 @@ public class Player extends Entity {
 
     public Inventory getInventory() { return inventory; }
 
-    public static void main(String[] args) {
-        Player p = new Player(ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
-        p.shoot();
-    }
 }
 

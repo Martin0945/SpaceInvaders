@@ -12,6 +12,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 
@@ -19,8 +20,9 @@ import static javafx.application.Platform.exit;
 
 
 public class SpaceInvadersUI extends Application {
-    Player player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
-    Game game = new Game(player);
+    Game game = new Game();
+    Player player = game.getPlayer();
+
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
     final double bgrHeight = ImageId.BACKGROUND.getHeight();
 
@@ -35,12 +37,18 @@ public class SpaceInvadersUI extends Application {
         Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
         Image bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
 
-        double bossCenterX = (bgrWidth/2 - ImageId.BOSS.getWidth()/2);
-        double bossCenterY = (bgrHeight/2 - ImageId.BOSS.getHeight()/2);
+
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
-                drawImages(gc, bgrImage, playerImage, bossImage, bossCenterX, bossCenterY, heartImage);
+                if(game.getGameState() != GameState.PAUSED) {
+                    drawImages(gc, bgrImage, playerImage, bossImage, heartImage);
+                }else if (game.getGameState() == GameState.PAUSED) {
+                    gc.setStroke(Color.RED);
+                    gc.setLineWidth(7);
+                    gc.strokeRect(0, 0, bgrWidth, bgrHeight);
+
+                }
             }
         };
 
@@ -48,6 +56,18 @@ public class SpaceInvadersUI extends Application {
         Scene scene = new Scene(root);
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
+            if(event.getCode() == KeyCode.P){
+                if(game.getGameState() != GameState.PAUSED) {
+                    System.out.println("Game paused");
+                    game.setGameState(GameState.PAUSED);
+                }else{
+                    game.setGameState(GameState.PLAYING);
+                    System.out.println("Game unpaused");
+                }
+            }
+            if(game.getGameState() != GameState.PLAYING){
+                return;
+            }
             if(event.getCode() == KeyCode.A){
                 player.moveLeft();
             }
@@ -58,11 +78,11 @@ public class SpaceInvadersUI extends Application {
                 System.out.println("Exiting game after pressing ESCAPE");
                 exit();
             }
-            if(event.getCode() == KeyCode.SHIFT){
+            if(event.getCode() == KeyCode.SHIFT){ //just for now, to test
                 player.loseLife();
             }
             if(event.getCode() == KeyCode.SPACE){
-                game.getProjectiles().add(game.getPlayer().shoot());
+                game.getProjectiles().add(player.shoot());
             }
         });
 
@@ -74,11 +94,10 @@ public class SpaceInvadersUI extends Application {
         stage.show();
     }
 
-    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image bossImage, double bossCenterX, double bossCenterY, Image heartImage) {
+    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image bossImage, Image heartImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
         gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
-        gc.drawImage(bossImage, bossCenterX, bossCenterY, ImageId.BOSS.getWidth(), ImageId.BOSS.getHeight());
 
         for(int i = 0; i < player.getHealth(); ++i){
             gc.drawImage(heartImage, 20 + i*6, 40, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
