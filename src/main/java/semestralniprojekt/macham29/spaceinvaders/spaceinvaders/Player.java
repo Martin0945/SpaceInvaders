@@ -2,7 +2,12 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.scene.canvas.GraphicsContext;
 
+import java.util.logging.Logger;
+
 public class Player extends Entity {
+    private static final Logger logger = Logger.getLogger(Player.class.getName());
+
+
     private Inventory inventory;
     private double speed = 20;
     private double projectileSpeed = 8;
@@ -15,25 +20,26 @@ public class Player extends Entity {
     public void moveLeft() {
         if (x > 0) {
             x-=speed;
-            System.out.println("Player positon after moving left: "+getX());
+            logger.fine("Moving left to " + x);
         }
         else {
-            System.out.println("Player is at the left border: " + getX());
+            logger.info("Player is trying to move out of bounds "+x);
         }
     }
 
     public void moveRight() {
         if (x < ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth()) {
             x+=speed;
-            System.out.println("Player positon after moving right: "+getX());
+            logger.fine("Moving right to " + x);
+
         }
         else {
-            System.out.println("Player is at the right border: " + getX());
+            logger.info("Player is trying to move out of bounds "+x);
         }
     }
 
     public Projectile shoot(){
-        System.out.println("Player shot a shot at: "+getX());
+        logger.fine("Player shot a shot at " + x + " " + y);
         return new Projectile(x + ImageId.PLAYER.getWidth()/2, y, projectileSpeed);
     }
 

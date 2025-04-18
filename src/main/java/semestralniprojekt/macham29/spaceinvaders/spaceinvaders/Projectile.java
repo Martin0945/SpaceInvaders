@@ -2,7 +2,11 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.scene.canvas.GraphicsContext;
 
+import java.util.logging.Logger;
+
 public class Projectile {
+    private static final Logger logger = Logger.getLogger(Player.class.getName());
+
     private double x, y;
     private double speed;
     private double width = 5;
@@ -23,7 +27,10 @@ public class Projectile {
 
     public void update() {
         y -= speed;
-        System.out.println("shot is at " + x + " " + y);
+        logger.fine("Projectile is at " + x + " " + y);
+        if(y<-5){
+            logger.warning("Projectile is out of bounds at " + x + " " + y);
+        }
     }
 
     public double getX() { return x; }

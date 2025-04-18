@@ -16,12 +16,16 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 
+import java.util.logging.Logger;
+
 import static javafx.application.Platform.exit;
 
 
 public class SpaceInvadersUI extends Application {
+    private static final Logger logger = Logger.getLogger(Player.class.getName());
+
     Game game = new Game();
-    Player player = game.getPlayer();
+    Player player;
 
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
     final double bgrHeight = ImageId.BACKGROUND.getHeight();
@@ -37,7 +41,8 @@ public class SpaceInvadersUI extends Application {
         Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
         Image bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
 
-
+        game.start();
+        player = game.getPlayer();
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
@@ -58,11 +63,11 @@ public class SpaceInvadersUI extends Application {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
             if(event.getCode() == KeyCode.P){
                 if(game.getGameState() != GameState.PAUSED) {
-                    System.out.println("Game paused");
+                    logger.info("Game is paused");
                     game.setGameState(GameState.PAUSED);
                 }else{
                     game.setGameState(GameState.PLAYING);
-                    System.out.println("Game unpaused");
+                    logger.info("Game is unpaused");
                 }
             }
             if(game.getGameState() != GameState.PLAYING){
@@ -75,7 +80,7 @@ public class SpaceInvadersUI extends Application {
                 player.moveRight();
             }
             if(event.getCode() == KeyCode.ESCAPE){
-                System.out.println("Exiting game after pressing ESCAPE");
+                logger.info("Game exited after pressing ESCAPE");
                 exit();
             }
             if(event.getCode() == KeyCode.SHIFT){ //just for now, to test
@@ -100,7 +105,7 @@ public class SpaceInvadersUI extends Application {
         gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
 
         for(int i = 0; i < player.getHealth(); ++i){
-            gc.drawImage(heartImage, 20 + i*6, 40, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+            gc.drawImage(heartImage, 20 + i*6, 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
         for(Projectile p : game.getProjectiles()){

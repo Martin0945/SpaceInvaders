@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Game {
-    private List<Projectile> projectiles = new ArrayList<>();
-    private double score = 0;
-    private GameState gameState = GameState.PLAYING;
+    private List<Projectile> projectiles;
+    private double score;
+    private GameState gameState;
+    Player player;
 
-    Player player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
 
 
     public void addScore(double points) {
@@ -22,6 +22,10 @@ public class Game {
     }
 
     public void start() {
+        player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
+        gameState = GameState.PLAYING;
+        projectiles = new ArrayList<>();
+        score = 0;
     }
 
     public void update() {
