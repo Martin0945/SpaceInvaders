@@ -3,7 +3,8 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 public abstract class Enemy extends Entity {
     private final EnemyType type;
 
-    public Enemy(int x, int y, int health, EnemyType type) {
+
+    public Enemy(double x, double y, int health, EnemyType type) {
         super(x, y, health);
         this.type = type;
     }
@@ -12,10 +13,14 @@ public abstract class Enemy extends Entity {
         return type;
     }
 
+    public abstract ImageId getImageId();
+
+
+
     public void move(){}
 
-    public abstract Projectile shoot();
-
-
+    public Projectile shoot(){
+        return null;
+    }
 
 }

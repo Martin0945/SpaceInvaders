@@ -6,13 +6,9 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 
@@ -39,7 +35,11 @@ public class SpaceInvadersUI extends Application {
         Image bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
         Image playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
         Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
+        Image basicImg = new Image(getClass().getResourceAsStream("/"+ImageId.BASICENEMY.getFileName()));
+        Image strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
+        Image tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
         Image bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
+
 
         game.start();
         player = game.getPlayer();
@@ -47,12 +47,12 @@ public class SpaceInvadersUI extends Application {
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
                 if(game.getGameState() != GameState.PAUSED) {
-                    drawImages(gc, bgrImage, playerImage, bossImage, heartImage);
+                    drawImages(gc, bgrImage, playerImage, heartImage, basicImg);
+
                 }else if (game.getGameState() == GameState.PAUSED) {
                     gc.setStroke(Color.RED);
                     gc.setLineWidth(7);
                     gc.strokeRect(0, 0, bgrWidth, bgrHeight);
-
                 }
             }
         };
@@ -99,7 +99,7 @@ public class SpaceInvadersUI extends Application {
         stage.show();
     }
 
-    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image bossImage, Image heartImage) {
+    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage, Image basicImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
         gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
@@ -114,6 +114,13 @@ public class SpaceInvadersUI extends Application {
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
         }
         game.getProjectiles().removeIf(Projectile::isOffScrean);
+
+        for(Enemy e : game.getEnemies()){
+            String enemyType = e.getType().toString();
+            if(enemyType.equals("BASIC")){
+                gc.drawImage(basicImage, e.getX(), e.getY(), e.getImageId().getWidth(), e.getImageId().getHeight());
+            }else if(...)
+        }
     }
 
     public static void main(String[] args) {

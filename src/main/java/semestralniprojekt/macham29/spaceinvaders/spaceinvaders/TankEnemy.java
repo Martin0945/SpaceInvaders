@@ -15,4 +15,8 @@ public class TankEnemy extends Enemy{
     @Override
     public void takeDamage(int dmg) {}
 
+    @Override
+    public ImageId getImageId() {
+        return ImageId.TANKENEMY;
+    }
 }

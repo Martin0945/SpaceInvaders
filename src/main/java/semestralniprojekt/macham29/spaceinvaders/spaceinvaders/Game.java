@@ -11,6 +11,9 @@ public class Game {
     private GameState gameState;
     Player player;
 
+    private List<Enemy> enemies;
+    private int basEneCount = 15;
+
 
 
     public void addScore(double points) {
@@ -26,6 +29,7 @@ public class Game {
         gameState = GameState.PLAYING;
         projectiles = new ArrayList<>();
         score = 0;
+        spawnEnemies(basEneCount);
     }
 
     public void update() {
@@ -41,6 +45,19 @@ public class Game {
 
      */
 
+    public void spawnEnemies(int count) {
+        enemies = new ArrayList<>();
+        int offset = 0;
+        for (int i = 0; i < count; i++) {
+            if(i < 10){
+                enemies.add(new BasicEnemy(100+i*(ImageId.BASICENEMY.getWidth()+10),100,1));
+            }else{
+                enemies.add(new BasicEnemy(100+offset*(ImageId.BASICENEMY.getWidth()+10),120+ImageId.BASICENEMY.getHeight(),1));
+                offset++;
+            }
+        }
+    }
+
     public Player getPlayer() { return player; }
 
     public GameState getGameState() {
@@ -53,6 +70,10 @@ public class Game {
 
     public List<Projectile> getProjectiles() {
         return projectiles;
+    }
+
+    public List<Enemy> getEnemies() {
+        return enemies;
     }
 }
 

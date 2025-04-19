@@ -7,9 +7,6 @@ public class BombProjectile extends Projectile {
         super(x, y, speed);
     }
 
-    @Override
-    public void render(GraphicsContext gc) {
-    }
 
     public void explode() {}
 

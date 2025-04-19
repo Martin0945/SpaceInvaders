@@ -1,20 +1,12 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.scene.canvas.GraphicsContext;
-
 public class BasicEnemy extends Enemy{
-    public BasicEnemy(int x, int y, int health, EnemyType type) {
+    public BasicEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.BASIC);
     }
 
-
-    public Projectile shoot(){return null;}
-
     @Override
-    public void move() {}
-
-    @Override
-    public void takeDamage(int dmg) {}
-
-
+    public ImageId getImageId() {
+        return ImageId.BASICENEMY;
+    }
 }

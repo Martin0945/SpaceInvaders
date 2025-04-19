@@ -1,7 +1,5 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.scene.canvas.GraphicsContext;
-
 import java.util.logging.Logger;
 
 public class Projectile {
@@ -16,9 +14,6 @@ public class Projectile {
         this.x = x;
         this.y = y;
         this.speed = speed;
-    }
-
-    public void render(GraphicsContext gc) {
     }
 
     public boolean isOffScrean(){
