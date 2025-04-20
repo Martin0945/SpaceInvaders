@@ -12,6 +12,8 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.logging.Logger;
 
 import static javafx.application.Platform.exit;
@@ -26,20 +28,24 @@ public class SpaceInvadersUI extends Application {
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
     final double bgrHeight = ImageId.BACKGROUND.getHeight();
 
+    Image bgrImage;
+    Image playerImage;
+    Image heartImage;
+    Image basicImg;
+    Image strongImg;
+    Image tankImg;
+    Image bossImage;
+
+    Map<EnemyType, Image> enemyImages = new HashMap<>();
+
+
 
     @Override
     public void start(Stage stage) {
         Canvas canvas = new Canvas(bgrWidth, bgrHeight);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        Image bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
-        Image playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
-        Image heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
-        Image basicImg = new Image(getClass().getResourceAsStream("/"+ImageId.BASICENEMY.getFileName()));
-        Image strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
-        Image tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
-        Image bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
-
+        loadImages();
 
         game.start();
         player = game.getPlayer();
@@ -108,22 +114,47 @@ public class SpaceInvadersUI extends Application {
             gc.drawImage(heartImage, 20 + i*6, 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
+        drawProjectiles(gc);
+        game.getProjectiles().removeIf(Projectile::isOffScrean);
+
+        drawEnemies(gc);
+
+    }
+
+    public void loadImages(){
+        bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
+        playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
+        heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
+        basicImg = new Image(getClass().getResourceAsStream("/"+ImageId.BASICENEMY.getFileName()));
+        strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
+        tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
+        bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
+
+        enemyImages.put(EnemyType.BASIC, basicImg);
+        enemyImages.put(EnemyType.STRONG, strongImg);
+        enemyImages.put(EnemyType.TANK, tankImg);
+        enemyImages.put(EnemyType.BOSS, bossImage);
+    }
+
+    public void drawProjectiles(GraphicsContext gc){
         for(Projectile p : game.getProjectiles()){
             p.update();
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
-        }
-        game.getProjectiles().removeIf(Projectile::isOffScrean);
 
+        }
+    }
+
+    public void drawEnemies(GraphicsContext gc){
         for(Enemy e : game.getEnemies()){
-            String enemyType = e.getType().toString();
-            if(enemyType.equals("BASIC")){
-                gc.drawImage(basicImage, e.getX(), e.getY(), e.getImageId().getWidth(), e.getImageId().getHeight());
-            }else if(...)
+            Image enemyImage = enemyImages.get(e.getType());
+            gc.drawImage(enemyImage, e.getX(), e.getY(), e.getImageId().getWidth(), e.getImageId().getHeight());
+
         }
     }
 
     public static void main(String[] args) {
         launch();
     }
+
 }

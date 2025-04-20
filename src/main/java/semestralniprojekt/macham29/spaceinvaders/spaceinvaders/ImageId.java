@@ -3,9 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 public enum ImageId {
 
     BASICENEMY("ufo.png", 50,42),
-    STRONGENEMY("StrongEnemy.png", 40, 32),
-    TANKENEMY("TankEnemy.png", 40, 32),
-    BOSS("zbleb.png", 260, 190),
+    STRONGENEMY("enemy.png", 50, 42),
+    TANKENEMY("tankenemy.png", 50, 42),
+    BOSS("boss.png", 260, 190),
     PLAYER("player3.png", 50, 40),
     HEART("Heart.png",35,35),
     TIMESTWO("Timestwo.png",20,20),

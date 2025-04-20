@@ -3,7 +3,7 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.scene.canvas.GraphicsContext;
 
 public class StrongEnemy extends Enemy{
-    public StrongEnemy(int x, int y, int health) {
+    public StrongEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.STRONG);
     }
 
