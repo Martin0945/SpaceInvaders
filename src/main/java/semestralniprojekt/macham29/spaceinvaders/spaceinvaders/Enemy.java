@@ -16,8 +16,7 @@ public abstract class Enemy extends Entity {
     public abstract ImageId getImageId();
 
 
-
-    public void move(){}
+    public abstract void move(double enemyMoveSpeed, boolean movingRight);
 
     public Projectile shoot(){
         return null;

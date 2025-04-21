@@ -54,6 +54,7 @@ public class SpaceInvadersUI extends Application {
             public void handle(long now) {
                 if(game.getGameState() != GameState.PAUSED) {
                     drawImages(gc, bgrImage, playerImage, heartImage, basicImg);
+                    game.update();
 
                 }else if (game.getGameState() == GameState.PAUSED) {
                     gc.setStroke(Color.RED);

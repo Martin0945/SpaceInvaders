@@ -11,8 +11,13 @@ public class Game {
 
     private List<Enemy> enemies;
     private int basicCount = 15;
-    private int strongCount = 17;
+    private int strongCount = 8;
     private int tankCount = 12;
+    private double enemyMoveSpeed = 1;
+    private boolean movingRightB = false;
+    private boolean movingRightS = true;
+    private boolean movingRightT = false;
+
 
 
 
@@ -33,6 +38,8 @@ public class Game {
     }
 
     public void update() {
+        moveEnemies();
+
     }
 
     public void loadLevel(String fileName) {
@@ -76,6 +83,51 @@ public class Game {
             }
         }
 
+    }
+
+    private void moveEnemies() {
+        List <Enemy> basicEnemies = enemies.stream().filter(e-> e.getType() == EnemyType.BASIC).toList();
+        List <Enemy> strongEnemies = enemies.stream().filter(e-> e.getType() == EnemyType.STRONG).toList();
+        List <Enemy> tankEnemies = enemies.stream().filter(e-> e.getType() == EnemyType.TANK).toList();
+
+        double rightBorderB = ImageId.BACKGROUND.getWidth() - ImageId.BASICENEMY.getWidth();
+        double rightBorderS = ImageId.BACKGROUND.getWidth() - ImageId.STRONGENEMY.getWidth();
+        double rightBorderT = ImageId.BACKGROUND.getWidth() - ImageId.TANKENEMY.getWidth();
+
+
+        //Basic enemy movement
+        double minXB = basicEnemies.stream().mapToDouble(Enemy::getX).min().orElse(0);
+        double maxXB = basicEnemies.stream().mapToDouble(Enemy::getX).max().orElse(0);
+
+        if (minXB <= 0) movingRightB = true;
+        else if(maxXB >= rightBorderB) movingRightB = false;
+
+        for(Enemy e: basicEnemies){
+            e.move(enemyMoveSpeed, movingRightB);
+        }
+
+        //Strong enemy movement
+        double minXS = strongEnemies.stream().mapToDouble(Enemy::getX).min().orElse(0);
+        double maxXS = strongEnemies.stream().mapToDouble(Enemy::getX).max().orElse(0);
+
+        if (minXS <= 0) movingRightS = true;
+        else if(maxXS >= rightBorderS) movingRightS = false;
+
+        for(Enemy e: strongEnemies){
+            e.move(enemyMoveSpeed, movingRightS);
+        }
+
+        //Tank enemy movement
+        //Basic enemy movement
+        double minXT = tankEnemies.stream().mapToDouble(Enemy::getX).min().orElse(0);
+        double maxXT = tankEnemies.stream().mapToDouble(Enemy::getX).max().orElse(0);
+
+        if (minXT <= 0) movingRightT = true;
+        else if(maxXT >= rightBorderT) movingRightT = false;
+
+        for(Enemy e: tankEnemies){
+            e.move(enemyMoveSpeed, movingRightT);
+        }
     }
 
     public Player getPlayer() { return player; }
