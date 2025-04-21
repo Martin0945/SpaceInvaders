@@ -41,6 +41,9 @@ public class Game {
     public void update() {
         moveEnemies();
         checkCollisions();
+        if(isWon()){
+            setGameState(GameState.WON);
+        }
     }
 
     private void spawnEnemies() {
@@ -139,6 +142,14 @@ public class Game {
         }
         projectiles.removeAll(projToRemove);
         enemies.removeAll(eneToRemove);
+    }
+
+    private boolean isWon(){
+        if(player.getHealth() > 0 && enemies.isEmpty()){
+            return true;
+        }else{
+            return false;
+        }
     }
 
     public Player getPlayer() { return player; }

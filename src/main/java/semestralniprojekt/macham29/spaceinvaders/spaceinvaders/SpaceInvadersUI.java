@@ -35,6 +35,7 @@ public class SpaceInvadersUI extends Application {
     Image strongImg;
     Image tankImg;
     Image bossImage;
+    Image winScreen;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -52,7 +53,7 @@ public class SpaceInvadersUI extends Application {
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
-                if(game.getGameState() != GameState.PAUSED) {
+                if(game.getGameState() == GameState.PLAYING) {
                     drawImages(gc, bgrImage, playerImage, heartImage, basicImg);
                     game.update();
 
@@ -60,6 +61,10 @@ public class SpaceInvadersUI extends Application {
                     gc.setStroke(Color.RED);
                     gc.setLineWidth(7);
                     gc.strokeRect(0, 0, bgrWidth, bgrHeight);
+
+                }else if(game.getGameState() == GameState.WON){
+                    gc.drawImage(winScreen, 0, 0, bgrWidth, bgrHeight);
+                    logger.info("Game won");
                 }
             }
         };
@@ -68,6 +73,11 @@ public class SpaceInvadersUI extends Application {
         Scene scene = new Scene(root);
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
+            if(event.getCode() == KeyCode.ESCAPE){
+                logger.info("Game exited after pressing ESCAPE");
+                exit();
+            }
+
             if(event.getCode() == KeyCode.P){
                 if(game.getGameState() != GameState.PAUSED) {
                     logger.info("Game is paused");
@@ -85,10 +95,6 @@ public class SpaceInvadersUI extends Application {
             }
             if(event.getCode() == KeyCode.D){
                 player.moveRight();
-            }
-            if(event.getCode() == KeyCode.ESCAPE){
-                logger.info("Game exited after pressing ESCAPE");
-                exit();
             }
             if(event.getCode() == KeyCode.SHIFT){ //just for now, to test
                 player.loseLife();
@@ -130,6 +136,7 @@ public class SpaceInvadersUI extends Application {
         strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
         tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
         bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
+        winScreen = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);
