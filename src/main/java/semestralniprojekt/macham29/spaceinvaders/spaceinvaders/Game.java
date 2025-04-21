@@ -1,5 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,8 +12,8 @@ public class Game {
 
     private List<Enemy> enemies;
     private int basicCount = 15;
-    private int strongCount = 8;
-    private int tankCount = 12;
+    private int strongCount = 11;
+    private int tankCount = 8;
     private double enemyMoveSpeed = 1;
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -39,20 +40,10 @@ public class Game {
 
     public void update() {
         moveEnemies();
-
+        checkCollisions();
     }
 
-    public void loadLevel(String fileName) {
-    }
-
-    /*
-    public Level getCurrentLevel() {
-        return levels.get(currentLevelIndex);
-    }
-
-     */
-
-    public void spawnEnemies() {
+    private void spawnEnemies() {
         enemies = new ArrayList<>();
         int offset = 0;
 
@@ -82,7 +73,6 @@ public class Game {
                 offset++;
             }
         }
-
     }
 
     private void moveEnemies() {
@@ -118,7 +108,6 @@ public class Game {
         }
 
         //Tank enemy movement
-        //Basic enemy movement
         double minXT = tankEnemies.stream().mapToDouble(Enemy::getX).min().orElse(0);
         double maxXT = tankEnemies.stream().mapToDouble(Enemy::getX).max().orElse(0);
 
@@ -128,6 +117,28 @@ public class Game {
         for(Enemy e: tankEnemies){
             e.move(enemyMoveSpeed, movingRightT);
         }
+    }
+
+    private void checkCollisions(){
+        List <Projectile> projToRemove = new ArrayList<>();
+        List <Enemy> eneToRemove = new ArrayList<>();
+
+        for(Projectile p : projectiles){
+            for(Enemy e : enemies){
+                if (p.getBoundingBox().intersects(e.getBoundingBox())){
+                    e.takeDamage(1);
+                    projToRemove.add(p);
+
+                    if(e.getHealth() <= 0){
+                        eneToRemove.add(e);
+                    }
+
+                    break;
+                }
+            }
+        }
+        projectiles.removeAll(projToRemove);
+        enemies.removeAll(eneToRemove);
     }
 
     public Player getPlayer() { return player; }

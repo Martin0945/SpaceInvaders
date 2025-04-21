@@ -1,5 +1,7 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.BoundingBox;
+
 public class BasicEnemy extends Enemy {
     //private boolean movingRight = false;
 
@@ -20,6 +22,11 @@ public class BasicEnemy extends Enemy {
         } else {
             x += moveSpeed;
         }
+    }
+
+    @Override
+    public BoundingBox getBoundingBox() {
+        return new BoundingBox(x, y, ImageId.BASICENEMY.getWidth(), ImageId.BASICENEMY.getHeight());
     }
 }
 

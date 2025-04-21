@@ -1,5 +1,7 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.BoundingBox;
+
 public abstract class Enemy extends Entity {
     private final EnemyType type;
 
@@ -21,5 +23,7 @@ public abstract class Enemy extends Entity {
     public Projectile shoot(){
         return null;
     }
+
+    public abstract BoundingBox getBoundingBox();
 
 }

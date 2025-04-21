@@ -1,6 +1,7 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import java.util.logging.Logger;
+import javafx.geometry.BoundingBox;
 
 public class Projectile {
     private static final Logger logger = Logger.getLogger(Player.class.getName());
@@ -37,6 +38,10 @@ public class Projectile {
 
     public double getHeight() {
         return height;
+    }
+
+    public BoundingBox getBoundingBox() {
+        return new BoundingBox(x, y, width, height);
     }
 }
 

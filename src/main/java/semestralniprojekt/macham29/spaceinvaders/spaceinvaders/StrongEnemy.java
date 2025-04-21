@@ -1,5 +1,7 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.BoundingBox;
+
 public class StrongEnemy extends Enemy{
     public StrongEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.STRONG);
@@ -17,10 +19,12 @@ public class StrongEnemy extends Enemy{
     }
 
     @Override
-    public void takeDamage(int dmg) {}
-
-    @Override
     public ImageId getImageId() {
         return ImageId.STRONGENEMY;
+    }
+
+    @Override
+    public BoundingBox getBoundingBox() {
+        return new BoundingBox(x, y, ImageId.STRONGENEMY.getWidth(), ImageId.STRONGENEMY.getHeight());
     }
 }
