@@ -141,6 +141,8 @@ public class Game {
                         eneToRemove.add(e);
                     }
 
+                    logger.fine("Removed " + projToRemove.size() + " projectiles and "
+                            + eneToRemove.size() + " enemies");
                     break;
                 }
             }

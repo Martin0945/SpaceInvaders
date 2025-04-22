@@ -161,7 +161,10 @@ public class SpaceInvadersUI extends Application {
     }
 
     public static void main(String[] args) {
+        boolean enableLogs = false;
+
+        LogConfig.configureLogging(enableLogs);
+
         launch();
     }
-
 }

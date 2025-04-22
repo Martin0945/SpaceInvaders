@@ -45,7 +45,11 @@ public class Player extends Entity {
 
 
     public void loseLife() { health--; }
-    public void addLife() { health++; }
+
+    public void addLife() {
+        logger.fine("Adding life to player");
+        health++;
+    }
 
     public void usePowerup(int index) {
         inventory.use(index, this);
