@@ -3,8 +3,12 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class Game {
+    private static final Logger logger = Logger.getLogger(Game.class.getName());
+
+
     private List<Projectile> projectiles;
     private double score;
     private GameState gameState;
@@ -43,6 +47,7 @@ public class Game {
         checkCollisions();
         if(isWon()){
             setGameState(GameState.WON);
+            logger.info("Game won");
         }
     }
 
@@ -70,9 +75,9 @@ public class Game {
         offset=0;
         for (int i = 0; i < tankCount; i++) {
             if(i < 10){
-                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),1));
+                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),3));
             }else if (i < 20){
-                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),1));
+                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),3));
                 offset++;
             }
         }

@@ -18,7 +18,7 @@ public class Player extends Entity {
     }
 
     public void moveLeft() {
-        if (x > 0) {
+        if (x-speed > 0) {
             x-=speed;
             logger.fine("Moving left to " + x);
         }
@@ -28,7 +28,7 @@ public class Player extends Entity {
     }
 
     public void moveRight() {
-        if (x < ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth()) {
+        if (x + speed < ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth()) {
             x+=speed;
             logger.fine("Moving right to " + x);
 

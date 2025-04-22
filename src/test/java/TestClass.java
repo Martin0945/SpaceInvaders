@@ -2,10 +2,7 @@ import javafx.geometry.BoundingBox;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.BasicEnemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Enemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Player;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Projectile;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.*;
 
 public class TestClass {
 
@@ -33,8 +30,45 @@ public class TestClass {
 
     @Test
     void playerOutOfBoundsLeft() {
-        Player player = new Player(0,0);
+        Player player = new Player(2,0);
         player.moveLeft();
-        assertTrue(player.getX() == 0, "Player shouldn't be out of bounds");
+
+        assertTrue(player.getX() >= 0, "Player shouldn't be out of bounds, his position: " + player.getX());
     }
+
+    @Test
+    void playerOutOfBoundsRight() {
+        Player player = new Player(748,0);
+        player.moveRight();
+
+        assertTrue(player.getX() <= ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth(),
+                "Player shouldn't be out of bounds, his position: " + player.getX());
+    }
+
+    @Test
+    void enemyLoosesLife() {
+        int health = 1;
+        int damage = 1;
+        Enemy enemy = new BasicEnemy(10,10,health);
+        enemy.takeDamage(damage);
+        assertTrue(enemy.getHealth() == health-damage,
+                "Enemy should have "+(health-damage)+" lives left but has "+health+" lives");
+    }
+
+    @Test
+    void projectileLeavesScreen() {
+        Projectile p = new Projectile(100, -1, 5);
+        assertTrue(p.isOffScrean(),
+                "Projectile should be off screen when y < 0, position is "+p.getY());
+    }
+
+    @Test
+    void projectileMovesUpward() {
+        Projectile p = new Projectile(100, 100, 5);
+        p.update();
+
+        assertTrue(p.getY() < 100,
+                "Projectile should move upward, initial position: "+ 100+" position now is "+p.getY());
+    }
+
 }

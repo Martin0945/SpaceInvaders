@@ -64,7 +64,6 @@ public class SpaceInvadersUI extends Application {
 
                 }else if(game.getGameState() == GameState.WON){
                     gc.drawImage(winScreen, 0, 0, bgrWidth, bgrHeight);
-                    logger.info("Game won");
                 }
             }
         };
