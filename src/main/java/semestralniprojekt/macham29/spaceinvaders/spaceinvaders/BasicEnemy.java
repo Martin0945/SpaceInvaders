@@ -9,7 +9,7 @@ public class BasicEnemy extends Enemy {
 
     public BasicEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.BASIC);
-
+        this.lastShotTime = System.currentTimeMillis() - (long)(Math.random()*shotInterval);
     }
 
     @Override

@@ -36,6 +36,7 @@ public class SpaceInvadersUI extends Application {
     Image tankImg;
     Image bossImage;
     Image winScreen;
+    Image loseScreen;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -64,6 +65,8 @@ public class SpaceInvadersUI extends Application {
 
                 }else if(game.getGameState() == GameState.WON){
                     gc.drawImage(winScreen, 0, 0, bgrWidth, bgrHeight);
+                }else if(game.getGameState() == GameState.LOST){
+                    gc.drawImage(loseScreen, 0, 0, bgrWidth, bgrHeight);
                 }
             }
         };
@@ -138,6 +141,7 @@ public class SpaceInvadersUI extends Application {
         tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
         bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
         winScreen = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
+        loseScreen = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);

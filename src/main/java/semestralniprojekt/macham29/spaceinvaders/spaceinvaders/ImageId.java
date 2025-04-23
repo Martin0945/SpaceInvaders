@@ -11,7 +11,8 @@ public enum ImageId {
     TIMESTWO("Timestwo.png",20,20),
     BOMB("Bomb.png",20,20),
     BACKGROUND("background.png",800,600),
-    WINSCREEN("Winscreen.png",800,600);
+    WINSCREEN("Winscreen.png",800,600),
+    LOSESCREEN("losescreen.png",800,600);
 
     private final String fileName;
     private double width;

@@ -27,17 +27,5 @@ public abstract class Enemy extends Entity {
         return null;
     }
 
-    public abstract BoundingBox getBoundingBox();
 
-    public long getLastShotTime() {
-        return lastShotTime;
-    }
-
-    public long getShotInterval() {
-        return shotInterval;
-    }
-
-    public void setLastShotTime(long lastShotTime) {
-        this.lastShotTime = lastShotTime;
-    }
 }

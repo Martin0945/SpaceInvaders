@@ -16,23 +16,12 @@ public class Game {
 
     private List<Enemy> enemies;
     private int basicCount = 15;
-    private int strongCount = 0;
-    private int tankCount = 0;
+    private int strongCount = 5;
+    private int tankCount = 3;
     private double enemyMoveSpeed = 1;
     private boolean movingRightB = false;
     private boolean movingRightS = true;
     private boolean movingRightT = false;
-
-
-
-
-    public void addScore(double points) {
-        score += points;
-    }
-
-    public double getScore() {
-        return score;
-    }
 
     public void start() {
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
@@ -45,11 +34,16 @@ public class Game {
 
     public void update() {
         moveEnemies();
-        checkCollisions();
+        checkEnemyCollisions();
         enemiesShoot();
+        checkPlayerCollisions();
         if(isWon()){
             setGameState(GameState.WON);
             logger.info("Game won");
+        }
+        if(isLost()){
+            setGameState(GameState.LOST);
+            logger.info("Game lost");
         }
     }
 
@@ -129,7 +123,7 @@ public class Game {
         }
     }
 
-    private void checkCollisions(){
+    private void checkEnemyCollisions(){
         List <Projectile> projToRemove = new ArrayList<>();
         List <Enemy> eneToRemove = new ArrayList<>();
 
@@ -154,8 +148,6 @@ public class Game {
     }
 
     private void enemiesShoot(){
-        long now = System.currentTimeMillis();
-
         for(Enemy e: enemies){
             Projectile p = e.shoot();
             if(p != null){
@@ -164,12 +156,37 @@ public class Game {
         }
     }
 
+    private void checkPlayerCollisions(){
+        List <Projectile> projToRemove = new ArrayList<>();
+        //List <Enemy> eneToRemove = new ArrayList<>();
+
+        for(Projectile p : enemyProjectiles){
+            if (p.getBoundingBox().intersects(player.getBoundingBox())){
+                projToRemove.add(p);
+                logger.fine("Removed " + projToRemove.size() + " enemyProjectiles and players health");
+                break;
+            }
+        }
+
+        if(!projToRemove.isEmpty()){
+            player.takeDamage(1);
+        }
+        enemyProjectiles.removeAll(projToRemove);
+    }
+
     private boolean isWon(){
         if(player.getHealth() > 0 && enemies.isEmpty()){
             return true;
         }else{
             return false;
         }
+    }
+
+    private boolean isLost(){
+        if(player.getHealth() <= 0){
+            return true;
+        }
+        return false;
     }
 
     public Player getPlayer() { return player; }

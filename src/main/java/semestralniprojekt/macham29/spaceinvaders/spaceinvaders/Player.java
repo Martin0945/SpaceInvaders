@@ -1,5 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 
 import java.util.logging.Logger;
@@ -57,5 +58,9 @@ public class Player extends Entity {
 
     public Inventory getInventory() { return inventory; }
 
+    @Override
+    public BoundingBox getBoundingBox() {
+        return new BoundingBox(x, y, ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+    }
 }
 

@@ -9,6 +9,8 @@ public class StrongEnemy extends Enemy{
 
     public StrongEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.STRONG);
+        this.lastShotTime = System.currentTimeMillis() - (long)(Math.random()*shotInterval);
+
     }
 
     @Override
@@ -27,7 +29,13 @@ public class StrongEnemy extends Enemy{
 
     @Override
     public Projectile shoot() {
-        return new Projectile(x,y,projectileSpeed);
+        long now = System.currentTimeMillis();
+        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
+            lastShotTime = now;
+            return new Projectile(x+ImageId.BASICENEMY.getWidth()/2,
+                    y+ImageId.BASICENEMY.getHeight(),projectileSpeed);        }
+        return null;
+
     }
 
     @Override
