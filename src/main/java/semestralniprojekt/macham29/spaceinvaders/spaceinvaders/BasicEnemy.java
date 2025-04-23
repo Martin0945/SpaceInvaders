@@ -3,7 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.geometry.BoundingBox;
 
 public class BasicEnemy extends Enemy {
-    //private boolean movingRight = false;
+    private double projectileSpeed = 5;
+    private long lastShotTime = 0;
+    private long shotInterval = 2000;
 
     public BasicEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.BASIC);
@@ -22,6 +24,17 @@ public class BasicEnemy extends Enemy {
         } else {
             x += moveSpeed;
         }
+    }
+
+    @Override
+    public Projectile shoot() {
+        long now = System.currentTimeMillis();
+        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
+            lastShotTime = now;
+            return new Projectile(x+ImageId.BASICENEMY.getWidth()/2,
+                    y+ImageId.BASICENEMY.getHeight(),projectileSpeed);        }
+        return null;
+
     }
 
     @Override

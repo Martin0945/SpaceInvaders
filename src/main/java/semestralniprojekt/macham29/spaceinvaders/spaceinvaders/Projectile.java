@@ -24,7 +24,15 @@ public class Projectile {
     public void update() {
         y -= speed;
         logger.fine("Projectile is at " + x + " " + y);
-        if(y<-5){
+        if(y<0){
+            logger.warning("Projectile is out of bounds at " + x + " " + y);
+        }
+    }
+
+    public void updateEnemy() {
+        y += speed;
+        //logger.fine("Projectile is at " + x + " " + y);
+        if(y>ImageId.BACKGROUND.getHeight()){
             logger.warning("Projectile is out of bounds at " + x + " " + y);
         }
     }

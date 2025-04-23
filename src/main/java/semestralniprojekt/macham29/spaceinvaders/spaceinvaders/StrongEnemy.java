@@ -3,11 +3,13 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.geometry.BoundingBox;
 
 public class StrongEnemy extends Enemy{
+    private double projectileSpeed =5;
+    private long lastShotTime = 0;
+    private long shotInterval = 2000;
+
     public StrongEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.STRONG);
     }
-
-    public Projectile shoot(){return null;}
 
     @Override
     public void move(double moveSpeed, boolean movingRight) {
@@ -21,6 +23,11 @@ public class StrongEnemy extends Enemy{
     @Override
     public ImageId getImageId() {
         return ImageId.STRONGENEMY;
+    }
+
+    @Override
+    public Projectile shoot() {
+        return new Projectile(x,y,projectileSpeed);
     }
 
     @Override

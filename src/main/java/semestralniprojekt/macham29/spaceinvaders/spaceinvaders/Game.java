@@ -1,6 +1,5 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -9,15 +8,16 @@ public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
 
-    private List<Projectile> projectiles;
+    private List<Projectile> playerProjectiles;
+    private List<Projectile> enemyProjectiles;
     private double score;
     private GameState gameState;
     Player player;
 
     private List<Enemy> enemies;
     private int basicCount = 15;
-    private int strongCount = 11;
-    private int tankCount = 8;
+    private int strongCount = 0;
+    private int tankCount = 0;
     private double enemyMoveSpeed = 1;
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -37,7 +37,8 @@ public class Game {
     public void start() {
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
         gameState = GameState.PLAYING;
-        projectiles = new ArrayList<>();
+        playerProjectiles = new ArrayList<>();
+        enemyProjectiles = new ArrayList<>();
         score = 0;
         spawnEnemies();
     }
@@ -45,6 +46,7 @@ public class Game {
     public void update() {
         moveEnemies();
         checkCollisions();
+        enemiesShoot();
         if(isWon()){
             setGameState(GameState.WON);
             logger.info("Game won");
@@ -131,7 +133,7 @@ public class Game {
         List <Projectile> projToRemove = new ArrayList<>();
         List <Enemy> eneToRemove = new ArrayList<>();
 
-        for(Projectile p : projectiles){
+        for(Projectile p : playerProjectiles){
             for(Enemy e : enemies){
                 if (p.getBoundingBox().intersects(e.getBoundingBox())){
                     e.takeDamage(1);
@@ -141,14 +143,25 @@ public class Game {
                         eneToRemove.add(e);
                     }
 
-                    logger.fine("Removed " + projToRemove.size() + " projectiles and "
+                    logger.fine("Removed " + projToRemove.size() + " playerProjectiles and "
                             + eneToRemove.size() + " enemies");
                     break;
                 }
             }
         }
-        projectiles.removeAll(projToRemove);
+        playerProjectiles.removeAll(projToRemove);
         enemies.removeAll(eneToRemove);
+    }
+
+    private void enemiesShoot(){
+        long now = System.currentTimeMillis();
+
+        for(Enemy e: enemies){
+            Projectile p = e.shoot();
+            if(p != null){
+                enemyProjectiles.add(p);
+            }
+        }
     }
 
     private boolean isWon(){
@@ -169,12 +182,16 @@ public class Game {
         this.gameState = gameState;
     }
 
-    public List<Projectile> getProjectiles() {
-        return projectiles;
+    public List<Projectile> getPlayerProjectiles() {
+        return playerProjectiles;
     }
 
     public List<Enemy> getEnemies() {
         return enemies;
+    }
+
+    public List<Projectile> getEnemyProjectiles() {
+        return enemyProjectiles;
     }
 }
 

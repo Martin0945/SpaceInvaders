@@ -99,7 +99,7 @@ public class SpaceInvadersUI extends Application {
                 player.loseLife();
             }
             if(event.getCode() == KeyCode.SPACE){
-                game.getProjectiles().add(player.shoot());
+                game.getPlayerProjectiles().add(player.shoot());
             }
         });
 
@@ -120,8 +120,10 @@ public class SpaceInvadersUI extends Application {
             gc.drawImage(heartImage, 20 + i*6, 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
-        drawProjectiles(gc);
-        game.getProjectiles().removeIf(Projectile::isOffScrean);
+        drawPlayerProjectiles(gc);
+        game.getPlayerProjectiles().removeIf(Projectile::isOffScrean);
+
+        drawEnemyProjectiles(gc);
 
         drawEnemies(gc);
 
@@ -143,8 +145,8 @@ public class SpaceInvadersUI extends Application {
         enemyImages.put(EnemyType.BOSS, bossImage);
     }
 
-    public void drawProjectiles(GraphicsContext gc){
-        for(Projectile p : game.getProjectiles()){
+    public void drawPlayerProjectiles(GraphicsContext gc){
+        for(Projectile p : game.getPlayerProjectiles()){
             p.update();
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
@@ -156,6 +158,15 @@ public class SpaceInvadersUI extends Application {
         for(Enemy e : game.getEnemies()){
             Image enemyImage = enemyImages.get(e.getType());
             gc.drawImage(enemyImage, e.getX(), e.getY(), e.getImageId().getWidth(), e.getImageId().getHeight());
+
+        }
+    }
+
+    public void drawEnemyProjectiles(GraphicsContext gc){
+        for(Projectile p : game.getEnemyProjectiles()){
+            p.updateEnemy();
+            gc.setFill(Color.WHITE);
+            gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 
         }
     }
