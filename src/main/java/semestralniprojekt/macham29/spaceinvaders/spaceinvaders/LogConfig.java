@@ -18,6 +18,16 @@ public class LogConfig {
             handler.setLevel(Level.OFF);
         }
 
+        Logger jdkLogger = Logger.getLogger("javax.management");
+        jdkLogger.setLevel(Level.OFF);
+
+        Logger rmiLogger = Logger.getLogger("sun.rmi");
+        rmiLogger.setLevel(Level.OFF);
+
+        Logger javaLogger = Logger.getLogger("java.rmi");
+        javaLogger.setLevel(Level.OFF);
+
+
         rootLogger.addHandler(handler);
     }
 }
