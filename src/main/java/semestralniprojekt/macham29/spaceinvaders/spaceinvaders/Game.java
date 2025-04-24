@@ -15,9 +15,9 @@ public class Game {
     Player player;
 
     private List<Enemy> enemies;
-    private int basicCount = 15;
-    private int strongCount = 5;
-    private int tankCount = 3;
+    private int basicCount = 20;
+    private int strongCount = 20;
+    private int tankCount = 10;
     private double enemyMoveSpeed = 1;
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -62,9 +62,9 @@ public class Game {
         offset = 0;
         for (int i = 0; i < strongCount; i++) {
             if(i < 10){
-                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),120+enemies.getFirst().getY(),1));
+                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),140+2*ImageId.BASICENEMY.getHeight(),1));
             }else if (i < 20){
-                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),140+ImageId.STRONGENEMY.getHeight()+enemies.getFirst().getY(),1));
+                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),160+3*ImageId.BASICENEMY.getHeight(),1));
                 offset++;
             }
         }
@@ -149,10 +149,19 @@ public class Game {
 
     private void enemiesShoot(){
         for(Enemy e: enemies){
-            Projectile p = e.shoot();
-            if(p != null){
-                enemyProjectiles.add(p);
+            Projectile p = null;
+            Projectile pL = null;
+            Projectile pR = null;
+            if(e instanceof StrongEnemy){
+                p = e.shoot();
+                pL = ((StrongEnemy) e).shootLeft();
+                pR = ((StrongEnemy) e).shootRight();
+            }else{
+                p = e.shoot();
             }
+            if(p!=null) enemyProjectiles.add(p);
+            if(pL != null) enemyProjectiles.add(pL);
+            if(pR != null) enemyProjectiles.add(pR);
         }
     }
 

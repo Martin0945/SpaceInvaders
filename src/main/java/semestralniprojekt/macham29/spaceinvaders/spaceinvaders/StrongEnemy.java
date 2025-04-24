@@ -5,7 +5,7 @@ import javafx.geometry.BoundingBox;
 public class StrongEnemy extends Enemy{
     private double projectileSpeed =5;
     private long lastShotTime = 0;
-    private long shotInterval = 2000;
+    private long shotInterval = 5000;
 
     public StrongEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.STRONG);
@@ -32,8 +32,28 @@ public class StrongEnemy extends Enemy{
         long now = System.currentTimeMillis();
         if (now - lastShotTime >= shotInterval + Math.random()*1000) {
             lastShotTime = now;
-            return new Projectile(x+ImageId.BASICENEMY.getWidth()/2,
-                    y+ImageId.BASICENEMY.getHeight(),projectileSpeed);        }
+            return new Projectile(x+ImageId.STRONGENEMY.getWidth()/2,
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
+        return null;
+
+    }
+
+    public Projectile shootLeft() {
+        long now = System.currentTimeMillis();
+        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
+            lastShotTime = now;
+            return new Projectile(x,
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
+        return null;
+
+    }
+
+    public Projectile shootRight() {
+        long now = System.currentTimeMillis();
+        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
+            lastShotTime = now;
+            return new Projectile(x+ImageId.STRONGENEMY.getWidth(),
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
         return null;
 
     }

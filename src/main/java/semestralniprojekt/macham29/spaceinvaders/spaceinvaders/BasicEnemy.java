@@ -5,7 +5,7 @@ import javafx.geometry.BoundingBox;
 public class BasicEnemy extends Enemy {
     private double projectileSpeed = 5;
     private long lastShotTime = 0;
-    private long shotInterval = 2000;
+    private long shotInterval = 5000;
 
     public BasicEnemy(double x, double y, int health) {
         super(x, y, health, EnemyType.BASIC);
