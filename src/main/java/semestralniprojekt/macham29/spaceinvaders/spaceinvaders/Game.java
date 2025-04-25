@@ -16,7 +16,7 @@ public class Game {
     Player player;
 
     private List<Enemy> enemies;
-    private int basicCount = 0;
+    private int basicCount = 10;
     private int strongCount = 8;
     private int tankCount = 0;
     private double enemyMoveSpeed = 1;
@@ -49,6 +49,9 @@ public class Game {
         }
     }
 
+    private void addScore(){
+        score += 100;
+    }
     private void spawnEnemies() {
         enemies = new ArrayList<>();
         int offset = 0;
@@ -146,6 +149,9 @@ public class Game {
             }
         }
         playerProjectiles.removeAll(projToRemove);
+        for(int i = 0; i < eneToRemove.size(); i++){
+            addScore();
+        }
         enemies.removeAll(eneToRemove);
     }
 
@@ -230,6 +236,10 @@ public class Game {
 
     public List<Projectile> getStrongEnemyProjectiles() {
         return strongEnemyProjectiles;
+    }
+
+    public double getScore() {
+        return score;
     }
 }
 

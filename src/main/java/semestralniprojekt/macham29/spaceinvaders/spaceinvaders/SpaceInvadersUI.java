@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.paint.Color;
 
@@ -120,7 +121,7 @@ public class SpaceInvadersUI extends Application {
         gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
 
         for(int i = 0; i < player.getHealth(); ++i){
-            gc.drawImage(heartImage, 20 + i*ImageId.HEART.getWidth(), 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+            gc.drawImage(heartImage, 20 + i*(ImageId.HEART.getWidth()/2), 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
         drawPlayerProjectiles(gc);
@@ -129,6 +130,8 @@ public class SpaceInvadersUI extends Application {
         drawEnemyProjectiles(gc);
 
         drawEnemies(gc);
+
+        drawScore(gc);
 
     }
 
@@ -184,6 +187,12 @@ public class SpaceInvadersUI extends Application {
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
         }
+    }
+
+    public void drawScore(GraphicsContext gc){
+        gc.setFont(new Font("Arial", 30));
+        gc.setFill(Color.WHITE);
+        gc.fillText(String.valueOf(game.getScore()), 35, 120);
     }
 
     public static void main(String[] args) {
