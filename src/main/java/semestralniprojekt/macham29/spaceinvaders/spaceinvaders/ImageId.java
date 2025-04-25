@@ -7,11 +7,11 @@ public enum ImageId {
     TANKENEMY("tankenemy.png", 50, 42),
     BOSS("boss.png", 260, 190),
     PLAYER("player3.png", 50, 40),
-    HEART("Heart.png",35,35),
+    HEART("heart.png",50,40),
     TIMESTWO("Timestwo.png",20,20),
     BOMB("Bomb.png",20,20),
     BACKGROUND("background.png",800,600),
-    WINSCREEN("Winscreen.png",800,600),
+    WINSCREEN("winScreen.png",800,600),
     LOSESCREEN("losescreen.png",800,600);
 
     private final String fileName;

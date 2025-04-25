@@ -120,7 +120,7 @@ public class SpaceInvadersUI extends Application {
         gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
 
         for(int i = 0; i < player.getHealth(); ++i){
-            gc.drawImage(heartImage, 20 + i*6, 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+            gc.drawImage(heartImage, 20 + i*ImageId.HEART.getWidth(), 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
         drawPlayerProjectiles(gc);
@@ -172,6 +172,17 @@ public class SpaceInvadersUI extends Application {
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 
+        }
+        for(Projectile p : game.getStrongEnemyProjectiles()){
+            if(p instanceof LeftShot){
+                ((LeftShot) p).shootLeft();
+            }else if(p instanceof RightShot){
+                ((RightShot) p).shootRight();
+            }else{
+                p.updateEnemy();
+            }
+            gc.setFill(Color.WHITE);
+            gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
         }
     }
 

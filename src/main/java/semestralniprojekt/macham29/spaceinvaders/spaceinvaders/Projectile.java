@@ -6,8 +6,8 @@ import javafx.geometry.BoundingBox;
 public class Projectile {
     private static final Logger logger = Logger.getLogger(Player.class.getName());
 
-    private double x, y;
-    private double speed;
+    double x, y;
+    double speed;
     private double width = 5;
     private double height = 10;
 
@@ -30,6 +30,14 @@ public class Projectile {
     }
 
     public void updateEnemy() {
+        y += speed;
+        //logger.fine("Projectile is at " + x + " " + y);
+        if(y>ImageId.BACKGROUND.getHeight()){
+            logger.warning("Projectile is out of bounds at " + x + " " + y);
+        }
+    }
+
+    public void updateStrongEnemy() {
         y += speed;
         //logger.fine("Projectile is at " + x + " " + y);
         if(y>ImageId.BACKGROUND.getHeight()){

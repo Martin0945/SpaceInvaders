@@ -63,7 +63,7 @@ public class TestClass {
     }
 
     @Test
-    void projectileMovesUpward() {
+    void playerProjectileMovesUpward() {
         Projectile p = new Projectile(100, 100, 5);
         p.update();
 

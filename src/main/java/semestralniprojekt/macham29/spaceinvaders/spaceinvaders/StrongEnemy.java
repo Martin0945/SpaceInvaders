@@ -2,6 +2,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.geometry.BoundingBox;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class StrongEnemy extends Enemy{
     private double projectileSpeed =5;
     private long lastShotTime = 0;
@@ -27,36 +30,29 @@ public class StrongEnemy extends Enemy{
         return ImageId.STRONGENEMY;
     }
 
+
     @Override
     public Projectile shoot() {
-        long now = System.currentTimeMillis();
-        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
-            lastShotTime = now;
-            return new Projectile(x+ImageId.STRONGENEMY.getWidth()/2,
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
         return null;
-
     }
 
-    public Projectile shootLeft() {
+    public List<Projectile> shootStrong() {
         long now = System.currentTimeMillis();
-        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
+        if (now - lastShotTime >= shotInterval + Math.random() * 1000) {
             lastShotTime = now;
-            return new Projectile(x,
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
-        return null;
+            List <Projectile> projectiles = new ArrayList<>();
+            projectiles.add(new Projectile(x+ImageId.STRONGENEMY.getWidth()/2,
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
+            projectiles.add(new LeftShot(x,
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
+            projectiles.add(new RightShot(x+ImageId.STRONGENEMY.getWidth(),
+                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
 
+            return projectiles;
+        }
+        return null;
     }
 
-    public Projectile shootRight() {
-        long now = System.currentTimeMillis();
-        if (now - lastShotTime >= shotInterval + Math.random()*1000) {
-            lastShotTime = now;
-            return new Projectile(x+ImageId.STRONGENEMY.getWidth(),
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed);        }
-        return null;
-
-    }
 
     @Override
     public BoundingBox getBoundingBox() {
