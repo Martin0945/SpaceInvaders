@@ -12,7 +12,8 @@ public enum ImageId {
     BOMB("Bomb.png",20,20),
     BACKGROUND("background.png",800,600),
     WINSCREEN("winScreen.png",800,600),
-    LOSESCREEN("losescreen.png",800,600);
+    LOSESCREEN("losescreen.png",800,600),
+    MAINMENU("mainmenu.png",800,600);
 
     private final String fileName;
     private double width;
