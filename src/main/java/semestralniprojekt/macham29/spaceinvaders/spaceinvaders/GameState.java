@@ -6,5 +6,6 @@ public enum GameState {
     WON,
     LOST,
     MAIN_MENU,
-    HIGHSCORE_TABLE
+    HIGHSCORE_TABLE,
+    LEVEL_PAUSE
 }

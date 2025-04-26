@@ -6,13 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StrongEnemy extends Enemy{
-    private double projectileSpeed =5;
+    private double projectileSpeed =4;
     private long lastShotTime = 0;
-    private long shotInterval = 5000;
+    private long shotInterval;
 
-    public StrongEnemy(double x, double y, int health) {
+    public StrongEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.STRONG);
-        this.lastShotTime = System.currentTimeMillis() - (long)(Math.random()*shotInterval);
+        this.shotInterval = 6000 + (long)(Math.random() * 4000);
+        this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }
 

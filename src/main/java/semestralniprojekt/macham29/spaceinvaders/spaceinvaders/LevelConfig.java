@@ -1,49 +1,25 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 public class LevelConfig {
-    private int basicEnemyCount;
-    private int strongEnemyCount;
-    private int tankEnemyCount;
-    private double dropChanceBasic;
-    private double dropChanceStrong;
-    private double dropChanceTank;
-    private boolean hasBoss;
+    private final int basicCount;
+    private final int strongCount;
+    private final int tankCount;
 
-    public LevelConfig(int basicEnemyCount, int strongEnemyCount, int tankEnemyCount, double dropChanceBasic, double dropChanceStrong, double dropChanceTank, boolean hasBoss) {
-        this.basicEnemyCount = basicEnemyCount;
-        this.strongEnemyCount = strongEnemyCount;
-        this.tankEnemyCount = tankEnemyCount;
-        this.dropChanceBasic = dropChanceBasic;
-        this.dropChanceStrong = dropChanceStrong;
-        this.dropChanceTank = dropChanceTank;
-        this.hasBoss = hasBoss;
+    public LevelConfig(int basicCount, int strongCount, int tankCount) {
+        this.basicCount = basicCount;
+        this.strongCount = strongCount;
+        this.tankCount = tankCount;
     }
 
-    public int getBasicEnemyCount() {
-        return basicEnemyCount;
+    public int getBasicCount() {
+        return basicCount;
     }
 
-    public int getStrongEnemyCount() {
-        return strongEnemyCount;
+    public int getStrongCount() {
+        return strongCount;
     }
 
-    public int getTankEnemyCount() {
-        return tankEnemyCount;
-    }
-
-    public double getDropChanceBasic() {
-        return dropChanceBasic;
-    }
-
-    public double getDropChanceStrong() {
-        return dropChanceStrong;
-    }
-
-    public double getDropChanceTank() {
-        return dropChanceTank;
-    }
-
-    public boolean isHasBoss() {
-        return hasBoss;
+    public int getTankCount() {
+        return tankCount;
     }
 }

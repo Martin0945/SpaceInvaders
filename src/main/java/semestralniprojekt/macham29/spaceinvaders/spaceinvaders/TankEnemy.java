@@ -5,11 +5,12 @@ import javafx.geometry.BoundingBox;
 public class TankEnemy extends Enemy{
     private double projectileSpeed = 3;
     private long lastShotTime = 0;
-    private long shotInterval = 7000;
+    private long shotInterval;
 
-    public TankEnemy(double x, double y, int health) {
+    public TankEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.TANK);
-        this.lastShotTime = System.currentTimeMillis() - (long)(Math.random()*shotInterval);
+        this.shotInterval = 7000 + (long)(Math.random() * 6000);
+        this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }
 

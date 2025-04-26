@@ -7,6 +7,8 @@ import java.util.logging.Logger;
 public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
+    private List<LevelConfig> levels;
+    private int currLevel;
 
     private List<Projectile> playerProjectiles;
     private List<Projectile> enemyProjectiles;
@@ -25,8 +27,9 @@ public class Game {
     private boolean movingRightT = false;
 
     public void start() {
+        setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
-        gameState = GameState.PLAYING;
+        //gameState = GameState.PLAYING;
         playerProjectiles = new ArrayList<>();
         enemyProjectiles = new ArrayList<>();
         strongEnemyProjectiles = new ArrayList<>();
@@ -40,8 +43,20 @@ public class Game {
         enemiesShoot();
         checkPlayerCollisions();
         if(isWon()){
-            setGameState(GameState.WON);
-            logger.info("Game won");
+            if(currLevel < levels.size()-1){
+                setGameState(GameState.LEVEL_PAUSE);
+
+                playerProjectiles.clear();
+                enemyProjectiles.clear();
+                strongEnemyProjectiles.clear();
+
+                currLevel++;
+                spawnEnemies();
+                logger.info("Level won, next level");
+            }else{
+                setGameState(GameState.WON);
+                logger.info("Game won");
+            }
         }
         if(isLost()){
             setGameState(GameState.LOST);
@@ -51,31 +66,39 @@ public class Game {
 
     private void spawnEnemies() {
         enemies = new ArrayList<>();
+
+
+
+        LevelConfig currLevelConfig = levels.get(currLevel);
+        basicCount = currLevelConfig.getBasicCount();
+        strongCount = currLevelConfig.getStrongCount();
+        tankCount = currLevelConfig.getTankCount();
+
         int offset = 0;
 
         for (int i = 0; i < basicCount; i++) {
             if(i < 10){
-                enemies.add(new BasicEnemy(100+i*(ImageId.BASICENEMY.getWidth()+10),100,1));
+                enemies.add(new BasicEnemy(100+i*(ImageId.BASICENEMY.getWidth()+10),100,1, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new BasicEnemy(100+offset*(ImageId.BASICENEMY.getWidth()+10),120+ImageId.BASICENEMY.getHeight(),1));
+                enemies.add(new BasicEnemy(100+offset*(ImageId.BASICENEMY.getWidth()+10),120+ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
                 offset++;
             }
         }
         offset = 0;
         for (int i = 0; i < strongCount; i++) {
             if(i < 10){
-                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),140+2*ImageId.BASICENEMY.getHeight(),1));
+                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),140+2*ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),160+3*ImageId.BASICENEMY.getHeight(),1));
+                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),160+3*ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
                 offset++;
             }
         }
         offset=0;
         for (int i = 0; i < tankCount; i++) {
             if(i < 10){
-                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),3));
+                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),3, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),3));
+                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),3, System.currentTimeMillis()));
                 offset++;
             }
         }
@@ -222,6 +245,14 @@ public class Game {
         return false;
     }
 
+    private void setLevels(){
+        levels = new ArrayList<>();
+        levels.add(new LevelConfig(20,0,0));
+        levels.add(new LevelConfig(20,10,0));
+        levels.add(new LevelConfig(20,15,10));
+        currLevel = 0;
+    }
+
     public Player getPlayer() { return player; }
 
     public GameState getGameState() {
@@ -250,6 +281,10 @@ public class Game {
 
     public double getScore() {
         return score;
+    }
+
+    public int getCurrLevel() {
+        return currLevel;
     }
 }
 

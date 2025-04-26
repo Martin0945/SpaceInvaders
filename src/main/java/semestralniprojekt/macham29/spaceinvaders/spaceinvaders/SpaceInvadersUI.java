@@ -26,6 +26,7 @@ public class SpaceInvadersUI extends Application {
 
     Game game = new Game();
     Player player;
+    long levelIntroStartTime = 0;
 
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
     final double bgrHeight = ImageId.BACKGROUND.getHeight();
@@ -56,10 +57,6 @@ public class SpaceInvadersUI extends Application {
 
         MainMenu mainMenu = new MainMenu(game, scene, stage);
         game.setGameState(GameState.MAIN_MENU);
-        mainMenu.show();
-
-
-        //game.start();
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
@@ -78,6 +75,17 @@ public class SpaceInvadersUI extends Application {
                     gc.drawImage(loseScreen, 0, 0, bgrWidth, bgrHeight);
                 }else if (game.getGameState() == GameState.MAIN_MENU){
                     mainMenu.show();
+                }else if(game.getGameState() == GameState.LEVEL_PAUSE){
+                    if (levelIntroStartTime == 0) {
+                        levelIntroStartTime = now;
+                    }
+
+                    drawLevelPause(gc);
+
+                    if (now - levelIntroStartTime > 2_000_000_000) { // 2 seconds
+                        game.setGameState(GameState.PLAYING);
+                        levelIntroStartTime = 0;
+                    }
                 }
             }
         };
@@ -136,7 +144,6 @@ public class SpaceInvadersUI extends Application {
         game.getPlayerProjectiles().removeIf(Projectile::isOffScrean);
 
         drawEnemyProjectiles(gc);
-
         drawEnemies(gc);
 
         drawScore(gc);
@@ -201,6 +208,15 @@ public class SpaceInvadersUI extends Application {
         gc.setFont(new Font("Arial", 30));
         gc.setFill(Color.WHITE);
         gc.fillText(String.valueOf(game.getScore()), 35, 120);
+    }
+
+    public void drawLevelPause(GraphicsContext gc){
+        gc.clearRect(0, 0, bgrWidth, bgrHeight);
+        gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
+
+        gc.setFont(new Font("Arial", 120));
+        gc.setFill(Color.WHITE);
+        gc.fillText("LEVEL " + (game.getCurrLevel() + 1), bgrWidth/2-225, bgrHeight/2);
     }
 
     public static void main(String[] args) {

@@ -9,7 +9,7 @@ public class TestClass {
     @Test
     void testProjectileHitsBasicEnemy() {
         Projectile projectile = new Projectile(100,100,0);
-        Enemy enemy = new BasicEnemy(100,100,1);
+        Enemy enemy = new BasicEnemy(100,100,1, System.currentTimeMillis());
 
         BoundingBox projectileBox = projectile.getBoundingBox();
         BoundingBox enemyBox = enemy.getBoundingBox();
@@ -20,7 +20,7 @@ public class TestClass {
     @Test
     void testProjectileMissesEnemy() {
         Projectile projectile = new Projectile(100,20,0);
-        Enemy enemy = new BasicEnemy(100,100,1);
+        Enemy enemy = new BasicEnemy(100,100,1, System.currentTimeMillis());
 
         BoundingBox projectileBox = projectile.getBoundingBox();
         BoundingBox enemyBox = enemy.getBoundingBox();
@@ -49,7 +49,7 @@ public class TestClass {
     void enemyLoosesLife() {
         int health = 1;
         int damage = 1;
-        Enemy enemy = new BasicEnemy(10,10,health);
+        Enemy enemy = new BasicEnemy(10,10,health, System.currentTimeMillis());
         enemy.takeDamage(damage);
         assertTrue(enemy.getHealth() == health-damage,
                 "Enemy should have "+(health-damage)+" lives left but has "+health+" lives");
