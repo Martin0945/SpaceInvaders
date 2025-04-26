@@ -9,7 +9,7 @@ public class BasicEnemy extends Enemy {
 
     public BasicEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.BASIC);
-        this.shotInterval = 6000 + (long)(Math.random() * 4000);
+        this.shotInterval = 8000 + (long)(Math.random() * 4000);
         this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }

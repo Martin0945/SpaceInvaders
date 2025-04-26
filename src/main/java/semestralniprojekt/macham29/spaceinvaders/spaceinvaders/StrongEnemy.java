@@ -12,7 +12,7 @@ public class StrongEnemy extends Enemy{
 
     public StrongEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.STRONG);
-        this.shotInterval = 6000 + (long)(Math.random() * 4000);
+        this.shotInterval = 8000 + (long)(Math.random() * 4000);
         this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }

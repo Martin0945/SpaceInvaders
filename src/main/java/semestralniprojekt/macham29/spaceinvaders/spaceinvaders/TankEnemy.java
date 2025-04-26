@@ -9,7 +9,7 @@ public class TankEnemy extends Enemy{
 
     public TankEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.TANK);
-        this.shotInterval = 7000 + (long)(Math.random() * 6000);
+        this.shotInterval = 8000 + (long)(Math.random() * 6000);
         this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }

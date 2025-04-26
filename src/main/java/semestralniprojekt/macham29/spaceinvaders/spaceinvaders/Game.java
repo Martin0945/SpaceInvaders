@@ -49,6 +49,9 @@ public class Game {
                 playerProjectiles.clear();
                 enemyProjectiles.clear();
                 strongEnemyProjectiles.clear();
+                score += player.getHealth() * 500;
+                player.setX(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2);
+                player.setY(550);
 
                 currLevel++;
                 spawnEnemies();
