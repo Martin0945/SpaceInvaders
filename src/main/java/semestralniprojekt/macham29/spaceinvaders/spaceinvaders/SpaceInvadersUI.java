@@ -1,5 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import com.sun.tools.javac.Main;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -29,15 +30,15 @@ public class SpaceInvadersUI extends Application {
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
     final double bgrHeight = ImageId.BACKGROUND.getHeight();
 
-    Image bgrImage;
-    Image playerImage;
-    Image heartImage;
-    Image basicImg;
-    Image strongImg;
-    Image tankImg;
-    Image bossImage;
-    Image winScreen;
-    Image loseScreen;
+    private Image bgrImage;
+    private Image playerImage;
+    private Image heartImage;
+    private Image basicImg;
+    private Image strongImg;
+    private Image tankImg;
+    private Image bossImage;
+    private Image winScreen;
+    private Image loseScreen;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -48,10 +49,17 @@ public class SpaceInvadersUI extends Application {
         Canvas canvas = new Canvas(bgrWidth, bgrHeight);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
+        Pane root = new Pane(canvas);
+        Scene scene = new Scene(root);
+
         loadImages();
 
-        game.start();
-        player = game.getPlayer();
+        MainMenu mainMenu = new MainMenu(game, scene, stage);
+        game.setGameState(GameState.MAIN_MENU);
+        mainMenu.show();
+
+
+        //game.start();
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
@@ -68,12 +76,12 @@ public class SpaceInvadersUI extends Application {
                     gc.drawImage(winScreen, 0, 0, bgrWidth, bgrHeight);
                 }else if(game.getGameState() == GameState.LOST){
                     gc.drawImage(loseScreen, 0, 0, bgrWidth, bgrHeight);
+                }else if (game.getGameState() == GameState.MAIN_MENU){
+                    mainMenu.show();
                 }
             }
         };
 
-        Pane root = new Pane(canvas);
-        Scene scene = new Scene(root);
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
             if(event.getCode() == KeyCode.ESCAPE){
@@ -94,16 +102,16 @@ public class SpaceInvadersUI extends Application {
                 return;
             }
             if(event.getCode() == KeyCode.A){
-                player.moveLeft();
+                game.player.moveLeft();
             }
             if(event.getCode() == KeyCode.D){
-                player.moveRight();
+                game.player.moveRight();
             }
             if(event.getCode() == KeyCode.SHIFT){ //just for now, to test
-                player.loseLife();
+                game.player.loseLife();
             }
             if(event.getCode() == KeyCode.SPACE){
-                game.getPlayerProjectiles().add(player.shoot());
+                game.getPlayerProjectiles().add(game.player.shoot());
             }
         });
 
@@ -118,9 +126,9 @@ public class SpaceInvadersUI extends Application {
     private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage, Image basicImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
-        gc.drawImage(playerImage, player.getX(), player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+        gc.drawImage(playerImage, game.player.getX(), game.player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
 
-        for(int i = 0; i < player.getHealth(); ++i){
+        for(int i = 0; i < game.player.getHealth(); ++i){
             gc.drawImage(heartImage, 20 + i*(ImageId.HEART.getWidth()/2), 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 
