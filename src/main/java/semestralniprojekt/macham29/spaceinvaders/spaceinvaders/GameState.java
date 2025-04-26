@@ -7,5 +7,6 @@ public enum GameState {
     LOST,
     MAIN_MENU,
     HIGHSCORE_TABLE,
-    LEVEL_PAUSE
+    LEVEL_PAUSE,
+    MENU
 }

@@ -25,7 +25,6 @@ public class SpaceInvadersUI extends Application {
     private static final Logger logger = Logger.getLogger(Player.class.getName());
 
     Game game = new Game();
-    Player player;
     long levelIntroStartTime = 0;
 
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
@@ -58,6 +57,8 @@ public class SpaceInvadersUI extends Application {
         MainMenu mainMenu = new MainMenu(game, scene, stage);
         game.setGameState(GameState.MAIN_MENU);
 
+        Menu menu = new Menu(game, scene, stage);
+
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
                 if(game.getGameState() == GameState.PLAYING) {
@@ -86,16 +87,14 @@ public class SpaceInvadersUI extends Application {
                         game.setGameState(GameState.PLAYING);
                         levelIntroStartTime = 0;
                     }
+                }else if(game.getGameState() == GameState.MENU){
+                    menu.show();
                 }
             }
         };
 
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
-            if(event.getCode() == KeyCode.ESCAPE){
-                logger.info("Game exited after pressing ESCAPE");
-                exit();
-            }
 
             if(event.getCode() == KeyCode.P){
                 if(game.getGameState() != GameState.PAUSED) {
@@ -120,6 +119,9 @@ public class SpaceInvadersUI extends Application {
             }
             if(event.getCode() == KeyCode.SPACE){
                 game.getPlayerProjectiles().add(game.player.shoot());
+            }
+            if(event.getCode() == KeyCode.ESCAPE){
+                game.setGameState(GameState.MENU);
             }
         });
 
