@@ -4,6 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
+/*
+************TODO*************
+     * enemies drop hearts, player pick-up hearts, add life
+     * enemies drop score-multiplier, player picks-up, add into inventory, use with 1, times two for 5s, add indicator when active
+     * enemies drop bombs, player picks-up, add into inventory, use with 2,
+     * add how many of these two powerups you have in the right top corner
+     * make bomb projectiles, when hit first enemy -> deal dmg in radius 30x30?
+     * write score on game won screen, add play again, exit, show highscore
+     * save top 10 scores into json, and show it when clicked highscore table
+     * add exit and replay to lose screen, add score to lose screen
+     * add level editor - load from file **hardest**
+     * add boss level - **only if time**
+     *
+ */
+
 public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
@@ -13,7 +28,8 @@ public class Game {
     private List<Projectile> playerProjectiles;
     private List<Projectile> enemyProjectiles;
     private List<Projectile> strongEnemyProjectiles;
-    private double score;
+    private List<Powerup> extraLives;
+    private int score;
     private GameState gameState;
     Player player;
 
@@ -26,6 +42,20 @@ public class Game {
     private boolean movingRightS = true;
     private boolean movingRightT = false;
 
+    private double heartDropSpeed = 1.5;
+
+    private double heartDropB;
+    private double heartDropS;
+    private double heartDropT;
+
+    private double scoreDropB;
+    private double scoreDropS;
+    private double scoreDropT;
+
+    private double bombDropB;
+    private double bombDropS;
+    private double bombDropT;
+
     public void start() {
         setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
@@ -33,6 +63,7 @@ public class Game {
         playerProjectiles = new ArrayList<>();
         enemyProjectiles = new ArrayList<>();
         strongEnemyProjectiles = new ArrayList<>();
+        extraLives = new ArrayList<>();
         score = 0;
         spawnEnemies();
     }
@@ -42,6 +73,9 @@ public class Game {
         checkEnemyCollisions();
         enemiesShoot();
         checkPlayerCollisions();
+        for(Powerup p : extraLives){
+            p.update(heartDropSpeed);
+        }
         if(isWon()){
             if(currLevel < levels.size()-1){
                 setGameState(GameState.LEVEL_PAUSE);
@@ -174,6 +208,7 @@ public class Game {
         playerProjectiles.removeAll(projToRemove);
 
         calculateScore(eneToRemove);
+        dropPowerups(eneToRemove);
 
         if(!eneToRemove.isEmpty()) logger.fine("Removed " + eneToRemove.size() + " enemies");
         enemies.removeAll(eneToRemove);
@@ -224,11 +259,11 @@ public class Game {
     private void calculateScore(List<Enemy> enemyToCalc){
         for (Enemy e : enemyToCalc){
             if(e.getType().equals(EnemyType.BASIC)){
-                score += 100;
+
             }else if(e.getType().equals(EnemyType.STRONG)){
-                score += 200;
+                continue;
             }else{
-                score += 300;
+                continue;
             }
         }
     }
@@ -246,6 +281,18 @@ public class Game {
             return true;
         }
         return false;
+    }
+
+    private void dropPowerups(List <Enemy> enemies){
+        for (Enemy e : enemies){
+            if(e.getType().equals(EnemyType.BASIC)){
+                extraLives.add(new ExtraLife(e.getX(), e.getY()));
+            }else if(e.getType().equals(EnemyType.STRONG)){
+                score += 200;
+            }else{
+                score += 300;
+            }
+        }
     }
 
     private void setLevels(){
@@ -282,12 +329,16 @@ public class Game {
         return strongEnemyProjectiles;
     }
 
-    public double getScore() {
+    public int getScore() {
         return score;
     }
 
     public int getCurrLevel() {
         return currLevel;
+    }
+
+    public List<Powerup> getExtraLives() {
+        return extraLives;
     }
 }
 

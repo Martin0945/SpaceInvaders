@@ -9,9 +9,15 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.util.logging.Logger;
+
+
+import static javafx.application.Platform.exit;
 
 
 public class Menu {
+    private static final Logger logger = Logger.getLogger(Game.class.getName());
+
     private final Scene mainMenuScene;
     private final Scene gameScene;
     private final Stage stage;
@@ -40,6 +46,11 @@ public class Menu {
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
                 game.setGameState(GameState.PLAYING);
                 stage.setScene(gameScene);
+            }
+
+            if(clickX >= 347 && clickX <= 455 && clickY >= 490 && clickY <= 545){
+                logger.info("Exiting game after pressing exit in menu");
+                exit();
             }
         });
 

@@ -39,6 +39,7 @@ public class SpaceInvadersUI extends Application {
     private Image bossImage;
     private Image winScreen;
     private Image loseScreen;
+    private Image extraLivesImg;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -62,7 +63,7 @@ public class SpaceInvadersUI extends Application {
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
                 if(game.getGameState() == GameState.PLAYING) {
-                    drawImages(gc, bgrImage, playerImage, heartImage, basicImg);
+                    drawImages(gc, bgrImage, playerImage, heartImage);
                     game.update();
 
                 }else if (game.getGameState() == GameState.PAUSED) {
@@ -133,7 +134,7 @@ public class SpaceInvadersUI extends Application {
         stage.show();
     }
 
-    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage, Image basicImage) {
+    private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
         gc.drawImage(playerImage, game.player.getX(), game.player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
@@ -148,6 +149,7 @@ public class SpaceInvadersUI extends Application {
         drawEnemyProjectiles(gc);
         drawEnemies(gc);
 
+        drawExtraLives(gc);
         drawScore(gc);
 
     }
@@ -162,6 +164,7 @@ public class SpaceInvadersUI extends Application {
         bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
         winScreen = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
         loseScreen = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
+        extraLivesImg = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);
@@ -219,6 +222,12 @@ public class SpaceInvadersUI extends Application {
         gc.setFont(new Font("Arial", 120));
         gc.setFill(Color.WHITE);
         gc.fillText("LEVEL " + (game.getCurrLevel() + 1), bgrWidth/2-225, bgrHeight/2);
+    }
+
+    public void drawExtraLives(GraphicsContext gc){
+        for(Powerup l : game.getExtraLives()){
+            gc.drawImage(heartImage, l.getX(), l.getY(), ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
+        }
     }
 
     public static void main(String[] args) {

@@ -10,6 +10,4 @@ public class ScoreMultiplier extends Powerup{
     @Override
     public void activate(Player player) {}
 
-    @Override
-    public void render(GraphicsContext gc) {}
 }
