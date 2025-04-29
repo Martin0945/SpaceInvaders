@@ -149,7 +149,7 @@ public class SpaceInvadersUI extends Application {
         game.getStrongEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScrean);
         drawEnemies(gc);
 
-        //drawExtraLives(gc);
+        drawExtraLives(gc);
         drawScore(gc);
 
     }

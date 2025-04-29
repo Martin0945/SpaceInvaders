@@ -1,5 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.geometry.BoundingBox;
 import javafx.scene.canvas.GraphicsContext;
 
 public class ScoreMultiplier extends Powerup{
@@ -10,4 +11,8 @@ public class ScoreMultiplier extends Powerup{
     @Override
     public void activate(Player player) {}
 
+    @Override
+    public BoundingBox getBoundingBox() {
+        return null;
+    }
 }

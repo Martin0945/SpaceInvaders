@@ -1,9 +1,9 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.scene.canvas.GraphicsContext;
+import javafx.geometry.BoundingBox;
 
 public abstract class Powerup {
-    private double x, y;
+    double x, y;
 
     public Powerup(double x, double y) {
         this.x = x;
@@ -15,6 +15,8 @@ public abstract class Powerup {
     public void update(double speed) {
         y += speed;
     }
+
+    public abstract BoundingBox getBoundingBox();
 
 
     public double getX() {

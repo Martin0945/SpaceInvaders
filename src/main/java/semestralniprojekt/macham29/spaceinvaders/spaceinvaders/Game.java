@@ -2,6 +2,7 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.logging.Logger;
 
 /*
@@ -12,7 +13,6 @@ import java.util.logging.Logger;
      * add how many of these two powerups you have in the right top corner
      * make bomb projectiles, when hit first enemy -> deal dmg in radius 30x30?
      * won screen: show highscore
-     * main menu: exit
      * save top 10 scores into json, and show it when clicked highscore table
      * add level editor - load from file **hardest**
      * add boss level - **only if time**
@@ -45,9 +45,12 @@ public class Game {
 
     private double heartDropSpeed = 1.5;
 
-    private double heartDropB;
-    private double heartDropS;
-    private double heartDropT;
+    private static final Random random = new Random();
+
+
+    private double heartDropB = 0.05;
+    private double heartDropS = 0.1;
+    private double heartDropT = 0.15;
 
     private double scoreDropB;
     private double scoreDropS;
@@ -236,6 +239,7 @@ public class Game {
 
     private void checkPlayerCollisions(){
         List <Projectile> projToRemove = new ArrayList<>();
+        List <Powerup> powToRemove = new ArrayList<>();
 
         for(Projectile p : enemyProjectiles){
             if (p.getBoundingBox().intersects(player.getBoundingBox())){
@@ -252,10 +256,24 @@ public class Game {
             }
         }
 
+        for(Powerup p : extraLives){
+            if(p.getBoundingBox().intersects(player.getBoundingBox())){
+                powToRemove.add(p);
+                logger.fine("Removed " + powToRemove.size() + " extra lives");
+                break;
+            }
+        }
+
         if(!projToRemove.isEmpty()){
             player.takeDamage(1);
         }
 
+        if(!powToRemove.isEmpty()){
+            player.addLife();
+            logger.fine("Added 1 life");
+        }
+
+        extraLives.removeAll(powToRemove);
         enemyProjectiles.removeAll(projToRemove);
         strongEnemyProjectiles.removeAll(projToRemove);
     }
@@ -263,11 +281,11 @@ public class Game {
     private void calculateScore(List<Enemy> enemyToCalc){
         for (Enemy e : enemyToCalc){
             if(e.getType().equals(EnemyType.BASIC)){
-
+                score += 100;
             }else if(e.getType().equals(EnemyType.STRONG)){
-                continue;
+                score += 200;
             }else{
-                continue;
+                score += 300;
             }
         }
     }
@@ -290,20 +308,26 @@ public class Game {
     private void dropPowerups(List <Enemy> enemies){
         for (Enemy e : enemies){
             if(e.getType().equals(EnemyType.BASIC)){
-                extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                if(random.nextDouble() < heartDropB){
+                    extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                }
             }else if(e.getType().equals(EnemyType.STRONG)){
-                score += 200;
+                if(random.nextDouble() < heartDropS){
+                    extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                }
             }else{
-                score += 300;
+                if(random.nextDouble() < heartDropT){
+                    extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                }
             }
         }
     }
 
     private void setLevels(){
         levels = new ArrayList<>();
-        levels.add(new LevelConfig(10,10,0));
-        levels.add(new LevelConfig(1,1,0));
-        levels.add(new LevelConfig(1,0,0));
+        levels.add(new LevelConfig(20,0,0));
+        levels.add(new LevelConfig(20,10,0));
+        levels.add(new LevelConfig(15,15,10));
         currLevel = 0;
     }
 

@@ -44,11 +44,7 @@ public class Player extends Entity {
         return new Projectile(x + ImageId.PLAYER.getWidth()/2, y, projectileSpeed);
     }
 
-
-    public void loseLife() { health--; }
-
     public void addLife() {
-        logger.fine("Adding life to player");
         health++;
     }
 
