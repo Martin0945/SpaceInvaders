@@ -41,7 +41,6 @@ public class Menu {
             if(clickX >= 274 && clickX <= 525 && clickY >= 337 && clickY <= 396){
                 game.start();
                 stage.setScene(gameScene);
-                game.setGameState(GameState.LEVEL_PAUSE);
             }
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
                 game.setGameState(GameState.PLAYING);

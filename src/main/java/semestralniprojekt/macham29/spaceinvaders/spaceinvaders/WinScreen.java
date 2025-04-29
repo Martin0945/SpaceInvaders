@@ -8,6 +8,8 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import java.util.logging.Logger;
 
@@ -18,22 +20,24 @@ import static javafx.application.Platform.exit;
 public class WinScreen {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
-    private final Scene mainMenuScene;
+    private final Scene winScreen;
     private final Scene gameScene;
     private final Stage stage;
     private final Game game;
+    private Canvas canvas = new Canvas(ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
+    private GraphicsContext gc = canvas.getGraphicsContext2D();
+
 
     public WinScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.gameScene = gameScene;
         this.stage = stage;
 
-        Canvas canvas = new Canvas(ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
+
+        Pane root = new Pane(canvas);
 
         canvas.setOnMouseClicked(e -> {
             double clickX = e.getX();
@@ -53,12 +57,18 @@ public class WinScreen {
             }
         });
 
-        Pane root = new Pane(canvas);
-        mainMenuScene = new Scene(root,800,600);
+        winScreen = new Scene(root,800,600);
+    }
+
+    public void drawScore(GraphicsContext gc){
+        gc.setFont(new Font("Arial", 40));
+        gc.setFill(Color.LIGHTYELLOW);
+        gc.fillText(String.valueOf(game.getScore()), 440, 309);
     }
 
     public void show() {
-        stage.setScene(mainMenuScene);
+        drawScore(gc);
+        stage.setScene(winScreen);
     }
 
 

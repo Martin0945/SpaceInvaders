@@ -11,9 +11,9 @@ import java.util.logging.Logger;
      * enemies drop bombs, player picks-up, add into inventory, use with 2,
      * add how many of these two powerups you have in the right top corner
      * make bomb projectiles, when hit first enemy -> deal dmg in radius 30x30?
-     * write score on game won screen, add play again, exit, show highscore
+     * won screen: show highscore
+     * main menu: exit
      * save top 10 scores into json, and show it when clicked highscore table
-     * add exit and replay to lose screen, add score to lose screen
      * add level editor - load from file **hardest**
      * add boss level - **only if time**
      *
@@ -35,9 +35,9 @@ public class Game {
     Player player;
 
     private List<Enemy> enemies;
-    private int basicCount = 3;
-    private int strongCount = 2;
-    private int tankCount = 1;
+    private int basicCount;
+    private int strongCount;
+    private int tankCount;
     private double enemyMoveSpeed = 1;
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -301,7 +301,7 @@ public class Game {
 
     private void setLevels(){
         levels = new ArrayList<>();
-        levels.add(new LevelConfig(1,0,0));
+        levels.add(new LevelConfig(10,10,0));
         levels.add(new LevelConfig(1,1,0));
         levels.add(new LevelConfig(1,0,0));
         currLevel = 0;

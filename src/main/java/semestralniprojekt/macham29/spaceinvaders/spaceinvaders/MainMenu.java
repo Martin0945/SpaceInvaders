@@ -10,6 +10,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import static javafx.application.Platform.exit;
+
 
 public class MainMenu {
     private final Scene mainMenuScene;
@@ -28,16 +30,20 @@ public class MainMenu {
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
 
+
+
         canvas.setOnMouseClicked(e -> {
             double clickX = e.getX();
             double clickY = e.getY();
             if(clickX >= 274 && clickX <= 525 && clickY >= 337 && clickY <= 396){
                 game.start();
                 stage.setScene(gameScene);
-                game.setGameState(GameState.LEVEL_PAUSE);
             }
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
                 //TODO show higscore table
+            }
+            if(clickX >= 342 && clickX <= 450 && clickY >= 491 && clickY <= 545){
+                exit();
             }
         });
 

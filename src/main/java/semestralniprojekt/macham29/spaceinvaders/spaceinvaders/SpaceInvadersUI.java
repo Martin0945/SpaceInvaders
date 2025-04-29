@@ -58,6 +58,7 @@ public class SpaceInvadersUI extends Application {
 
         Menu menu = new Menu(game, scene, stage);
         WinScreen winScreen = new WinScreen(game, scene, stage);
+        LoseScreen loseScreen = new LoseScreen(game, scene, stage);
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
@@ -74,7 +75,7 @@ public class SpaceInvadersUI extends Application {
                     winScreen.show();
 
                 }else if(game.getGameState() == GameState.LOST){
-                    gc.drawImage(loseScreen, 0, 0, bgrWidth, bgrHeight);
+                    loseScreen.show();
                 }else if (game.getGameState() == GameState.MAIN_MENU){
                     mainMenu.show();
                 }else if(game.getGameState() == GameState.LEVEL_PAUSE){
