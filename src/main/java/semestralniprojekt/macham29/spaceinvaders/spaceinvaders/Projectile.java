@@ -45,6 +45,10 @@ public class Projectile {
         }
     }
 
+    public boolean isEnemyShotOffScrean(){
+        return y > ImageId.BACKGROUND.getHeight();
+    }
+
     public double getX() { return x; }
     public double getY() { return y; }
 

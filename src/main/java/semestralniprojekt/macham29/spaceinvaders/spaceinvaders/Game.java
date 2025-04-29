@@ -29,6 +29,7 @@ public class Game {
     private List<Projectile> enemyProjectiles;
     private List<Projectile> strongEnemyProjectiles;
     private List<Powerup> extraLives;
+
     private int score;
     private GameState gameState;
     Player player;
@@ -59,7 +60,7 @@ public class Game {
     public void start() {
         setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
-        //gameState = GameState.PLAYING;
+        gameState = GameState.LEVEL_PAUSE;
         playerProjectiles = new ArrayList<>();
         enemyProjectiles = new ArrayList<>();
         strongEnemyProjectiles = new ArrayList<>();
@@ -83,6 +84,7 @@ public class Game {
                 playerProjectiles.clear();
                 enemyProjectiles.clear();
                 strongEnemyProjectiles.clear();
+                extraLives.clear();
                 score += player.getHealth() * 500;
                 player.setX(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2);
                 player.setY(550);
@@ -227,6 +229,8 @@ public class Game {
 
             if(p!=null) enemyProjectiles.add(p);
             if(strongShots != null)strongEnemyProjectiles.addAll(strongShots);
+
+
         }
     }
 
@@ -297,9 +301,9 @@ public class Game {
 
     private void setLevels(){
         levels = new ArrayList<>();
-        levels.add(new LevelConfig(20,0,0));
-        levels.add(new LevelConfig(20,10,0));
-        levels.add(new LevelConfig(20,15,10));
+        levels.add(new LevelConfig(1,0,0));
+        levels.add(new LevelConfig(1,1,0));
+        levels.add(new LevelConfig(1,0,0));
         currLevel = 0;
     }
 

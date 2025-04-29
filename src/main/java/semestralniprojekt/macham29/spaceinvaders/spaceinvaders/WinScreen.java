@@ -38,18 +38,17 @@ public class WinScreen {
         canvas.setOnMouseClicked(e -> {
             double clickX = e.getX();
             double clickY = e.getY();
-            if(clickX >= 274 && clickX <= 525 && clickY >= 337 && clickY <= 396){
+            if(clickX >= 196 && clickX <= 537 && clickY >= 328 && clickY <= 385){
                 game.start();
-                stage.setScene(gameScene);
-                game.setGameState(GameState.LEVEL_PAUSE);
-            }
-            if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
-                game.setGameState(GameState.PLAYING);
                 stage.setScene(gameScene);
             }
 
-            if(clickX >= 347 && clickX <= 455 && clickY >= 490 && clickY <= 545){
-                logger.info("Exiting game after pressing exit in menu");
+            if(clickX >= 196 && clickX <= 537 && clickY >= 402 && clickY <= 458){
+                //TODO show highscore
+            }
+
+            if(clickX >= 334 && clickX <= 438 && clickY >= 480 && clickY <= 532){
+                logger.info("Exiting game after pressing exit in Victory screen");
                 exit();
             }
         });

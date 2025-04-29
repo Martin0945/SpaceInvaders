@@ -37,9 +37,7 @@ public class SpaceInvadersUI extends Application {
     private Image strongImg;
     private Image tankImg;
     private Image bossImage;
-    private Image winScreen;
     private Image loseScreen;
-    private Image extraLivesImg;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -59,6 +57,7 @@ public class SpaceInvadersUI extends Application {
         game.setGameState(GameState.MAIN_MENU);
 
         Menu menu = new Menu(game, scene, stage);
+        WinScreen winScreen = new WinScreen(game, scene, stage);
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
@@ -72,7 +71,8 @@ public class SpaceInvadersUI extends Application {
                     gc.strokeRect(0, 0, bgrWidth, bgrHeight);
 
                 }else if(game.getGameState() == GameState.WON){
-                    gc.drawImage(winScreen, 0, 0, bgrWidth, bgrHeight);
+                    winScreen.show();
+
                 }else if(game.getGameState() == GameState.LOST){
                     gc.drawImage(loseScreen, 0, 0, bgrWidth, bgrHeight);
                 }else if (game.getGameState() == GameState.MAIN_MENU){
@@ -115,9 +115,6 @@ public class SpaceInvadersUI extends Application {
             if(event.getCode() == KeyCode.D){
                 game.player.moveRight();
             }
-            if(event.getCode() == KeyCode.SHIFT){ //just for now, to test
-                game.player.loseLife();
-            }
             if(event.getCode() == KeyCode.SPACE){
                 game.getPlayerProjectiles().add(game.player.shoot());
             }
@@ -147,9 +144,11 @@ public class SpaceInvadersUI extends Application {
         game.getPlayerProjectiles().removeIf(Projectile::isOffScrean);
 
         drawEnemyProjectiles(gc);
+        game.getEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScrean);
+        game.getStrongEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScrean);
         drawEnemies(gc);
 
-        drawExtraLives(gc);
+        //drawExtraLives(gc);
         drawScore(gc);
 
     }
@@ -162,9 +161,7 @@ public class SpaceInvadersUI extends Application {
         strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
         tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
         bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
-        winScreen = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
         loseScreen = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
-        extraLivesImg = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);
