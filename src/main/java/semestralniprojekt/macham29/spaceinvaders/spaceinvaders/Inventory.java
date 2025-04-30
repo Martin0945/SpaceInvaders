@@ -4,25 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Inventory {
-    private List<Powerup> powerups;
+    private List<Powerup> multipliers = new ArrayList<>();
+    private List<Powerup> bombs = new ArrayList<>();
 
-    public Inventory() {
-        powerups = new ArrayList<>();
+    public void addMult(Powerup p) {
+        multipliers.add(p);
     }
 
-    public void add(Powerup p) {
-        powerups.add(p);
+    public List<Powerup> getMultipliers() {
+        return multipliers;
     }
 
-    public void use(int index, Player player) {
-        if (index >= 0 && index < powerups.size()) {
-            powerups.get(index).activate(player);
-            powerups.remove(index);
+    public void useMultiplier() {
+        if (!multipliers.isEmpty()) {
+            multipliers.remove(0);
         }
-    }
-
-    public List<Powerup> getPowerups() {
-        return powerups;
     }
 }
 

@@ -48,12 +48,6 @@ public class Player extends Entity {
         health++;
     }
 
-    public void usePowerup(int index) {
-        inventory.use(index, this);
-    }
-
-    public Inventory getInventory() { return inventory; }
-
     @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(x, y, ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());

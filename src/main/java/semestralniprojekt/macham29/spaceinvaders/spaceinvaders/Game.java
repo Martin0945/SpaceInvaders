@@ -7,7 +7,6 @@ import java.util.logging.Logger;
 
 /*
 ************TODO*************
-     * enemies drop hearts, player pick-up hearts, add life
      * enemies drop score-multiplier, player picks-up, add into inventory, use with 1, times two for 5s, add indicator when active
      * enemies drop bombs, player picks-up, add into inventory, use with 2,
      * add how many of these two powerups you have in the right top corner
@@ -29,10 +28,17 @@ public class Game {
     private List<Projectile> enemyProjectiles;
     private List<Projectile> strongEnemyProjectiles;
     private List<Powerup> extraLives;
+    private List<Powerup> scoreMultipliers;
 
     private int score;
+    private boolean scoreMultiplierActive = false;
+    private long multiplierActivatedAt = 0;
+    private final long multiplierDuration = 4000; // 4 seconds
+
+
     private GameState gameState;
     Player player;
+    Inventory inventory;
 
     private List<Enemy> enemies;
     private int basicCount;
@@ -43,57 +49,50 @@ public class Game {
     private boolean movingRightS = true;
     private boolean movingRightT = false;
 
-    private double heartDropSpeed = 1.5;
+    private double powerupSpeed = 2;
 
     private static final Random random = new Random();
 
+    private double dropChanceB = 0.05;
+    private double dropChanceS = 0.12;
+    private double dropChanceT = 0.09;
 
-    private double heartDropB = 0.05;
-    private double heartDropS = 0.1;
-    private double heartDropT = 0.15;
-
-    private double scoreDropB;
-    private double scoreDropS;
-    private double scoreDropT;
-
-    private double bombDropB;
-    private double bombDropS;
-    private double bombDropT;
 
     public void start() {
         setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
+        inventory = new Inventory();
         gameState = GameState.LEVEL_PAUSE;
         playerProjectiles = new ArrayList<>();
         enemyProjectiles = new ArrayList<>();
         strongEnemyProjectiles = new ArrayList<>();
         extraLives = new ArrayList<>();
+        scoreMultipliers = new ArrayList<>();
         score = 0;
         spawnEnemies();
     }
 
     public void update() {
+        if (scoreMultiplierActive && System.currentTimeMillis() - multiplierActivatedAt > multiplierDuration) {
+            scoreMultiplierActive = false;
+        }
+
         moveEnemies();
         checkEnemyCollisions();
         enemiesShoot();
         checkPlayerCollisions();
+
         for(Powerup p : extraLives){
-            p.update(heartDropSpeed);
+            p.update(powerupSpeed);
         }
+        for(Powerup p : scoreMultipliers){
+            p.update(powerupSpeed);
+        }
+
         if(isWon()){
             if(currLevel < levels.size()-1){
                 setGameState(GameState.LEVEL_PAUSE);
-
-                playerProjectiles.clear();
-                enemyProjectiles.clear();
-                strongEnemyProjectiles.clear();
-                extraLives.clear();
-                score += player.getHealth() * 500;
-                player.setX(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2);
-                player.setY(550);
-
-                currLevel++;
-                spawnEnemies();
+                setNextLevel();
                 logger.info("Level won, next level");
             }else{
                 setGameState(GameState.WON);
@@ -104,6 +103,25 @@ public class Game {
             setGameState(GameState.LOST);
             logger.info("Game lost");
         }
+    }
+
+    private void setNextLevel() {
+        playerProjectiles.clear();
+        enemyProjectiles.clear();
+        strongEnemyProjectiles.clear();
+        //extraLives.clear();
+        int multiplier;
+        if(scoreMultiplierActive){
+            multiplier = 2;
+        }else{
+            multiplier = 1;
+        }
+        score += player.getHealth() * 500 * multiplier;
+        player.setX(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2);
+        player.setY(550);
+
+        currLevel++;
+        spawnEnemies();
     }
 
     private void spawnEnemies() {
@@ -239,7 +257,8 @@ public class Game {
 
     private void checkPlayerCollisions(){
         List <Projectile> projToRemove = new ArrayList<>();
-        List <Powerup> powToRemove = new ArrayList<>();
+        List <Powerup> heartToRemove = new ArrayList<>();
+        List <Powerup> multToRemove = new ArrayList<>();
 
         for(Projectile p : enemyProjectiles){
             if (p.getBoundingBox().intersects(player.getBoundingBox())){
@@ -258,9 +277,17 @@ public class Game {
 
         for(Powerup p : extraLives){
             if(p.getBoundingBox().intersects(player.getBoundingBox())){
-                powToRemove.add(p);
-                logger.fine("Removed " + powToRemove.size() + " extra lives");
+                heartToRemove.add(p);
+                logger.fine("Removed " + heartToRemove.size() + " extra lives");
                 break;
+            }
+        }
+
+        for (Powerup p : scoreMultipliers){
+            if(p.getBoundingBox().intersects(player.getBoundingBox())){
+                multToRemove.add(p);
+                inventory.addMult(p);
+                logger.fine("Removed " + multToRemove.size() + " score multipliers");
             }
         }
 
@@ -268,60 +295,79 @@ public class Game {
             player.takeDamage(1);
         }
 
-        if(!powToRemove.isEmpty()){
+        if(!heartToRemove.isEmpty()){
             player.addLife();
             logger.fine("Added 1 life");
         }
 
-        extraLives.removeAll(powToRemove);
+        if(!multToRemove.isEmpty()){
+            inventory.addMult(multToRemove.getFirst());
+        }
+
+        extraLives.removeAll(heartToRemove);
+        scoreMultipliers.removeAll(multToRemove);
         enemyProjectiles.removeAll(projToRemove);
         strongEnemyProjectiles.removeAll(projToRemove);
     }
 
     private void calculateScore(List<Enemy> enemyToCalc){
+        int multiplier;
+        if(scoreMultiplierActive) {
+            multiplier = 2;
+        }else{
+            multiplier = 1;
+        }
         for (Enemy e : enemyToCalc){
             if(e.getType().equals(EnemyType.BASIC)){
-                score += 100;
+                score += 100*multiplier;
             }else if(e.getType().equals(EnemyType.STRONG)){
-                score += 200;
+                score += 200*multiplier;
             }else{
-                score += 300;
+                score += 300*multiplier;
             }
         }
     }
 
+    public void activateScoreMultiplier(){
+        scoreMultiplierActive = true;
+        multiplierActivatedAt = System.currentTimeMillis();
+    }
+
     private boolean isWon(){
-        if(player.getHealth() > 0 && enemies.isEmpty()){
-            return true;
-        }else{
-            return false;
-        }
+        return (player.getHealth() > 0 && enemies.isEmpty());
     }
 
     private boolean isLost(){
-        if(player.getHealth() <= 0){
-            return true;
-        }
-        return false;
+        return(player.getHealth() <= 0);
     }
 
     private void dropPowerups(List <Enemy> enemies){
         for (Enemy e : enemies){
             if(e.getType().equals(EnemyType.BASIC)){
-                if(random.nextDouble() < heartDropB){
+                if(random.nextDouble() < dropChanceB) {
                     extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                }
+                if(random.nextDouble() < dropChanceB){
+                    scoreMultipliers.add(new ScoreMultiplier(e.getX(), e.getY()));
                 }
             }else if(e.getType().equals(EnemyType.STRONG)){
-                if(random.nextDouble() < heartDropS){
+                if(random.nextDouble() < dropChanceS){
                     extraLives.add(new ExtraLife(e.getX(), e.getY()));
                 }
+                if(random.nextDouble() < dropChanceS){
+                    scoreMultipliers.add(new ScoreMultiplier(e.getX(), e.getY()));
+                }
             }else{
-                if(random.nextDouble() < heartDropT){
+                if(random.nextDouble() < dropChanceT){
                     extraLives.add(new ExtraLife(e.getX(), e.getY()));
+                }
+                if(random.nextDouble() < dropChanceT){
+                    scoreMultipliers.add(new ScoreMultiplier(e.getX(), e.getY()));
                 }
             }
         }
     }
+
 
     private void setLevels(){
         levels = new ArrayList<>();
@@ -367,6 +413,14 @@ public class Game {
 
     public List<Powerup> getExtraLives() {
         return extraLives;
+    }
+
+    public List<Powerup> getScoreMultipliers() {
+        return scoreMultipliers;
+    }
+
+    public Inventory getInventory() {
+        return inventory;
     }
 }
 
