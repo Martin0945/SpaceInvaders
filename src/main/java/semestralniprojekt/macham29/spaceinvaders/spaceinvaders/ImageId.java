@@ -9,7 +9,7 @@ public enum ImageId {
     PLAYER("player3.png", 50, 40),
     HEART("heart.png",60,50),
     TIMESTWO("Timestwo.png",70,60),
-    BOMB("Bomb.png",20,20),
+    BOMB("Bomb.png",50,40),
     BACKGROUND("background.png",800,600),
     WINSCREEN("winScreen.png",800,600),
     LOSESCREEN("losescreen.png",800,600),

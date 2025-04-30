@@ -9,11 +9,6 @@ public class ExtraLife extends Powerup{
     }
 
     @Override
-    public void activate(Player player) {
-        player.addLife();
-    }
-
-    @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(x, y, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
     }

@@ -10,10 +10,12 @@ public abstract class Powerup {
         this.y = y;
     }
 
-    public abstract void activate(Player player);
-
     public void update(double speed) {
         y += speed;
+    }
+
+    public boolean isOffScreen(){
+     return y >= ImageId.BACKGROUND.getHeight();
     }
 
     public abstract BoundingBox getBoundingBox();

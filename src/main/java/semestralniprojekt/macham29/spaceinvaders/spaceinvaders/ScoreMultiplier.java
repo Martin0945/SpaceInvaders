@@ -8,9 +8,6 @@ public class ScoreMultiplier extends Powerup{
     }
 
     @Override
-    public void activate(Player player) {}
-
-    @Override
     public BoundingBox getBoundingBox() {
         return new BoundingBox(x, y, ImageId.TIMESTWO.getWidth(), ImageId.TIMESTWO.getHeight());
     }

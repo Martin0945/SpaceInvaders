@@ -38,6 +38,7 @@ public class SpaceInvadersUI extends Application {
     private Image tankImg;
     private Image bossImage;
     private Image scoreMultImage;
+    private Image bombImage;
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
@@ -65,6 +66,11 @@ public class SpaceInvadersUI extends Application {
                 if(game.getGameState() == GameState.PLAYING) {
                     drawImages(gc, bgrImage, playerImage, heartImage);
                     game.update();
+                    if(game.isScoreMultiplierActive()){
+                        gc.setStroke(Color.GOLD);
+                        gc.setLineWidth(5);
+                        gc.strokeRect(0, 0, bgrWidth, bgrHeight);
+                    }
 
                 }else if (game.getGameState() == GameState.PAUSED) {
                     gc.setStroke(Color.RED);
@@ -128,6 +134,13 @@ public class SpaceInvadersUI extends Application {
                     game.getInventory().useMultiplier();
                 }
             }
+            if(event.getCode() == KeyCode.DIGIT2){
+                if(!game.getInventory().getBombs().isEmpty()){
+                    BombProjectile bomb = new BombProjectile(game.player.getX() + ImageId.PLAYER.getWidth()/2, game.player.getY());
+                    game.getBombProjectiles().add(bomb);
+                    game.getInventory().useBomb();
+                }
+            }
         });
 
 
@@ -156,8 +169,16 @@ public class SpaceInvadersUI extends Application {
         drawEnemies(gc);
 
         drawExtraLives(gc);
+        game.getExtraLives().removeIf(Powerup::isOffScreen);
         drawScoreMult(gc);
+        game.getScoreMultipliers().removeIf(Powerup::isOffScreen);
+        drawBombPowerups(gc);
+        game.getBombPowerups().removeIf(Powerup::isOffScreen);
+        drawBombProjectiles(gc);
+        game.getBombProjectiles().removeIf(Powerup::isOffScreen);
+
         drawScore(gc);
+        drawInventory(gc);
 
     }
 
@@ -170,6 +191,7 @@ public class SpaceInvadersUI extends Application {
         tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
         bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
         scoreMultImage = new Image(getClass().getResourceAsStream("/"+ImageId.TIMESTWO.getFileName()));
+        bombImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOMB.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);
@@ -238,6 +260,31 @@ public class SpaceInvadersUI extends Application {
     public void drawScoreMult(GraphicsContext gc){
         for(Powerup p : game.getScoreMultipliers()){
             gc.drawImage(scoreMultImage, p.getX(), p.getY(), ImageId.TIMESTWO.getWidth(), ImageId.TIMESTWO.getHeight() );
+        }
+    }
+
+    public void drawBombPowerups(GraphicsContext gc){
+        for(Powerup p : game.getBombPowerups()){
+            gc.drawImage(bombImage, p.getX(), p.getY(), ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight() );
+        }
+    }
+
+    public void drawInventory(GraphicsContext gc){
+        gc.drawImage(scoreMultImage, 750, -5, ImageId.TIMESTWO.getWidth(), ImageId.TIMESTWO.getHeight());
+        gc.drawImage(bombImage, 760, 30, ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight());
+
+        gc.setFont(new Font("Arial", 30));
+        gc.setFill(Color.GOLD);
+        gc.fillText((game.getInventory().getMultipliers().size()) + "x", 730, 30);
+
+        gc.setFont(new Font("Arial", 30));
+        gc.setFill(Color.GREY);
+        gc.fillText((game.getInventory().getBombs().size()) + "x", 730, 60);
+    }
+
+    public void drawBombProjectiles(GraphicsContext gc){
+        for(Powerup p : game.getBombProjectiles()){
+            gc.drawImage(bombImage, p.getX(), p.getY(), ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight() );
         }
     }
 
