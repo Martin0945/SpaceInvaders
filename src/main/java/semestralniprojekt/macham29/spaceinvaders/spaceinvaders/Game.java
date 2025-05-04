@@ -7,14 +7,8 @@ import java.util.logging.Logger;
 
 /*
 ************TODO*************
-     * enemies drop bombPowerups, player picks-up, add into inventory, use with 2,
-     * add how many of these two powerups you have in the right top corner
-     * make bomb projectiles, when hit first enemy -> deal dmg in radius 30x30?
-     * won screen: show highscore
-     * save top 10 scores into json, and show it when clicked highscore table
      * add level editor - load from file **hardest**
      * add boss level - **only if time**
-     *
  */
 
 public class Game {
@@ -40,6 +34,7 @@ public class Game {
     private GameState gameState;
     Player player;
     Inventory inventory;
+    HighscoreManager highscoreManager = new HighscoreManager();
 
     private List<Enemy> enemies;
     private int basicCount;
@@ -59,11 +54,13 @@ public class Game {
     private double dropChanceS = 0.10;
     private double dropChanceT = 0.08;
 
+    private boolean fromWinMenu = false;
 
     public void start() {
         setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
         inventory = new Inventory();
+        highscoreManager.makeFile();
         gameState = GameState.LEVEL_PAUSE;
         playerProjectiles = new ArrayList<>();
         enemyProjectiles = new ArrayList<>();
@@ -72,7 +69,6 @@ public class Game {
         scoreMultipliers = new ArrayList<>();
         bombPowerups = new ArrayList<>();
         bombProjectiles = new ArrayList<>();
-
 
         score = 0;
         spawnEnemies();
@@ -109,6 +105,7 @@ public class Game {
                 logger.info("Level won, next level");
             }else{
                 score += player.getHealth() * 500;
+                highscoreManager.updateHighScores(score);
                 setGameState(GameState.WON);
                 logger.info("Game won");
             }
@@ -123,7 +120,6 @@ public class Game {
         playerProjectiles.clear();
         enemyProjectiles.clear();
         strongEnemyProjectiles.clear();
-        //extraLives.clear();
         int multiplier;
         if(scoreMultiplierActive){
             multiplier = 2;
@@ -425,6 +421,13 @@ public class Game {
         currLevel = 0;
     }
 
+    public void fromWinMenu() {
+        fromWinMenu = !fromWinMenu;
+    }
+    public boolean isFromWinMenu() {
+        return fromWinMenu;
+    }
+
     public Player getPlayer() { return player; }
 
     public GameState getGameState() {
@@ -481,6 +484,10 @@ public class Game {
 
     public List<BombProjectile> getBombProjectiles() {
         return bombProjectiles;
+    }
+
+    public HighscoreManager getHighscoreManager() {
+        return highscoreManager;
     }
 }
 

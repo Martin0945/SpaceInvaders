@@ -60,17 +60,13 @@ public class SpaceInvadersUI extends Application {
         Menu menu = new Menu(game, scene, stage);
         WinScreen winScreen = new WinScreen(game, scene, stage);
         LoseScreen loseScreen = new LoseScreen(game, scene, stage);
+        HighScoreScene highScoreScene = new HighScoreScene(game, scene, stage);
 
         AnimationTimer timer = new AnimationTimer() {
             public void handle(long now) {
                 if(game.getGameState() == GameState.PLAYING) {
                     drawImages(gc, bgrImage, playerImage, heartImage);
                     game.update();
-                    if(game.isScoreMultiplierActive()){
-                        gc.setStroke(Color.GOLD);
-                        gc.setLineWidth(5);
-                        gc.strokeRect(0, 0, bgrWidth, bgrHeight);
-                    }
 
                 }else if (game.getGameState() == GameState.PAUSED) {
                     gc.setStroke(Color.RED);
@@ -97,6 +93,8 @@ public class SpaceInvadersUI extends Application {
                     }
                 }else if(game.getGameState() == GameState.MENU){
                     menu.show();
+                }else if(game.getGameState() == GameState.HIGHSCORE_TABLE){
+                    highScoreScene.show();
                 }
             }
         };
@@ -178,6 +176,7 @@ public class SpaceInvadersUI extends Application {
         game.getBombProjectiles().removeIf(Powerup::isOffScreen);
 
         drawScore(gc);
+
         drawInventory(gc);
 
     }
@@ -240,6 +239,12 @@ public class SpaceInvadersUI extends Application {
         gc.setFont(new Font("Arial", 30));
         gc.setFill(Color.WHITE);
         gc.fillText(String.valueOf(game.getScore()), 35, 120);
+
+        if(game.isScoreMultiplierActive()){
+            gc.setStroke(Color.GOLD);
+            gc.setLineWidth(5);
+            gc.strokeRect(0, 0, bgrWidth, bgrHeight);
+        }
     }
 
     public void drawLevelPause(GraphicsContext gc){

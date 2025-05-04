@@ -18,7 +18,7 @@ import static javafx.application.Platform.exit;
 public class Menu {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
-    private final Scene mainMenuScene;
+    private final Scene menuScene;
     private final Scene gameScene;
     private final Stage stage;
     private final Game game;
@@ -54,11 +54,11 @@ public class Menu {
         });
 
         Pane root = new Pane(canvas);
-        mainMenuScene = new Scene(root,800,600);
+        menuScene = new Scene(root,800,600);
     }
 
     public void show() {
-        stage.setScene(mainMenuScene);
+        stage.setScene(menuScene);
     }
 
 

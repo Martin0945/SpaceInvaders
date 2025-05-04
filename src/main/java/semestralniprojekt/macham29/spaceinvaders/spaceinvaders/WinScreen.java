@@ -48,7 +48,8 @@ public class WinScreen {
             }
 
             if(clickX >= 196 && clickX <= 537 && clickY >= 402 && clickY <= 458){
-                //TODO show highscore
+                game.fromWinMenu();
+                game.setGameState(GameState.HIGHSCORE_TABLE);
             }
 
             if(clickX >= 334 && clickX <= 438 && clickY >= 480 && clickY <= 532){

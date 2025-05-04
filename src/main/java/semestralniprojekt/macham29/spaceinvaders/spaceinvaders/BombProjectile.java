@@ -20,7 +20,6 @@ public class BombProjectile extends Powerup {
 
     public boolean isOffScreen() {
         if(y < 0) {
-            System.out.println("removed");
             return true;
         }
         return false;

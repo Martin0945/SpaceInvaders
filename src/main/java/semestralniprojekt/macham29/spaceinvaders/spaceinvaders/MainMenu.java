@@ -19,18 +19,18 @@ public class MainMenu {
     private final Stage stage;
     private final Game game;
 
+
     public MainMenu(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.gameScene = gameScene;
         this.stage = stage;
+
         Canvas canvas = new Canvas(ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.MAINMENU.getFileName()));
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
-
-
 
         canvas.setOnMouseClicked(e -> {
             double clickX = e.getX();
@@ -40,7 +40,7 @@ public class MainMenu {
                 stage.setScene(gameScene);
             }
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
-                //TODO show higscore table
+                game.setGameState(GameState.HIGHSCORE_TABLE);
             }
             if(clickX >= 342 && clickX <= 450 && clickY >= 491 && clickY <= 545){
                 exit();
@@ -51,7 +51,7 @@ public class MainMenu {
         mainMenuScene = new Scene(root,800,600);
     }
 
-        public void show() {
+    public void show() {
             stage.setScene(mainMenuScene);
         }
 
