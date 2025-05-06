@@ -1,0 +1,45 @@
+{
+  "dropChances": {
+    "basic": 0.04,
+    "strong": 0.10,
+    "tank": 0.08
+  },
+  "levels": [
+    {
+      "basic": 20,
+      "strong": 0,
+      "tank": 0
+    },
+    {
+      "basic": 20,
+      "strong": 10,
+      "tank": 0
+    },
+    {
+      "basic": 15,
+      "strong": 15,
+      "tank": 10
+    }
+  ],
+
+  "enemyMoveSpeed": 1,
+  "playerSpeed": 20,
+  "powerupSpeed": 2,
+  "bombShotSpeed": 2,
+
+  "pointsMultiplier": 2,
+  "multiplierDuration" :4000,
+
+  "basicPoints": 100,
+  "strongPoints": 200,
+  "tankPoints": 300,
+
+  "basicHealth" : 1,
+  "strongHealth" : 1,
+  "tankHealth" : 3,
+  "enemyProjectileDMG": 1,
+
+  "playerProjectileDMG": 1,
+  "bombDamage": 3
+
+}

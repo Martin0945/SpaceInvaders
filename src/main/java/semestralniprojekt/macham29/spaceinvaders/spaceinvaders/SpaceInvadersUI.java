@@ -115,13 +115,13 @@ public class SpaceInvadersUI extends Application {
                 return;
             }
             if(event.getCode() == KeyCode.A){
-                game.player.moveLeft();
+                game.getPlayer().moveLeft();
             }
             if(event.getCode() == KeyCode.D){
-                game.player.moveRight();
+                game.getPlayer().moveRight();
             }
             if(event.getCode() == KeyCode.SPACE){
-                game.getPlayerProjectiles().add(game.player.shoot());
+                game.getPlayerProjectiles().add(game.getPlayer().shoot());
             }
             if(event.getCode() == KeyCode.ESCAPE){
                 game.setGameState(GameState.MENU);
@@ -134,7 +134,7 @@ public class SpaceInvadersUI extends Application {
             }
             if(event.getCode() == KeyCode.DIGIT2){
                 if(!game.getInventory().getBombs().isEmpty()){
-                    BombProjectile bomb = new BombProjectile(game.player.getX() + ImageId.PLAYER.getWidth()/2, game.player.getY());
+                    BombProjectile bomb = new BombProjectile(game.getPlayer().getX() + ImageId.PLAYER.getWidth()/2, game.getPlayer().getY());
                     game.getBombProjectiles().add(bomb);
                     game.getInventory().useBomb();
                 }
@@ -152,9 +152,9 @@ public class SpaceInvadersUI extends Application {
     private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
-        gc.drawImage(playerImage, game.player.getX(), game.player.getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
+        gc.drawImage(playerImage, game.getPlayer().getX(), game.getPlayer().getY(), ImageId.PLAYER.getWidth(), ImageId.PLAYER.getHeight());
 
-        for(int i = 0; i < game.player.getHealth(); ++i){
+        for(int i = 0; i < game.getPlayer().getHealth(); ++i){
             gc.drawImage(heartImage, 20 + i*(ImageId.HEART.getWidth()/2), 30, ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
 

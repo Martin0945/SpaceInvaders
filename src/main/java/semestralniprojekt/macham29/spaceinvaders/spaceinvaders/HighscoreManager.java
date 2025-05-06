@@ -8,8 +8,8 @@ import java.util.List;
 public class HighscoreManager {
     private final File highscoreFile = new File("data/highscore.txt");
 
-    public List<Integer> loadHighScores() {
-        List<Integer> scores = new ArrayList<>();
+    public List<Double> loadHighScores() {
+        List<Double> scores = new ArrayList<>();
         if (!highscoreFile.exists()) {
             makeFile();
         }
@@ -17,7 +17,7 @@ public class HighscoreManager {
         try (BufferedReader reader = new BufferedReader(new FileReader(highscoreFile))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                scores.add(Integer.parseInt(line));
+                scores.add(Double.parseDouble(line));
             }
         } catch (IOException e) {
             System.out.println("Could not load highscores: " + e.getMessage());
@@ -26,9 +26,9 @@ public class HighscoreManager {
         return scores;
     }
 
-    public void saveHighScores(List<Integer> scores) {
+    public void saveHighScores(List<Double> scores) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(highscoreFile))) {
-            for (int score : scores) {
+            for (double score : scores) {
                 writer.write(score + "\n");
             }
         } catch (IOException e) {
@@ -36,8 +36,8 @@ public class HighscoreManager {
         }
     }
 
-    public void updateHighScores(int playerScore) {
-        List<Integer> scores = loadHighScores();
+    public void updateHighScores(double playerScore) {
+        List<Double> scores = loadHighScores();
         scores.add(playerScore);
         scores.sort(Collections.reverseOrder());
         if (scores.size() > 10) {

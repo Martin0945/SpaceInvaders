@@ -30,7 +30,7 @@ public class TestClass {
 
     @Test
     void playerOutOfBoundsLeft() {
-        Player player = new Player(2,0);
+        Player player = new Player(2,0, 20);
         player.moveLeft();
 
         assertTrue(player.getX() >= 0, "Player shouldn't be out of bounds, his position: " + player.getX());
@@ -38,7 +38,7 @@ public class TestClass {
 
     @Test
     void playerOutOfBoundsRight() {
-        Player player = new Player(748,0);
+        Player player = new Player(748,0, 20);
         player.moveRight();
 
         assertTrue(player.getX() <= ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth(),

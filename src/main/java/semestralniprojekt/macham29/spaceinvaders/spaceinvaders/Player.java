@@ -13,9 +13,10 @@ public class Player extends Entity {
     private double speed = 20;
     private double projectileSpeed = 8;
 
-    public Player(double x, double y) {
+    public Player(double x, double y, double speed) {
         super(x, y, 3);
         this.inventory = new Inventory();
+        this.speed = speed;
     }
 
     public void moveLeft() {

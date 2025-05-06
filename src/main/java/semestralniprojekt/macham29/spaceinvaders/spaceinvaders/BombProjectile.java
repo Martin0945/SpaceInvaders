@@ -19,10 +19,7 @@ public class BombProjectile extends Powerup {
     }
 
     public boolean isOffScreen() {
-        if(y < 0) {
-            return true;
-        }
-        return false;
+        return y < 0;
     }
 
     @Override

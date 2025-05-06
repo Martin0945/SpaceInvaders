@@ -5,12 +5,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.logging.Logger;
 
-/*
-************TODO*************
-     * add level editor - load from file **hardest**
-     * add boss level - **only if time**
- */
-
 public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
@@ -25,40 +19,80 @@ public class Game {
     private List<Powerup> bombPowerups;
     private List<BombProjectile> bombProjectiles;
 
-    private int score;
-    private boolean scoreMultiplierActive = false;
-    private long multiplierActivatedAt = 0;
-    private final long multiplierDuration = 4000; // 4 seconds
-
-
     private GameState gameState;
-    Player player;
-    Inventory inventory;
-    HighscoreManager highscoreManager = new HighscoreManager();
+    private Player player;
+    private Inventory inventory;
+    private final HighscoreManager highscoreManager = new HighscoreManager();
+    private final GameConfig config;
 
     private List<Enemy> enemies;
-    private int basicCount;
-    private int strongCount;
-    private int tankCount;
-    private double enemyMoveSpeed = 1;
+
+    private double score;
+    private boolean scoreMultiplierActive = false;
+    private long multiplierActivatedAt = 0;
+    private final long multiplierDuration;
+    private final double pointsMultiplier;
+
+    private final double basicPoints;
+    private final double strongPoints;
+    private final double tankPoints;
+
+    private final int basicHealth;
+    private final int strongHealth;
+    private final int tankHealth;
+    private final double enemyMoveSpeed;
+    private final int enemyProjectileDMG;
+
+    private final double playerSpeed;
+    private final int playerProjectileDMG;
+    private final int bombDamage;
+
     private boolean movingRightB = false;
     private boolean movingRightS = true;
     private boolean movingRightT = false;
 
-    private double powerupSpeed = 2;
-    private double bombShotSpeed = 2;
+    private final double powerupSpeed;
+    private final double bombShotSpeed;
 
     private static final Random random = new Random();
 
-    private double dropChanceB = 0.04;
-    private double dropChanceS = 0.10;
-    private double dropChanceT = 0.08;
+    private final double dropChanceB;
+    private final double dropChanceS;
+    private final double dropChanceT;
 
     private boolean fromWinMenu = false;
 
+    public Game() {
+        this.config = ConfigLoader.load("config.json");
+
+        this.dropChanceB = config.dropChances.getBasic();
+        this.dropChanceS = config.dropChances.getBasic();
+        this.dropChanceT = config.dropChances.getBasic();
+
+        this.enemyMoveSpeed = config.getEnemyMoveSpeed();
+        this.playerSpeed = config.getPlayerSpeed();
+        this.powerupSpeed = config.getPowerupSpeed();
+        this.bombShotSpeed = config.getBombShotSpeed();
+
+        this.pointsMultiplier = config.getPointsMultiplier();
+        this.multiplierDuration = config.getMultiplierDuration();
+
+        this.basicPoints = config.getBasicPoints();
+        this.strongPoints = config.getStrongPoints();
+        this.tankPoints = config.getTankPoints();
+        this.enemyProjectileDMG = config.getEnemyProjectileDMG();
+
+        this.basicHealth = config.getBasicHealth();
+        this.strongHealth = config.getStrongHealth();
+        this.tankHealth = config.getTankHealth();
+
+        this.playerProjectileDMG = config.getPlayerProjectileDMG();
+        this.bombDamage = config.getBombDamage();
+    }
+
     public void start() {
         setLevels();
-        player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550);
+        player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550, playerSpeed);
         inventory = new Inventory();
         highscoreManager.makeFile();
         gameState = GameState.LEVEL_PAUSE;
@@ -81,6 +115,9 @@ public class Game {
         }
 
         moveEnemies();
+
+        checkEnemyHealth();
+
         checkEnemyCollisions();
         enemiesShoot();
         checkPlayerCollisions();
@@ -116,13 +153,23 @@ public class Game {
         }
     }
 
+    private void checkEnemyHealth() {
+        List<Enemy> toRemove = new ArrayList<>();
+        for(Enemy e : enemies){
+            if(e.getHealth() <= 0){
+                toRemove.add(e);
+            }
+        }
+        enemies.removeAll(toRemove);
+    }
+
     private void setNextLevel() {
         playerProjectiles.clear();
         enemyProjectiles.clear();
         strongEnemyProjectiles.clear();
-        int multiplier;
+        double multiplier;
         if(scoreMultiplierActive){
-            multiplier = 2;
+            multiplier = pointsMultiplier;
         }else{
             multiplier = 1;
         }
@@ -137,39 +184,43 @@ public class Game {
     private void spawnEnemies() {
         enemies = new ArrayList<>();
 
-
-
         LevelConfig currLevelConfig = levels.get(currLevel);
-        basicCount = currLevelConfig.getBasicCount();
-        strongCount = currLevelConfig.getStrongCount();
-        tankCount = currLevelConfig.getTankCount();
+        int basicCount = currLevelConfig.getBasicCount();
+        int strongCount = currLevelConfig.getStrongCount();
+        int tankCount = currLevelConfig.getTankCount();
 
         int offset = 0;
 
         for (int i = 0; i < basicCount; i++) {
             if(i < 10){
-                enemies.add(new BasicEnemy(100+i*(ImageId.BASICENEMY.getWidth()+10),100,1, System.currentTimeMillis()));
+                enemies.add(new BasicEnemy(100+i*(ImageId.BASICENEMY.getWidth()+10),100,basicHealth, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new BasicEnemy(100+offset*(ImageId.BASICENEMY.getWidth()+10),120+ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
+                enemies.add(new BasicEnemy(100+offset*(ImageId.BASICENEMY.getWidth()+10),120+ImageId.BASICENEMY.getHeight(),basicHealth, System.currentTimeMillis()));
                 offset++;
+            }else{
+                break;
             }
         }
         offset = 0;
         for (int i = 0; i < strongCount; i++) {
             if(i < 10){
-                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),140+2*ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
+                enemies.add(new StrongEnemy(100+i*(ImageId.STRONGENEMY.getWidth()+10),140+2*ImageId.BASICENEMY.getHeight(),strongHealth, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),160+3*ImageId.BASICENEMY.getHeight(),1, System.currentTimeMillis()));
+                enemies.add(new StrongEnemy(100+offset*(ImageId.STRONGENEMY.getWidth()+10),160+3*ImageId.BASICENEMY.getHeight(),strongHealth, System.currentTimeMillis()));
                 offset++;
+            }else{
+                break;
             }
         }
         offset=0;
         for (int i = 0; i < tankCount; i++) {
             if(i < 10){
-                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),3, System.currentTimeMillis()));
+                enemies.add(new TankEnemy(100+i*(ImageId.TANKENEMY.getWidth()+10),120+enemies.get(basicCount).getY(),tankHealth, System.currentTimeMillis()));
             }else if (i < 20){
-                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),3, System.currentTimeMillis()));
+                enemies.add(new TankEnemy(100+offset*(ImageId.TANKENEMY.getWidth()+10),140+ImageId.TANKENEMY.getHeight()+enemies.get(basicCount).getY(),tankHealth, System.currentTimeMillis()));
                 offset++;
+            }else{
+                break;
             }
         }
     }
@@ -182,7 +233,6 @@ public class Game {
         double rightBorderB = ImageId.BACKGROUND.getWidth() - ImageId.BASICENEMY.getWidth();
         double rightBorderS = ImageId.BACKGROUND.getWidth() - ImageId.STRONGENEMY.getWidth();
         double rightBorderT = ImageId.BACKGROUND.getWidth() - ImageId.TANKENEMY.getWidth();
-
 
         //Basic enemy movement
         double minXB = basicEnemies.stream().mapToDouble(Enemy::getX).min().orElse(0);
@@ -225,7 +275,7 @@ public class Game {
         for(Projectile p : playerProjectiles){
             for(Enemy e : enemies){
                 if (p.getBoundingBox().intersects(e.getBoundingBox())){
-                    e.takeDamage(1);
+                    e.takeDamage(playerProjectileDMG);
                     projToRemove.add(p);
 
                     if(e.getHealth() <= 0){
@@ -311,7 +361,7 @@ public class Game {
         }
 
         if(!projToRemove.isEmpty()){
-            player.takeDamage(1);
+            player.takeDamage(enemyProjectileDMG);
         }
 
         if(!heartToRemove.isEmpty()){
@@ -329,19 +379,19 @@ public class Game {
     }
 
     private void calculateScore(List<Enemy> enemyToCalc){
-        int multiplier;
+        double multiplier;
         if(scoreMultiplierActive) {
-            multiplier = 2;
+            multiplier = pointsMultiplier;
         }else{
             multiplier = 1;
         }
         for (Enemy e : enemyToCalc){
             if(e.getType().equals(EnemyType.BASIC)){
-                score += 100*multiplier;
+                score += basicPoints*multiplier;
             }else if(e.getType().equals(EnemyType.STRONG)){
-                score += 200*multiplier;
+                score += strongPoints*multiplier;
             }else{
-                score += 300*multiplier;
+                score += tankPoints*multiplier;
             }
         }
     }
@@ -394,7 +444,7 @@ public class Game {
                 if (bomb.getBoundingBox().intersects(e.getBoundingBox())) {
                     for (Enemy other : enemies) {
                         if (bomb.isInExplosionRange(other)) {
-                            other.takeDamage(3);
+                            other.takeDamage(bombDamage);
                             if (other.getHealth() <= 0 && !eneToRemove.contains(other)) {
                                 eneToRemove.add(other);
                             }
@@ -411,19 +461,18 @@ public class Game {
         enemies.removeAll(eneToRemove);
     }
 
-
-
-    private void setLevels(){
+    private void setLevels() {
         levels = new ArrayList<>();
-        levels.add(new LevelConfig(20,0,0));
-        levels.add(new LevelConfig(20,10,0));
-        levels.add(new LevelConfig(15,15,10));
+        for (LevelConfig l : config.getLevels()) {
+            levels.add(new LevelConfig(l.getBasicCount(), l.getStrongCount(), l.getTankCount()));
+        }
         currLevel = 0;
     }
 
     public void fromWinMenu() {
         fromWinMenu = !fromWinMenu;
     }
+
     public boolean isFromWinMenu() {
         return fromWinMenu;
     }
@@ -454,7 +503,7 @@ public class Game {
         return strongEnemyProjectiles;
     }
 
-    public int getScore() {
+    public double getScore() {
         return score;
     }
 

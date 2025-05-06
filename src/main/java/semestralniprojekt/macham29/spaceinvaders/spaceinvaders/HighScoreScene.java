@@ -49,7 +49,7 @@ public class HighScoreScene {
     }
 
     public void show() {
-        List<Integer> scores = game.getHighscoreManager().loadHighScores();
+        List<Double> scores = game.getHighscoreManager().loadHighScores();
         scoreBox.getChildren().clear(); // smaž staré
         for (int i = 0; i < scores.size(); i++) {
             Label scoreLabel = new Label((i + 1) + ". " + scores.get(i));

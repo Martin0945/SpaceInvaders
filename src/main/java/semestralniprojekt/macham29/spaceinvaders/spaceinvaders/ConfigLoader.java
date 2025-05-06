@@ -1,0 +1,19 @@
+package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+public class ConfigLoader {
+    public static GameConfig load(String fileName) {
+        ObjectMapper mapper = new ObjectMapper();
+        try (InputStream is = ConfigLoader.class.getResourceAsStream("/" + fileName)) {
+            return mapper.readValue(is, GameConfig.class);
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException("Cannot load config");
+        }
+    }
+}
+
