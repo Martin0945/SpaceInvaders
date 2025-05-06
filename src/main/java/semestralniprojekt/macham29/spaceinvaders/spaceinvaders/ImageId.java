@@ -14,7 +14,8 @@ public enum ImageId {
     WINSCREEN("winscreen.png",800,600),
     LOSESCREEN("LoseScreen.png",800,600),
     MAINMENU("mainmenu.png",800,600),
-    MENU("menu.png",800,600);
+    MENU("menu.png",800,600),
+    HIGHSCORE("higscoreBGR.png",800,600);
 
     private final String fileName;
     private final double width;

@@ -2,7 +2,7 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
@@ -20,12 +20,13 @@ public class HighScoreScene {
         this.game = game;
         this.stage = stage;
 
-        Image backgroundImage = new Image(getClass().getResourceAsStream("/" + ImageId.BACKGROUND.getFileName()));
+        Canvas canvas = new Canvas(ImageId.HIGHSCORE.getWidth(), ImageId.HIGHSCORE.getHeight());
+
+        Image backgroundImage = new Image(getClass().getResourceAsStream("/" + ImageId.HIGHSCORE.getFileName()));
         BackgroundImage bgrImg = new BackgroundImage(backgroundImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT);
         Background bg = new Background(bgrImg);
 
-        VBox root = new VBox(10);
-        root.setAlignment(Pos.CENTER);
+        StackPane root = new StackPane();
         root.setBackground(bg);
 
         Label title = new Label("High Scores");
@@ -34,23 +35,32 @@ public class HighScoreScene {
         scoreBox = new VBox(5);
         scoreBox.setAlignment(Pos.CENTER);
 
-        Button backButton = new Button("Back");
-        backButton.setOnAction(e -> {
-            if (game.isFromWinMenu()) {
-                game.fromWinMenu();
-                game.setGameState(GameState.WON);
-            } else {
-                game.setGameState(GameState.MAIN_MENU);
+        VBox content = new VBox(10);
+        content.setAlignment(Pos.CENTER);
+        content.getChildren().addAll(title, scoreBox);
+        root.getChildren().add(content);
+
+        root.getChildren().add(canvas);
+
+        canvas.setOnMouseClicked(e -> {
+            double clickX = e.getX();
+            double clickY = e.getY();
+            if (clickX >= 356 && clickX <= 464 && clickY >= 503 && clickY <= 557) {
+                if (game.isFromWinMenu()) {
+                    game.fromWinMenu();
+                    game.setGameState(GameState.WON);
+                } else {
+                    game.setGameState(GameState.MAIN_MENU);
+                }
             }
         });
 
-        root.getChildren().addAll(title, scoreBox, backButton);
         highScoreScene = new Scene(root, 800, 600);
     }
 
     public void show() {
         List<Double> scores = game.getHighscoreManager().loadHighScores();
-        scoreBox.getChildren().clear(); // smaž staré
+        scoreBox.getChildren().clear();
         for (int i = 0; i < scores.size(); i++) {
             Label scoreLabel = new Label((i + 1) + ". " + scores.get(i));
             scoreLabel.setStyle("-fx-font-size: 20px; -fx-text-fill: white;");
@@ -60,4 +70,3 @@ public class HighScoreScene {
         stage.setScene(highScoreScene);
     }
 }
-
