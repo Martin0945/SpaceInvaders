@@ -4,8 +4,11 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class HighscoreManager {
+    private static final Logger logger = Logger.getLogger(HighscoreManager.class.getName());
+
     private final File highscoreFile = new File("data/highscore.txt");
 
     public List<Double> loadHighScores() {
@@ -37,6 +40,7 @@ public class HighscoreManager {
     }
 
     public void updateHighScores(double playerScore) {
+        logger.info("Updating highscores");
         List<Double> scores = loadHighScores();
         scores.add(playerScore);
         scores.sort(Collections.reverseOrder());

@@ -32,7 +32,7 @@ public class Player extends Entity {
     }
 
     public Projectile shoot(){
-        logger.fine("Player shot a shot at " + x + " " + y);
+        logger.finer("Player shot a shot at " + x + " " + y);
         double projectileSpeed = 8;
         return new Projectile(x + ImageId.PLAYER.getWidth()/2, y, projectileSpeed);
     }

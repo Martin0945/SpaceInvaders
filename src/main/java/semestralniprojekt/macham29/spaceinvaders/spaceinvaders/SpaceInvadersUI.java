@@ -174,7 +174,6 @@ public class SpaceInvadersUI extends Application {
         drawScore(gc);
 
         drawInventory(gc);
-
     }
 
     public void loadImages(){
