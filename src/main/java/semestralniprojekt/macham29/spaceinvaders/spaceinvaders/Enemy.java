@@ -1,13 +1,7 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.geometry.BoundingBox;
-
 public abstract class Enemy extends Entity {
     private final EnemyType type;
-
-    private long lastShotTime;
-    private long shotInterval;
-
 
     public Enemy(double x, double y, int health, EnemyType type) {
         super(x, y, health);
@@ -19,7 +13,6 @@ public abstract class Enemy extends Entity {
     }
 
     public abstract ImageId getImageId();
-
 
     public abstract void move(double enemyMoveSpeed, boolean movingRight);
 

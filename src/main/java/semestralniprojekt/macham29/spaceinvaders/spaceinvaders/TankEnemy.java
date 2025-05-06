@@ -3,9 +3,8 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 import javafx.geometry.BoundingBox;
 
 public class TankEnemy extends Enemy{
-    private double projectileSpeed = 3;
-    private long lastShotTime = 0;
-    private long shotInterval;
+    private long lastShotTime;
+    private final long shotInterval;
 
     public TankEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.TANK);
@@ -13,7 +12,6 @@ public class TankEnemy extends Enemy{
         this.lastShotTime = lastShotTime - (long)(Math.random()*shotInterval);
 
     }
-
 
     @Override
     public void move(double moveSpeed, boolean movingRight) {
@@ -34,8 +32,9 @@ public class TankEnemy extends Enemy{
         long now = System.currentTimeMillis();
         if (now - lastShotTime >= shotInterval + Math.random()*1000) {
             lastShotTime = now;
+            double projectileSpeed = 3;
             return new Projectile(x+ImageId.TANKENEMY.getWidth()/2,
-                    y+ImageId.TANKENEMY.getHeight(),projectileSpeed);        }
+                    y+ImageId.TANKENEMY.getHeight(), projectileSpeed);        }
         return null;
 
     }

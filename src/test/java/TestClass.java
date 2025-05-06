@@ -58,7 +58,7 @@ public class TestClass {
     @Test
     void projectileLeavesScreen() {
         Projectile p = new Projectile(100, -1, 5);
-        assertTrue(p.isOffScrean(),
+        assertTrue(p.isOffScreen(),
                 "Projectile should be off screen when y < 0, position is "+p.getY());
     }
 

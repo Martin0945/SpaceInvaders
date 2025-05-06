@@ -1,31 +1,21 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.util.logging.Logger;
-
-
 import static javafx.application.Platform.exit;
 
-
 public class Menu {
-    private static final Logger logger = Logger.getLogger(Game.class.getName());
+    private static final Logger logger = Logger.getLogger(Menu.class.getName());
 
     private final Scene menuScene;
-    private final Scene gameScene;
     private final Stage stage;
-    private final Game game;
 
     public Menu(Game game, Scene gameScene, Stage stage) {
-        this.game = game;
-        this.gameScene = gameScene;
         this.stage = stage;
 
         Canvas canvas = new Canvas(ImageId.MENU.getWidth(), ImageId.MENU.getHeight());

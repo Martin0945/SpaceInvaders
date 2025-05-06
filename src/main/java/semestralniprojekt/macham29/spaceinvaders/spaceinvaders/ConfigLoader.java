@@ -11,7 +11,7 @@ public class ConfigLoader {
         try (InputStream is = ConfigLoader.class.getResourceAsStream("/" + fileName)) {
             return mapper.readValue(is, GameConfig.class);
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
             throw new RuntimeException("Cannot load config");
         }
     }

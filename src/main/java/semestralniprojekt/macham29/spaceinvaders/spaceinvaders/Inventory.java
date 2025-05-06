@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Inventory {
-    private List<Powerup> multipliers = new ArrayList<>();
-    private List<Powerup> bombs = new ArrayList<>();
+    private final List<Powerup> multipliers = new ArrayList<>();
+    private final List<Powerup> bombs = new ArrayList<>();
 
     public void addMult(Powerup p) {
         multipliers.add(p);

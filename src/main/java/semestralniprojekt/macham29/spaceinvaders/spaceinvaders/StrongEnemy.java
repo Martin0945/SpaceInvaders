@@ -6,9 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StrongEnemy extends Enemy{
-    private double projectileSpeed =4;
-    private long lastShotTime = 0;
-    private long shotInterval;
+    private long lastShotTime;
+    private final long shotInterval;
 
     public StrongEnemy(double x, double y, int health, long lastShotTime) {
         super(x, y, health, EnemyType.STRONG);
@@ -32,28 +31,23 @@ public class StrongEnemy extends Enemy{
     }
 
 
-    @Override
-    public Projectile shoot() {
-        return null;
-    }
-
     public List<Projectile> shootStrong() {
         long now = System.currentTimeMillis();
         if (now - lastShotTime >= shotInterval + Math.random() * 1000) {
             lastShotTime = now;
             List <Projectile> projectiles = new ArrayList<>();
+            double projectileSpeed = 4;
             projectiles.add(new Projectile(x+ImageId.STRONGENEMY.getWidth()/2,
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
+                    y+ImageId.STRONGENEMY.getHeight(), projectileSpeed));
             projectiles.add(new LeftShot(x,
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
+                    y+ImageId.STRONGENEMY.getHeight(), projectileSpeed));
             projectiles.add(new RightShot(x+ImageId.STRONGENEMY.getWidth(),
-                    y+ImageId.STRONGENEMY.getHeight(),projectileSpeed));
+                    y+ImageId.STRONGENEMY.getHeight(), projectileSpeed));
 
             return projectiles;
         }
         return null;
     }
-
 
     @Override
     public BoundingBox getBoundingBox() {

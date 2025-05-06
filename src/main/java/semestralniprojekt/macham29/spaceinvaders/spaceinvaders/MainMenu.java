@@ -1,13 +1,10 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import static javafx.application.Platform.exit;
@@ -15,14 +12,9 @@ import static javafx.application.Platform.exit;
 
 public class MainMenu {
     private final Scene mainMenuScene;
-    private final Scene gameScene;
     private final Stage stage;
-    private final Game game;
-
 
     public MainMenu(Game game, Scene gameScene, Stage stage) {
-        this.game = game;
-        this.gameScene = gameScene;
         this.stage = stage;
 
         Canvas canvas = new Canvas(ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
@@ -54,6 +46,5 @@ public class MainMenu {
     public void show() {
             stage.setScene(mainMenuScene);
         }
-
 
 }

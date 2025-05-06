@@ -17,15 +17,4 @@ public class DropChances {
         return tank;
     }
 
-    public void setBasic(double basic) {
-        this.basic = basic;
-    }
-
-    public void setStrong(double strong) {
-        this.strong = strong;
-    }
-
-    public void setTank(double tank) {
-        this.tank = tank;
-    }
 }

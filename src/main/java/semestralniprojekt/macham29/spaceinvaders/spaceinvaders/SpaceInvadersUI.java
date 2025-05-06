@@ -1,6 +1,5 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import com.sun.tools.javac.Main;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -18,13 +17,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
-import static javafx.application.Platform.exit;
-
 
 public class SpaceInvadersUI extends Application {
-    private static final Logger logger = Logger.getLogger(Player.class.getName());
+    private static final Logger logger = Logger.getLogger(SpaceInvadersUI.class.getName());
 
-    private Game game = new Game();
+    private final Game game = new Game();
     private long levelIntroStartTime = 0;
 
     final double bgrWidth = ImageId.BACKGROUND.getWidth();
@@ -36,7 +33,6 @@ public class SpaceInvadersUI extends Application {
     private Image basicImg;
     private Image strongImg;
     private Image tankImg;
-    private Image bossImage;
     private Image scoreMultImage;
     private Image bombImage;
 
@@ -108,7 +104,7 @@ public class SpaceInvadersUI extends Application {
                     game.setGameState(GameState.PAUSED);
                 }else{
                     game.setGameState(GameState.PLAYING);
-                    logger.info("Game is unpaused");
+                    logger.info("Game is un-paused");
                 }
             }
             if(game.getGameState() != GameState.PLAYING){
@@ -159,11 +155,11 @@ public class SpaceInvadersUI extends Application {
         }
 
         drawPlayerProjectiles(gc);
-        game.getPlayerProjectiles().removeIf(Projectile::isOffScrean);
+        game.getPlayerProjectiles().removeIf(Projectile::isOffScreen);
 
         drawEnemyProjectiles(gc);
-        game.getEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScrean);
-        game.getStrongEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScrean);
+        game.getEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScreen);
+        game.getStrongEnemyProjectiles().removeIf(Projectile::isEnemyShotOffScreen);
         drawEnemies(gc);
 
         drawExtraLives(gc);
@@ -188,14 +184,12 @@ public class SpaceInvadersUI extends Application {
         basicImg = new Image(getClass().getResourceAsStream("/"+ImageId.BASICENEMY.getFileName()));
         strongImg = new Image(getClass().getResourceAsStream("/"+ImageId.STRONGENEMY.getFileName()));
         tankImg = new Image(getClass().getResourceAsStream("/"+ImageId.TANKENEMY.getFileName()));
-        bossImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOSS.getFileName()));
         scoreMultImage = new Image(getClass().getResourceAsStream("/"+ImageId.TIMESTWO.getFileName()));
         bombImage = new Image(getClass().getResourceAsStream("/"+ImageId.BOMB.getFileName()));
 
         enemyImages.put(EnemyType.BASIC, basicImg);
         enemyImages.put(EnemyType.STRONG, strongImg);
         enemyImages.put(EnemyType.TANK, tankImg);
-        enemyImages.put(EnemyType.BOSS, bossImage);
     }
 
     public void drawPlayerProjectiles(GraphicsContext gc){

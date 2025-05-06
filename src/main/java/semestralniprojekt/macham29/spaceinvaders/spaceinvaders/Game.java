@@ -66,8 +66,8 @@ public class Game {
         this.config = ConfigLoader.load("config.json");
 
         this.dropChanceB = config.dropChances.getBasic();
-        this.dropChanceS = config.dropChances.getBasic();
-        this.dropChanceT = config.dropChances.getBasic();
+        this.dropChanceS = config.dropChances.getStrong();
+        this.dropChanceT = config.dropChances.getTank();
 
         this.enemyMoveSpeed = config.getEnemyMoveSpeed();
         this.playerSpeed = config.getPlayerSpeed();

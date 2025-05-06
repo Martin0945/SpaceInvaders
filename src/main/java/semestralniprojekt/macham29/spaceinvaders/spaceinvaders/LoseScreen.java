@@ -1,13 +1,10 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -18,19 +15,18 @@ import static javafx.application.Platform.exit;
 
 
 public class LoseScreen {
-    private static final Logger logger = Logger.getLogger(Game.class.getName());
+    private static final Logger logger = Logger.getLogger(LoseScreen.class.getName());
 
     private final Scene loseScreen;
-    private final Scene gameScene;
     private final Stage stage;
     private final Game game;
-    private Canvas canvas = new Canvas(ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
-    private GraphicsContext gc = canvas.getGraphicsContext2D();
+
+    private final Canvas canvas = new Canvas(ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
+    private final GraphicsContext gc = canvas.getGraphicsContext2D();
 
 
     public LoseScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
-        this.gameScene = gameScene;
         this.stage = stage;
 
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
