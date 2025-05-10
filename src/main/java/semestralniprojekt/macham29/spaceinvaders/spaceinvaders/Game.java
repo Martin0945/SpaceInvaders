@@ -1,5 +1,18 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.ConfigLoader;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.GameConfig;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.HighscoreManager;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.LevelConfig;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.BasicEnemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.Enemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.StrongEnemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.TankEnemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.EnemyType;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameState;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -7,12 +20,9 @@ import java.util.logging.Logger;
 
 /*
         TODO:
-            *loggers
             *save/load game
             *movement
-            *separate into packs
             *javadoc
-            *move json
             *menu buttons
  */
 
@@ -74,7 +84,7 @@ public class Game {
     private boolean fromWinMenu = false;
 
     public Game() {
-        this.config = ConfigLoader.load("config.json");
+        this.config = ConfigLoader.load("data/config.json");
 
         this.dropChanceB = config.dropChances.getBasic();
         this.dropChanceS = config.dropChances.getStrong();

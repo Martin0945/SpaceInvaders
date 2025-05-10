@@ -2,7 +2,11 @@ import javafx.geometry.BoundingBox;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.*;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.BasicEnemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.Enemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.Player;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.Projectile;
 
 public class TestClass {
 
