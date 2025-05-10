@@ -33,6 +33,7 @@ public class Menu {
                 stage.setScene(gameScene);
             }
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
+                logger.info("Resuming game");
                 game.setGameState(GameState.PLAYING);
                 stage.setScene(gameScene);
             }

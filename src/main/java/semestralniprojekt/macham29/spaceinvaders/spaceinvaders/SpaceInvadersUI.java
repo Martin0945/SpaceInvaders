@@ -38,6 +38,9 @@ public class SpaceInvadersUI extends Application {
 
     Map<EnemyType, Image> enemyImages = new HashMap<>();
 
+    private final Direction direction = new Direction();
+
+
 
 
     @Override
@@ -49,6 +52,7 @@ public class SpaceInvadersUI extends Application {
         Scene scene = new Scene(root);
 
         loadImages();
+
 
         MainMenu mainMenu = new MainMenu(game, scene, stage);
         game.setGameState(GameState.MAIN_MENU);
@@ -98,45 +102,43 @@ public class SpaceInvadersUI extends Application {
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
 
-            if(event.getCode() == KeyCode.P){
-                if(game.getGameState() != GameState.PAUSED) {
-                    logger.info("Game is paused");
-                    game.setGameState(GameState.PAUSED);
-                }else{
-                    game.setGameState(GameState.PLAYING);
-                    logger.info("Game is un-paused");
-                }
-            }
             if(game.getGameState() != GameState.PLAYING){
                 return;
             }
-            if(event.getCode() == KeyCode.A){
+            switch (event.getCode()) {
+                case A -> direction.setX(-1);
+                case D -> direction.setX(1);
+            }
+                if(event.getCode() == KeyCode.A){
                 game.getPlayer().moveLeft();
             }
             if(event.getCode() == KeyCode.D){
                 game.getPlayer().moveRight();
             }
             if(event.getCode() == KeyCode.SPACE){
+                logger.finer("Player shoots");
                 game.getPlayerProjectiles().add(game.getPlayer().shoot());
             }
             if(event.getCode() == KeyCode.ESCAPE){
+                logger.info("Paused game");
                 game.setGameState(GameState.MENU);
             }
             if(event.getCode() == KeyCode.DIGIT1){
                 if(!game.getInventory().getMultipliers().isEmpty()){
+                    logger.info("Activating score multiplier");
                     game.activateScoreMultiplier();
                     game.getInventory().useMultiplier();
                 }
             }
             if(event.getCode() == KeyCode.DIGIT2){
                 if(!game.getInventory().getBombs().isEmpty()){
+                    logger.info("Shooting bomb");
                     BombProjectile bomb = new BombProjectile(game.getPlayer().getX() + ImageId.PLAYER.getWidth()/2, game.getPlayer().getY());
                     game.getBombProjectiles().add(bomb);
                     game.getInventory().useBomb();
                 }
             }
         });
-
 
         stage.setTitle("Space Invaders");
         stage.setResizable(false);
@@ -287,7 +289,7 @@ public class SpaceInvadersUI extends Application {
     }
 
     public static void main(String[] args) {
-        boolean enableLogs = false;
+        boolean enableLogs = true;
 
         LogConfig.configureLogging(enableLogs);
 

@@ -9,12 +9,14 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 public class HighScoreScene {
     private final Scene highScoreScene;
     private final Stage stage;
     private final Game game;
     private final VBox scoreBox;
+    private static final Logger logger = Logger.getLogger(HighScoreScene.class.getName());
 
     public HighScoreScene(Game game, Scene gameScene, Stage stage) {
         this.game = game;
@@ -47,9 +49,11 @@ public class HighScoreScene {
             double clickY = e.getY();
             if (clickX >= 356 && clickX <= 464 && clickY >= 503 && clickY <= 557) {
                 if (game.isFromWinMenu()) {
+                    logger.info("Returning to win menu after pressing back button in highscore scene");
                     game.fromWinMenu();
                     game.setGameState(GameState.WON);
                 } else {
+                    logger.info("Returning to main menu after pressing back button in highscore scene");
                     game.setGameState(GameState.MAIN_MENU);
                 }
             }

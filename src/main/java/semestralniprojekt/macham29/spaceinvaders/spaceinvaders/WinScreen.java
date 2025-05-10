@@ -44,6 +44,7 @@ public class WinScreen {
 
             if(clickX >= 196 && clickX <= 537 && clickY >= 402 && clickY <= 458){
                 game.fromWinMenu();
+                logger.info("Opening highscore table from Victory screen");
                 game.setGameState(GameState.HIGHSCORE_TABLE);
             }
 

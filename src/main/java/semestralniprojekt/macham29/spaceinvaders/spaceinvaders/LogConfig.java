@@ -8,6 +8,10 @@ public class LogConfig {
     public static void configureLogging(boolean enableLogging) {
         Logger rootLogger = Logger.getLogger("");
 
+        for (var handler : rootLogger.getHandlers()) {
+            rootLogger.removeHandler(handler);
+        }
+        
         ConsoleHandler handler = new ConsoleHandler();
 
         if (enableLogging) {

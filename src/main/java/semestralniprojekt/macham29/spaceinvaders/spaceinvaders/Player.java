@@ -15,24 +15,17 @@ public class Player extends Entity {
 
     public void moveLeft() {
         if (x-speed > 0) {
-            x-=speed;
-            logger.finer("Moving left to " + x);
-        } else {
-            logger.fine("Player is trying to move out of bounds "+x);
+            x -= speed;
         }
     }
 
     public void moveRight() {
         if (x + speed < ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth()) {
             x+=speed;
-            logger.finer("Moving right to " + x);
-        } else {
-            logger.fine("Player is trying to move out of bounds "+x);
         }
     }
 
     public Projectile shoot(){
-        logger.finer("Player shot a shot at " + x + " " + y);
         double projectileSpeed = 8;
         return new Projectile(x + ImageId.PLAYER.getWidth()/2, y, projectileSpeed);
     }

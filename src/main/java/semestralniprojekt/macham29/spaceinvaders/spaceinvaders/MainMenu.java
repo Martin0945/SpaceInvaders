@@ -7,15 +7,20 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+import java.util.logging.Logger;
+
 import static javafx.application.Platform.exit;
 
 
 public class MainMenu {
     private final Scene mainMenuScene;
     private final Stage stage;
+    private static final Logger logger = Logger.getLogger(MainMenu.class.getName());
+
 
     public MainMenu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;
+
 
         Canvas canvas = new Canvas(ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
         GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -32,9 +37,11 @@ public class MainMenu {
                 stage.setScene(gameScene);
             }
             if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
+                logger.info("Opening highscore table from main menu");
                 game.setGameState(GameState.HIGHSCORE_TABLE);
             }
             if(clickX >= 342 && clickX <= 450 && clickY >= 491 && clickY <= 545){
+                logger.info("Exiting game after pressing exit in main menu");
                 exit();
             }
         });

@@ -5,6 +5,17 @@ import java.util.List;
 import java.util.Random;
 import java.util.logging.Logger;
 
+/*
+        TODO:
+            *loggers
+            *save/load game
+            *movement
+            *separate into packs
+            *javadoc
+            *move json
+            *menu buttons
+ */
+
 public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
 
@@ -91,6 +102,7 @@ public class Game {
     }
 
     public void start() {
+        logger.info("Starting game");
         setLevels();
         player = new Player(ImageId.BACKGROUND.getWidth()/2 - ImageId.PLAYER.getWidth()/2,550, playerSpeed);
         inventory = new Inventory();
@@ -106,7 +118,6 @@ public class Game {
 
         score = 0;
         spawnEnemies();
-
     }
 
     public void update() {
@@ -281,9 +292,6 @@ public class Game {
                     if(e.getHealth() <= 0){
                         eneToRemove.add(e);
                     }
-
-                    logger.fine("Removed " + projToRemove.size() + " playerProjectiles and "
-                            + eneToRemove.size() + " enemies");
                     break;
                 }
             }
@@ -293,7 +301,6 @@ public class Game {
         calculateScore(eneToRemove);
         dropPowerups(eneToRemove);
 
-        if(!eneToRemove.isEmpty()) logger.fine("Removed " + eneToRemove.size() + " enemies");
         enemies.removeAll(eneToRemove);
     }
 
@@ -324,14 +331,12 @@ public class Game {
         for(Projectile p : enemyProjectiles){
             if (p.getBoundingBox().intersects(player.getBoundingBox())){
                 projToRemove.add(p);
-                logger.fine("Removed " + projToRemove.size() + " enemyProjectiles and players health");
                 break;
             }
         }
         for(Projectile p : strongEnemyProjectiles){
             if (p.getBoundingBox().intersects(player.getBoundingBox())){
                 projToRemove.add(p);
-                logger.fine("Removed " + projToRemove.size() + " enemyProjectiles and players health");
                 break;
             }
         }
@@ -339,7 +344,6 @@ public class Game {
         for(Powerup p : extraLives){
             if(p.getBoundingBox().intersects(player.getBoundingBox())){
                 heartToRemove.add(p);
-                logger.fine("Removed " + heartToRemove.size() + " extra lives");
                 break;
             }
         }
@@ -347,29 +351,28 @@ public class Game {
         for (Powerup p : scoreMultipliers){
             if(p.getBoundingBox().intersects(player.getBoundingBox())){
                 multToRemove.add(p);
+                logger.info("Added double score into inventory");
                 inventory.addMult(p);
-                logger.fine("Removed " + multToRemove.size() + " score multipliers");
             }
         }
 
         for (Powerup p : bombPowerups){
             if(p.getBoundingBox().intersects(player.getBoundingBox())){
                 bombToRemove.add(p);
+                logger.info("Added bomb into inventory");
                 inventory.addBomb(p);
-                logger.fine("Removed " + bombToRemove.size() + " bombs");
             }
         }
 
         if(!projToRemove.isEmpty()){
             player.takeDamage(enemyProjectileDMG);
+            logger.info("Player got hit");
         }
 
         if(!heartToRemove.isEmpty()){
             player.addLife();
-            logger.fine("Added 1 life");
+            logger.info("Added 1 life");
         }
-
-
 
         extraLives.removeAll(heartToRemove);
         scoreMultipliers.removeAll(multToRemove);
@@ -450,7 +453,6 @@ public class Game {
                             }
                         }
                     }
-
                     toRemove.add(bomb);
                     break;
                 }
