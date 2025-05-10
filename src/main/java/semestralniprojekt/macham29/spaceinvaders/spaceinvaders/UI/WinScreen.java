@@ -61,7 +61,7 @@ public class WinScreen {
         winScreen = new Scene(root,800,600);
     }
 
-    public void drawScore(GraphicsContext gc){
+    private void drawScore(GraphicsContext gc){
         gc.setFont(new Font("Arial", 40));
         gc.setFill(Color.LIGHTYELLOW);
         gc.fillText(String.valueOf(game.getScore()), 440, 309);

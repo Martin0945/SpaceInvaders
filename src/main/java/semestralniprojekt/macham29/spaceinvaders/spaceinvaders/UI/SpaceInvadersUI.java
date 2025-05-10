@@ -51,9 +51,6 @@ public class SpaceInvadersUI extends Application {
 
     private final Direction direction = new Direction();
 
-
-
-
     @Override
     public void start(Stage stage) {
         Canvas canvas = new Canvas(bgrWidth, bgrHeight);
@@ -63,7 +60,6 @@ public class SpaceInvadersUI extends Application {
         Scene scene = new Scene(root);
 
         loadImages();
-
 
         MainMenu mainMenu = new MainMenu(game, scene, stage);
         game.setGameState(GameState.MAIN_MENU);
@@ -109,7 +105,6 @@ public class SpaceInvadersUI extends Application {
                 }
             }
         };
-
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
 
@@ -158,6 +153,7 @@ public class SpaceInvadersUI extends Application {
         stage.show();
     }
 
+
     private void drawImages(GraphicsContext gc, Image bgrImage, Image playerImage, Image heartImage) {
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
@@ -189,7 +185,7 @@ public class SpaceInvadersUI extends Application {
         drawInventory(gc);
     }
 
-    public void loadImages(){
+    private void loadImages(){
         bgrImage = new Image(getClass().getResourceAsStream("/"+ImageId.BACKGROUND.getFileName()));
         playerImage = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYER.getFileName()));
         heartImage = new Image(getClass().getResourceAsStream("/"+ImageId.HEART.getFileName()));
@@ -204,16 +200,15 @@ public class SpaceInvadersUI extends Application {
         enemyImages.put(EnemyType.TANK, tankImg);
     }
 
-    public void drawPlayerProjectiles(GraphicsContext gc){
+    private void drawPlayerProjectiles(GraphicsContext gc){
         for(Projectile p : game.getPlayerProjectiles()){
-            p.update();
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 
         }
     }
 
-    public void drawEnemies(GraphicsContext gc){
+    private void drawEnemies(GraphicsContext gc){
         for(Enemy e : game.getEnemies()){
             Image enemyImage = enemyImages.get(e.getType());
             gc.drawImage(enemyImage, e.getX(), e.getY(), e.getImageId().getWidth(), e.getImageId().getHeight());
@@ -221,27 +216,23 @@ public class SpaceInvadersUI extends Application {
         }
     }
 
-    public void drawEnemyProjectiles(GraphicsContext gc){
+    private void drawEnemyProjectiles(GraphicsContext gc){
         for(Projectile p : game.getEnemyProjectiles()){
-            p.updateEnemy();
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 
         }
         for(Projectile p : game.getStrongEnemyProjectiles()){
-            if(p instanceof LeftShot){
-                ((LeftShot) p).shootLeft();
-            }else if(p instanceof RightShot){
-                ((RightShot) p).shootRight();
-            }else{
-                p.updateEnemy();
-            }
             gc.setFill(Color.WHITE);
             gc.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
         }
     }
 
-    public void drawScore(GraphicsContext gc){
+    /*
+        Draws score in top left corner of the screen while playing
+        When player activates multiplier shows golden border to indicate it's activated
+     */
+    private void drawScore(GraphicsContext gc){
         gc.setFont(new Font("Arial", 30));
         gc.setFill(Color.WHITE);
         gc.fillText(String.valueOf(game.getScore()), 35, 120);
@@ -253,7 +244,10 @@ public class SpaceInvadersUI extends Application {
         }
     }
 
-    public void drawLevelPause(GraphicsContext gc){
+    /*
+        In the middle draws "Level _" based on the level that's starting
+     */
+    private void drawLevelPause(GraphicsContext gc){
         gc.clearRect(0, 0, bgrWidth, bgrHeight);
         gc.drawImage(bgrImage, 0, 0, bgrWidth, bgrHeight);
 
@@ -262,25 +256,29 @@ public class SpaceInvadersUI extends Application {
         gc.fillText("LEVEL " + (game.getCurrLevel() + 1), bgrWidth/2-225, bgrHeight/2);
     }
 
-    public void drawExtraLives(GraphicsContext gc){
+
+    private void drawExtraLives(GraphicsContext gc){
         for(Powerup l : game.getExtraLives()){
             gc.drawImage(heartImage, l.getX(), l.getY(), ImageId.HEART.getWidth(), ImageId.HEART.getHeight());
         }
     }
 
-    public void drawScoreMult(GraphicsContext gc){
+    private void drawScoreMult(GraphicsContext gc){
         for(Powerup p : game.getScoreMultipliers()){
             gc.drawImage(scoreMultImage, p.getX(), p.getY(), ImageId.TIMESTWO.getWidth(), ImageId.TIMESTWO.getHeight() );
         }
     }
 
-    public void drawBombPowerups(GraphicsContext gc){
+    /*
+        Draws bombs that can drop from enemies and player can pick-up
+     */
+    private void drawBombPowerups(GraphicsContext gc){
         for(Powerup p : game.getBombPowerups()){
             gc.drawImage(bombImage, p.getX(), p.getY(), ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight() );
         }
     }
 
-    public void drawInventory(GraphicsContext gc){
+    private void drawInventory(GraphicsContext gc){
         gc.drawImage(scoreMultImage, 750, -5, ImageId.TIMESTWO.getWidth(), ImageId.TIMESTWO.getHeight());
         gc.drawImage(bombImage, 760, 30, ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight());
 
@@ -293,7 +291,10 @@ public class SpaceInvadersUI extends Application {
         gc.fillText((game.getInventory().getBombs().size()) + "x", 730, 60);
     }
 
-    public void drawBombProjectiles(GraphicsContext gc){
+    /*
+        Draws bombs that player had shot
+     */
+    private void drawBombProjectiles(GraphicsContext gc){
         for(Powerup p : game.getBombProjectiles()){
             gc.drawImage(bombImage, p.getX(), p.getY(), ImageId.BOMB.getWidth(), ImageId.BOMB.getHeight() );
         }

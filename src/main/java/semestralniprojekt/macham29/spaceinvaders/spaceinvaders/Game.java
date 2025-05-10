@@ -4,10 +4,7 @@ import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.ConfigLoa
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.GameConfig;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.HighscoreManager;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.LevelConfig;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.BasicEnemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.Enemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.StrongEnemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.TankEnemy;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.*;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.EnemyType;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameState;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
@@ -111,6 +108,9 @@ public class Game {
         this.bombDamage = config.getBombDamage();
     }
 
+    /*
+        Set-ups new game, resets everything
+     */
     public void start() {
         logger.info("Starting game");
         setLevels();
@@ -136,14 +136,29 @@ public class Game {
         }
 
         moveEnemies();
-
         checkEnemyHealth();
-
         checkEnemyCollisions();
         enemiesShoot();
+
         checkPlayerCollisions();
         if(!bombProjectiles.isEmpty()){
             updateBombProjectiles();
+        }
+
+        for(Projectile p : playerProjectiles){
+            p.update();
+        }
+        for(Projectile p : enemyProjectiles){
+            p.updateEnemy();
+        }
+        for(Projectile p : strongEnemyProjectiles) {
+            if (p instanceof LeftShot) {
+                ((LeftShot) p).shootLeft();
+            } else if (p instanceof RightShot) {
+                ((RightShot) p).shootRight();
+            } else {
+                p.updateEnemy();
+            }
         }
 
         for(Powerup p : extraLives){
@@ -409,6 +424,9 @@ public class Game {
         }
     }
 
+    /*
+        Activates double points and starts a timer
+     */
     public void activateScoreMultiplier(){
         scoreMultiplierActive = true;
         multiplierActivatedAt = System.currentTimeMillis();
@@ -481,6 +499,9 @@ public class Game {
         currLevel = 0;
     }
 
+    /*
+        Is used to determine from where the highscore table was open
+     */
     public void fromWinMenu() {
         fromWinMenu = !fromWinMenu;
     }

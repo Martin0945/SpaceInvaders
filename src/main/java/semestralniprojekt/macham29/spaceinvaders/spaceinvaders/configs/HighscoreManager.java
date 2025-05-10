@@ -29,7 +29,7 @@ public class HighscoreManager {
         return scores;
     }
 
-    public void saveHighScores(List<Double> scores) {
+    private void saveHighScores(List<Double> scores) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(highscoreFile))) {
             for (double score : scores) {
                 writer.write(score + "\n");
