@@ -23,7 +23,7 @@
   ],
 
   "enemyMoveSpeed": 1,
-  "playerSpeed": 20,
+  "playerSpeed": 5,
   "powerupSpeed": 2,
   "bombShotSpeed": 2,
 

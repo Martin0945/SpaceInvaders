@@ -1,5 +1,6 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
+import javafx.scene.input.KeyCode;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.ConfigLoader;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.GameConfig;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.HighscoreManager;
@@ -19,7 +20,6 @@ import java.util.logging.Logger;
         TODO:
             *save/load game
             *movement
-            *javadoc
             *menu buttons
  */
 
@@ -64,6 +64,7 @@ public class Game {
     private final double playerSpeed;
     private final int playerProjectileDMG;
     private final int bombDamage;
+    private long lastShotTime = 0;
 
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -130,7 +131,7 @@ public class Game {
         spawnEnemies();
     }
 
-    public void update() {
+    public void update(Direction direction) {
         if (scoreMultiplierActive && System.currentTimeMillis() - multiplierActivatedAt > multiplierDuration) {
             scoreMultiplierActive = false;
         }
@@ -139,6 +140,8 @@ public class Game {
         checkEnemyHealth();
         checkEnemyCollisions();
         enemiesShoot();
+
+        updateMove(direction.getX(), direction.getShoot());
 
         checkPlayerCollisions();
         if(!bombProjectiles.isEmpty()){
@@ -186,6 +189,27 @@ public class Game {
         if(isLost()){
             setGameState(GameState.LOST);
             logger.info("Game lost");
+        }
+    }
+
+    private void updateMove(int x, int shoot){
+        playerMove(x);
+        playerShoot(shoot);
+    }
+
+    private void playerMove(int x){
+        if(x < 0){
+            player.moveLeft();
+        }else if(x > 0){
+            player.moveRight();
+        }
+    }
+
+    private void playerShoot(int shoot) {
+        long currentTime = System.currentTimeMillis();
+        if (shoot > 0 && currentTime - lastShotTime >= 500) {
+            getPlayerProjectiles().add(player.shoot());
+            lastShotTime = currentTime;
         }
     }
 

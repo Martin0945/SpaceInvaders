@@ -73,7 +73,7 @@ public class SpaceInvadersUI extends Application {
             public void handle(long now) {
                 if(game.getGameState() == GameState.PLAYING) {
                     drawImages(gc, bgrImage, playerImage, heartImage);
-                    game.update();
+                    game.update(direction);
 
                 }else if (game.getGameState() == GameState.PAUSED) {
                     gc.setStroke(Color.RED);
@@ -107,28 +107,20 @@ public class SpaceInvadersUI extends Application {
         };
 
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event ->{
-
             if(game.getGameState() != GameState.PLAYING){
                 return;
             }
             switch (event.getCode()) {
                 case A -> direction.setX(-1);
                 case D -> direction.setX(1);
+                case SPACE -> direction.setShoot(1);
             }
-                if(event.getCode() == KeyCode.A){
-                game.getPlayer().moveLeft();
-            }
-            if(event.getCode() == KeyCode.D){
-                game.getPlayer().moveRight();
-            }
-            if(event.getCode() == KeyCode.SPACE){
-                logger.finer("Player shoots");
-                game.getPlayerProjectiles().add(game.getPlayer().shoot());
-            }
+
             if(event.getCode() == KeyCode.ESCAPE){
                 logger.info("Paused game");
                 game.setGameState(GameState.MENU);
             }
+
             if(event.getCode() == KeyCode.DIGIT1){
                 if(!game.getInventory().getMultipliers().isEmpty()){
                     logger.info("Activating score multiplier");
@@ -145,6 +137,14 @@ public class SpaceInvadersUI extends Application {
                 }
             }
         });
+
+        scene.addEventHandler(KeyEvent.KEY_RELEASED, e -> {
+            switch (e.getCode()) {
+                case A, D -> direction.setX(0);
+                case SPACE -> direction.setShoot(0);
+            }
+        });
+
 
         stage.setTitle("Space Invaders");
         stage.setResizable(false);
@@ -301,7 +301,7 @@ public class SpaceInvadersUI extends Application {
     }
 
     public static void main(String[] args) {
-        boolean enableLogs = true;
+        boolean enableLogs = false;
 
         LogConfig.configureLogging(enableLogs);
 
