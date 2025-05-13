@@ -19,7 +19,6 @@ import java.util.logging.Logger;
 /*
         TODO:
             *save/load game
-            *movement
             *menu buttons
  */
 
@@ -65,6 +64,7 @@ public class Game {
     private final int playerProjectileDMG;
     private final int bombDamage;
     private long lastShotTime = 0;
+    private final long playerShotCD = 250;
 
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -207,7 +207,7 @@ public class Game {
 
     private void playerShoot(int shoot) {
         long currentTime = System.currentTimeMillis();
-        if (shoot > 0 && currentTime - lastShotTime >= 500) {
+        if (shoot > 0 && currentTime - lastShotTime >= playerShotCD) {
             getPlayerProjectiles().add(player.shoot());
             lastShotTime = currentTime;
         }

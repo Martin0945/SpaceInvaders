@@ -3,7 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.UI;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Game;
@@ -19,36 +21,65 @@ public class Menu {
     private final Scene menuScene;
     private final Stage stage;
 
+    private final int RESET_BUTTON_X = 260;
+    private final int RESET_BUTTON_Y = 325;
+    private final int RESUME_BUTTON_X = 290;
+    private final int RESUME_BUTTON_Y = 405;
+    private final int EXIT_BUTTON_X = 335;
+    private final int EXIT_BUTTON_Y = 480;
+
     public Menu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;
 
         Canvas canvas = new Canvas(ImageId.MENU.getWidth(), ImageId.MENU.getHeight());
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-        Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.MENU.getFileName()));
+        Image menuImg = new Image(getClass().getResourceAsStream("/"+ImageId.MENU.getFileName()));
+        Image resetImg = new Image(getClass().getResourceAsStream("/"+ImageId.RESET.getFileName()));
+        Image resumeImg = new Image(getClass().getResourceAsStream("/"+ImageId.RESUME.getFileName()));
+        Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXIT.getFileName()));
 
-        gc.drawImage(mainMenuImg, 0, 0, ImageId.MENU.getWidth(), ImageId.MENU.getHeight());
 
-        canvas.setOnMouseClicked(e -> {
-            double clickX = e.getX();
-            double clickY = e.getY();
-            if(clickX >= 274 && clickX <= 525 && clickY >= 337 && clickY <= 396){
-                game.start();
-                stage.setScene(gameScene);
-            }
-            if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
-                logger.info("Resuming game");
-                game.setGameState(GameState.PLAYING);
-                stage.setScene(gameScene);
-            }
+        gc.drawImage(menuImg, 0, 0, ImageId.MENU.getWidth(), ImageId.MENU.getHeight());
 
-            if(clickX >= 347 && clickX <= 455 && clickY >= 490 && clickY <= 545){
-                logger.info("Exiting game after pressing exit in menu");
-                exit();
-            }
+        ImageView resetButtonImg = new ImageView(resetImg);
+        Button resetB = new Button("",resetButtonImg);
+        resetB.setLayoutX(RESET_BUTTON_X);
+        resetB.setLayoutY(RESET_BUTTON_Y);
+        resetB.setPrefSize(ImageId.RESET.getWidth(),ImageId.RESET.getHeight());
+        resetB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        ImageView resumeButtonImg = new ImageView(resumeImg);
+        Button resumeB = new Button("",resumeButtonImg);
+        resumeB.setLayoutX(RESUME_BUTTON_X);
+        resumeB.setLayoutY(RESUME_BUTTON_Y);
+        resumeB.setPrefSize(ImageId.RESUME.getWidth(),ImageId.RESUME.getHeight());
+        resumeB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        ImageView exitButtonImg = new ImageView(exitImg);
+        Button exitB = new Button("",exitButtonImg);
+        exitB.setLayoutX(EXIT_BUTTON_X);
+        exitB.setLayoutY(EXIT_BUTTON_Y);
+        exitB.setPrefSize(ImageId.EXIT.getWidth(),ImageId.EXIT.getHeight());
+        exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        resetB.setOnAction(e -> {
+            game.start();
+            stage.setScene(gameScene);
         });
 
-        Pane root = new Pane(canvas);
+        resumeB.setOnAction(e -> {
+            logger.info("Resuming game");
+            game.setGameState(GameState.PLAYING);
+            stage.setScene(gameScene);
+        });
+
+        exitB.setOnAction(e -> {
+            logger.info("Exiting game after pressing exit in menu");
+            exit();
+        });
+
+        Pane root = new Pane(canvas, resetB, resumeB, exitB);
         menuScene = new Scene(root,800,600);
     }
 

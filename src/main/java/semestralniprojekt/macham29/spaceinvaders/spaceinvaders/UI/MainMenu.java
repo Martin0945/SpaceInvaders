@@ -3,7 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.UI;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Game;
@@ -20,6 +22,12 @@ public class MainMenu {
     private final Stage stage;
     private static final Logger logger = Logger.getLogger(MainMenu.class.getName());
 
+    private final int START_GAME_BUTTON_X = 260;
+    private final int START_GAME_BUTTON_Y = 327;
+    private final int HIGHSCORE_BUTTON_X = 292;
+    private final int HIGHSCORE_BUTTON_Y = 410;
+    private final int EXIT_BUTTON_X = 333;
+    private final int EXIT_BUTTON_Y = 481;
 
     public MainMenu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;
@@ -29,27 +37,48 @@ public class MainMenu {
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.MAINMENU.getFileName()));
+        Image startGameImg = new Image(getClass().getResourceAsStream("/"+ImageId.STARTGAME.getFileName()));
+        Image highscoreImg = new Image(getClass().getResourceAsStream("/"+ImageId.HIGHSCOREBUTTON.getFileName()));
+        Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXIT.getFileName()));
+
+
+        ImageView startGameButtonImg = new ImageView(startGameImg);
+        Button startGameB = new Button("",startGameButtonImg);
+        startGameB.setLayoutX(START_GAME_BUTTON_X);
+        startGameB.setLayoutY(START_GAME_BUTTON_Y);
+        startGameB.setPrefSize(ImageId.STARTGAME.getWidth(),ImageId.STARTGAME.getHeight());
+        startGameB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        ImageView highscoreButtonImg = new ImageView(highscoreImg);
+        Button highscoreB = new Button("",highscoreButtonImg);
+        highscoreB.setLayoutX(HIGHSCORE_BUTTON_X);
+        highscoreB.setLayoutY(HIGHSCORE_BUTTON_Y);
+        highscoreB.setPrefSize(ImageId.HIGHSCOREBUTTON.getWidth(),ImageId.HIGHSCOREBUTTON.getHeight());
+        highscoreB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
+        ImageView exitButtonImg = new ImageView(exitImg);
+        Button exitB = new Button("",exitButtonImg);
+        exitB.setLayoutX(EXIT_BUTTON_X);
+        exitB.setLayoutY(EXIT_BUTTON_Y);
+        exitB.setPrefSize(ImageId.EXIT.getWidth(),ImageId.EXIT.getHeight());
+        exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
 
-        canvas.setOnMouseClicked(e -> {
-            double clickX = e.getX();
-            double clickY = e.getY();
-            if(clickX >= 274 && clickX <= 525 && clickY >= 337 && clickY <= 396){
-                game.start();
-                stage.setScene(gameScene);
-            }
-            if(clickX >= 304 && clickX <= 495 && clickY >= 419 && clickY <= 472){
-                logger.info("Opening highscore table from main menu");
-                game.setGameState(GameState.HIGHSCORE_TABLE);
-            }
-            if(clickX >= 342 && clickX <= 450 && clickY >= 491 && clickY <= 545){
-                logger.info("Exiting game after pressing exit in main menu");
-                exit();
-            }
+        startGameB.setOnAction(e -> {
+            game.start();
+            stage.setScene(gameScene);
+        });
+        highscoreB.setOnAction(e -> {
+            logger.info("Opening highscore table from main menu");
+            game.setGameState(GameState.HIGHSCORE_TABLE);
+        });
+        exitB.setOnAction(e -> {
+            logger.info("Exiting game after pressing exit in main menu");
+            exit();
         });
 
-        Pane root = new Pane(canvas);
+        Pane root = new Pane(canvas, startGameB, highscoreB, exitB);
         mainMenuScene = new Scene(root,800,600);
     }
 

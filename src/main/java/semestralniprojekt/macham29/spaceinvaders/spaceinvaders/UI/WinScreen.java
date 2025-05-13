@@ -3,7 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.UI;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -27,37 +29,62 @@ public class WinScreen {
     private final Canvas canvas = new Canvas(ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
     private final GraphicsContext gc = canvas.getGraphicsContext2D();
 
+    private final int PLAY_AGAIN_BUTTON_X = 222;
+    private final int PLAY_AGAIN_BUTTON_Y = 320;
+    private final int SHOW_HIGHSCORE_BUTTON_X = 222;
+    private final int SHOW_HIGHSCORE_BUTTON_Y = 394;
+    private final int EXIT_BUTTON_X = 325;
+    private final int EXIT_BUTTON_Y = 474;
 
     public WinScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.stage = stage;
 
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
+        Image playAgainImg = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYAGAIN.getFileName()));
+        Image showHSImg = new Image(getClass().getResourceAsStream("/"+ImageId.SHOWHIGHSCORE.getFileName()));
+        Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXITWIN.getFileName()));
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
 
-        Pane root = new Pane(canvas);
+        ImageView playAgainBImg = new ImageView(playAgainImg);
+        Button playAgainB = new Button("",playAgainBImg);
+        playAgainB.setLayoutX(PLAY_AGAIN_BUTTON_X);
+        playAgainB.setLayoutY(PLAY_AGAIN_BUTTON_Y);
+        playAgainB.setPrefSize(ImageId.PLAYAGAIN.getWidth(),ImageId.PLAYAGAIN.getHeight());
+        playAgainB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-        canvas.setOnMouseClicked(e -> {
-            double clickX = e.getX();
-            double clickY = e.getY();
-            if(clickX >= 196 && clickX <= 537 && clickY >= 328 && clickY <= 385){
-                game.start();
-                stage.setScene(gameScene);
-            }
+        ImageView showHSImgB = new ImageView(showHSImg);
+        Button showHSB = new Button("",showHSImgB);
+        showHSB.setLayoutX(SHOW_HIGHSCORE_BUTTON_X);
+        showHSB.setLayoutY(SHOW_HIGHSCORE_BUTTON_Y);
+        showHSB.setPrefSize(ImageId.HIGHSCOREBUTTON.getWidth(),ImageId.HIGHSCOREBUTTON.getHeight());
+        showHSB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-            if(clickX >= 196 && clickX <= 537 && clickY >= 402 && clickY <= 458){
-                game.fromWinMenu();
-                logger.info("Opening highscore table from Victory screen");
-                game.setGameState(GameState.HIGHSCORE_TABLE);
-            }
+        ImageView exitButtonImg = new ImageView(exitImg);
+        Button exitB = new Button("",exitButtonImg);
+        exitB.setLayoutX(EXIT_BUTTON_X);
+        exitB.setLayoutY(EXIT_BUTTON_Y);
+        exitB.setPrefSize(ImageId.EXITWIN.getWidth(),ImageId.EXITWIN.getHeight());
+        exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-            if(clickX >= 334 && clickX <= 438 && clickY >= 480 && clickY <= 532){
-                logger.info("Exiting game after pressing exit in Victory screen");
-                exit();
-            }
+        playAgainB.setOnAction(e -> {
+            game.start();
+            stage.setScene(gameScene);
         });
 
+        showHSB.setOnAction(e -> {
+            game.fromWinMenu();
+            logger.info("Opening highscore table from Victory screen");
+            game.setGameState(GameState.HIGHSCORE_TABLE);
+        });
+
+        exitB.setOnAction(e -> {
+            logger.info("Exiting game after pressing exit in Victory screen");
+            exit();
+        });
+
+        Pane root = new Pane(canvas, playAgainB, showHSB, exitB);
         winScreen = new Scene(root,800,600);
     }
 

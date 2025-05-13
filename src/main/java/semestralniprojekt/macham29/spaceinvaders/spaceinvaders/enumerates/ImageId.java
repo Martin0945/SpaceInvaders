@@ -15,7 +15,18 @@ public enum ImageId {
     LOSESCREEN("LoseScreen.png",800,600),
     MAINMENU("mainmenu.png",800,600),
     MENU("menu.png",800,600),
-    HIGHSCORE("higscoreBGR.png",800,600);
+    HIGHSCORE("higscoreBGR.png",800,600),
+    STARTGAME("startgamebutton.png",258,68),
+    BACK("backbutton.png",113,62),
+    EXIT("exitbutton.png",11,62),
+    EXITLOSE("exitbuttonlose.png",335,98),
+    EXITWIN("exitbuttonwin.png",109,58),
+    HIGHSCOREBUTTON("highscorebutton.png",197,64),
+    PLAYAGAIN("playagainbutton.png",308,62),
+    RESET("resetgamebutton.png",258,70),
+    RESUME("resumebutton.png",200,65),
+    SHOWHIGHSCORE("showhigscorebutton.png",310,63),
+    TRYAGAIN("tryagainbutton.png",335,106);
 
     private final String fileName;
     private final double width;

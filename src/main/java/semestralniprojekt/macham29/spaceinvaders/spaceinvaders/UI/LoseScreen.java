@@ -3,7 +3,9 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.UI;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -27,31 +29,47 @@ public class LoseScreen {
     private final Canvas canvas = new Canvas(ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
     private final GraphicsContext gc = canvas.getGraphicsContext2D();
 
+    private final int EXIT_BUTTON_X = 225;
+    private final int EXIT_BUTTON_Y = 455;
+    private final int TRY_AGAIN_BUTTON_X = 225;
+    private final int TRY_AGAIN_BUTTON_Y = 335;
 
     public LoseScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.stage = stage;
 
         Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
+        Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXITLOSE.getFileName()));
+        Image tryAgainImg = new Image(getClass().getResourceAsStream("/"+ImageId.TRYAGAIN.getFileName()));
+
 
         gc.drawImage(mainMenuImg, 0, 0, ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
 
-        Pane root = new Pane(canvas);
+        ImageView exitButtonImg = new ImageView(exitImg);
+        Button exitB = new Button("",exitButtonImg);
+        exitB.setLayoutX(EXIT_BUTTON_X);
+        exitB.setLayoutY(EXIT_BUTTON_Y);
+        exitB.setPrefSize(ImageId.EXITLOSE.getWidth(),ImageId.EXITLOSE.getHeight());
+        exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-        canvas.setOnMouseClicked(e -> {
-            double clickX = e.getX();
-            double clickY = e.getY();
-            if(clickX >= 236 && clickX <= 562 && clickY >= 350 && clickY <= 441){
-                game.start();
-                stage.setScene(gameScene);
-            }
+        ImageView tryAgainButtonImg = new ImageView(tryAgainImg);
+        Button tryAgainB = new Button("",tryAgainButtonImg);
+        tryAgainB.setLayoutX(TRY_AGAIN_BUTTON_X);
+        tryAgainB.setLayoutY(TRY_AGAIN_BUTTON_Y);
+        tryAgainB.setPrefSize(ImageId.TRYAGAIN.getWidth(),ImageId.TRYAGAIN.getHeight());
+        tryAgainB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-            if(clickX >= 236 && clickX <= 562 && clickY >= 469 && clickY <= 554){
-                logger.info("Exiting game after pressing exit in Lose screen");
-                exit();
-            }
+        exitB.setOnAction(e -> {
+            logger.info("Exiting game after pressing exit in Lose screen");
+            exit();
         });
 
+        tryAgainB.setOnAction(e -> {
+            game.start();
+            stage.setScene(gameScene);
+        });
+
+        Pane root = new Pane(canvas, exitB, tryAgainB);
         loseScreen = new Scene(root,800,600);
     }
 

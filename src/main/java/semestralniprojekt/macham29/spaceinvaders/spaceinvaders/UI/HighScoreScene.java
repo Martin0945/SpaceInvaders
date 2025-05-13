@@ -3,8 +3,10 @@ package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.UI;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Game;
@@ -21,6 +23,12 @@ public class HighScoreScene {
     private final VBox scoreBox;
     private static final Logger logger = Logger.getLogger(HighScoreScene.class.getName());
 
+    private final int VBOX_X_POS = 310;
+    private final int VBOX_Y_POS = 50;
+
+    private final int BUTTON_X_POS = 338;
+    private final int BUTTON_Y_POS = 495;
+
     public HighScoreScene(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.stage = stage;
@@ -28,10 +36,13 @@ public class HighScoreScene {
         Canvas canvas = new Canvas(ImageId.HIGHSCORE.getWidth(), ImageId.HIGHSCORE.getHeight());
 
         Image backgroundImage = new Image(getClass().getResourceAsStream("/" + ImageId.HIGHSCORE.getFileName()));
+        Image backImg = new Image(getClass().getResourceAsStream("/" + ImageId.BACK.getFileName()));
+
         BackgroundImage bgrImg = new BackgroundImage(backgroundImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT);
         Background bg = new Background(bgrImg);
 
-        StackPane root = new StackPane();
+
+        Pane root = new Pane();
         root.setBackground(bg);
 
         Label title = new Label("High Scores");
@@ -42,23 +53,29 @@ public class HighScoreScene {
 
         VBox content = new VBox(10);
         content.setAlignment(Pos.CENTER);
+        content.setLayoutX(VBOX_X_POS);
+        content.setLayoutY(VBOX_Y_POS);
         content.getChildren().addAll(title, scoreBox);
         root.getChildren().add(content);
 
-        root.getChildren().add(canvas);
+        ImageView backButtonImg = new ImageView(backImg);
+        Button backButton = new Button("", backButtonImg);
+        backButton.setLayoutX(BUTTON_X_POS);
+        backButton.setLayoutY(BUTTON_Y_POS);
+        backButton.setPrefSize(ImageId.BACK.getWidth(),ImageId.BACK.getHeight());
+        backButton.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
-        canvas.setOnMouseClicked(e -> {
-            double clickX = e.getX();
-            double clickY = e.getY();
-            if (clickX >= 356 && clickX <= 464 && clickY >= 503 && clickY <= 557) {
-                if (game.isFromWinMenu()) {
-                    logger.info("Returning to win menu after pressing back button in highscore scene");
-                    game.fromWinMenu();
-                    game.setGameState(GameState.WON);
-                } else {
-                    logger.info("Returning to main menu after pressing back button in highscore scene");
-                    game.setGameState(GameState.MAIN_MENU);
-                }
+        root.getChildren().addAll(canvas, backButton);
+
+
+        backButton.setOnAction(e -> {
+            if (game.isFromWinMenu()) {
+                logger.info("Returning to win menu after pressing back button in highscore scene");
+                game.fromWinMenu();
+                game.setGameState(GameState.WON);
+            } else {
+                logger.info("Returning to main menu after pressing back button in highscore scene");
+                game.setGameState(GameState.MAIN_MENU);
             }
         });
 
