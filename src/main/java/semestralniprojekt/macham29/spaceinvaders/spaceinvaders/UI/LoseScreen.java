@@ -11,6 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.Game;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameState;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 
 import java.util.logging.Logger;
@@ -34,11 +35,13 @@ public class LoseScreen {
     private final int TRY_AGAIN_BUTTON_X = 225;
     private final int TRY_AGAIN_BUTTON_Y = 335;
 
+    Image mainMenuImg;
+
     public LoseScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.stage = stage;
 
-        Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
+        this.mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.LOSESCREEN.getFileName()));
         Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXITLOSE.getFileName()));
         Image tryAgainImg = new Image(getClass().getResourceAsStream("/"+ImageId.TRYAGAIN.getFileName()));
 
@@ -60,8 +63,8 @@ public class LoseScreen {
         tryAgainB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
         exitB.setOnAction(e -> {
-            logger.info("Exiting game after pressing exit in Lose screen");
-            exit();
+            logger.info("Returning to main menu from lose screen");
+            game.setGameState(GameState.MAIN_MENU);
         });
 
         tryAgainB.setOnAction(e -> {
@@ -74,6 +77,7 @@ public class LoseScreen {
     }
 
     private void drawScore(GraphicsContext gc){
+        gc.drawImage(mainMenuImg, 0, 0, ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
         gc.setFont(new Font("Arial", 40));
         gc.setFill(Color.LIGHTYELLOW);
         gc.fillText(String.valueOf(game.getScore()), 475, 309);

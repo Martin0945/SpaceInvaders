@@ -15,12 +15,11 @@ import javafx.scene.paint.Color;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.*;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.LogConfig;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.Enemy;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.LeftShot;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.RightShot;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.EnemyType;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameState;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.BombProjectile;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.Direction;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.Powerup;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.Projectile;
 
@@ -135,6 +134,14 @@ public class SpaceInvadersUI extends Application {
                     game.getBombProjectiles().add(bomb);
                     game.getInventory().useBomb();
                 }
+            }
+            if(event.getCode() == KeyCode.P){
+                game.saveGameData("data/savedGame.json");
+                logger.info("Game saved");
+            }
+            if(event.getCode() == KeyCode.R){
+                game.loadGameData("data/savedGame.json");
+                logger.info("Game loaded");
             }
         });
 
@@ -270,7 +277,7 @@ public class SpaceInvadersUI extends Application {
     }
 
     /*
-        Draws bombs that can drop from enemies and player can pick-up
+        Draws bombs that can drop from enemies and player can pick up
      */
     private void drawBombPowerups(GraphicsContext gc){
         for(Powerup p : game.getBombPowerups()){
@@ -301,7 +308,7 @@ public class SpaceInvadersUI extends Application {
     }
 
     public static void main(String[] args) {
-        boolean enableLogs = false;
+        boolean enableLogs = true;
 
         LogConfig.configureLogging(enableLogs);
 

@@ -1,4 +1,4 @@
-package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
+package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player;
 
 public class Direction {
     private int x = 0;

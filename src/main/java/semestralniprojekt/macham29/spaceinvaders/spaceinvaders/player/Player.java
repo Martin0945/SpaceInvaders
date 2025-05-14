@@ -22,6 +22,8 @@ public class Player extends Entity {
         }
     }
 
+
+
     public void moveRight() {
         if (x + speed < ImageId.BACKGROUND.getWidth() - ImageId.PLAYER.getWidth()) {
             x+=speed;

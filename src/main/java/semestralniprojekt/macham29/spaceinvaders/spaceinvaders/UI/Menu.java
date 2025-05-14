@@ -27,6 +27,8 @@ public class Menu {
     private final int RESUME_BUTTON_Y = 405;
     private final int EXIT_BUTTON_X = 335;
     private final int EXIT_BUTTON_Y = 480;
+    private final int SAVE_BUTTON_X = 670;
+    private final int SAVE_BUTTON_Y = 520;
 
     public Menu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;
@@ -38,6 +40,7 @@ public class Menu {
         Image resetImg = new Image(getClass().getResourceAsStream("/"+ImageId.RESET.getFileName()));
         Image resumeImg = new Image(getClass().getResourceAsStream("/"+ImageId.RESUME.getFileName()));
         Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXIT.getFileName()));
+        Image saveImg = new Image(getClass().getResourceAsStream("/"+ImageId.SAVE.getFileName()));
 
 
         gc.drawImage(menuImg, 0, 0, ImageId.MENU.getWidth(), ImageId.MENU.getHeight());
@@ -63,6 +66,13 @@ public class Menu {
         exitB.setPrefSize(ImageId.EXIT.getWidth(),ImageId.EXIT.getHeight());
         exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
+        ImageView saveButtonImg = new ImageView(saveImg);
+        Button saveB = new Button("",saveButtonImg);
+        saveB.setLayoutX(SAVE_BUTTON_X);
+        saveB.setLayoutY(SAVE_BUTTON_Y);
+        saveB.setPrefSize(ImageId.SAVE.getWidth(),ImageId.SAVE.getHeight());
+        saveB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
         resetB.setOnAction(e -> {
             game.start();
             stage.setScene(gameScene);
@@ -75,11 +85,16 @@ public class Menu {
         });
 
         exitB.setOnAction(e -> {
-            logger.info("Exiting game after pressing exit in menu");
-            exit();
+            logger.info("Returning to main menu from menu");
+            game.setGameState(GameState.MAIN_MENU);
         });
 
-        Pane root = new Pane(canvas, resetB, resumeB, exitB);
+        saveB.setOnAction(e -> {
+            logger.info("Saving game data");
+            game.saveGameData("data/savedGame.json");
+        });
+
+        Pane root = new Pane(canvas, resetB, resumeB, exitB, saveB);
         menuScene = new Scene(root,800,600);
     }
 

@@ -28,6 +28,8 @@ public class MainMenu {
     private final int HIGHSCORE_BUTTON_Y = 410;
     private final int EXIT_BUTTON_X = 333;
     private final int EXIT_BUTTON_Y = 481;
+    private final int LOAD_BUTTON_X = 670;
+    private final int LOAD_BUTTON_Y = 520;
 
     public MainMenu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;
@@ -40,7 +42,7 @@ public class MainMenu {
         Image startGameImg = new Image(getClass().getResourceAsStream("/"+ImageId.STARTGAME.getFileName()));
         Image highscoreImg = new Image(getClass().getResourceAsStream("/"+ImageId.HIGHSCOREBUTTON.getFileName()));
         Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXIT.getFileName()));
-
+        Image loadImg = new Image(getClass().getResourceAsStream("/"+ImageId.LOAD.getFileName()));
 
         ImageView startGameButtonImg = new ImageView(startGameImg);
         Button startGameB = new Button("",startGameButtonImg);
@@ -63,6 +65,13 @@ public class MainMenu {
         exitB.setPrefSize(ImageId.EXIT.getWidth(),ImageId.EXIT.getHeight());
         exitB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
 
+        ImageView loadButtonImg = new ImageView(loadImg);
+        Button loadB = new Button("",loadButtonImg);
+        loadB.setLayoutX(LOAD_BUTTON_X);
+        loadB.setLayoutY(LOAD_BUTTON_Y);
+        loadB.setPrefSize(ImageId.LOAD.getWidth(),ImageId.LOAD.getHeight());
+        loadB.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+
         gc.drawImage(mainMenuImg, 0, 0, ImageId.MAINMENU.getWidth(), ImageId.MAINMENU.getHeight());
 
         startGameB.setOnAction(e -> {
@@ -78,7 +87,14 @@ public class MainMenu {
             exit();
         });
 
-        Pane root = new Pane(canvas, startGameB, highscoreB, exitB);
+        loadB.setOnAction(e -> {
+            logger.info("Loading game data from main menu");
+            game.loadGameData("data/savedGame.json");
+            game.setGameState(GameState.PLAYING);
+            stage.setScene(gameScene);
+        });
+
+        Pane root = new Pane(canvas, startGameB, highscoreB, exitB, loadB);
         mainMenuScene = new Scene(root,800,600);
     }
 

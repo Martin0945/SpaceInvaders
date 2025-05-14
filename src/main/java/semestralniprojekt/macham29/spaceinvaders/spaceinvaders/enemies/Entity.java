@@ -28,6 +28,10 @@ public abstract class Entity {
         this.y = y;
     }
 
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
     public abstract BoundingBox getBoundingBox();
 
 }

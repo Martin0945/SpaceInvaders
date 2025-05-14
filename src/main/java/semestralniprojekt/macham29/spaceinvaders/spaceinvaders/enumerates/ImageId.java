@@ -26,7 +26,9 @@ public enum ImageId {
     RESET("resetgamebutton.png",258,70),
     RESUME("resumebutton.png",200,65),
     SHOWHIGHSCORE("showhigscorebutton.png",310,63),
-    TRYAGAIN("tryagainbutton.png",335,106);
+    TRYAGAIN("tryagainbutton.png",335,106),
+    SAVE("savebutton.png",111,62),
+    LOAD("loadbutton.png",111,62);
 
     private final String fileName;
     private final double width;

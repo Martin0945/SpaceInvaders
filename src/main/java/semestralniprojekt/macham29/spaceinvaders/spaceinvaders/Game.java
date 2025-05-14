@@ -1,26 +1,20 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders;
 
-import javafx.scene.input.KeyCode;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.ConfigLoader;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.GameConfig;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.HighscoreManager;
-import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.LevelConfig;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.configs.*;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.*;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.EnemyType;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameState;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player.*;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.logging.Logger;
 
-/*
-        TODO:
-            *save/load game
-            *menu buttons
- */
 
 public class Game {
     private static final Logger logger = Logger.getLogger(Game.class.getName());
@@ -80,6 +74,7 @@ public class Game {
     private final double dropChanceT;
 
     private boolean fromWinMenu = false;
+    private boolean loaded = false;
 
     public Game() {
         this.config = ConfigLoader.load("data/config.json");
@@ -126,10 +121,14 @@ public class Game {
         scoreMultipliers = new ArrayList<>();
         bombPowerups = new ArrayList<>();
         bombProjectiles = new ArrayList<>();
+        enemies = new ArrayList<>();
 
-        score = 0;
-        spawnEnemies();
+        if(!loaded) {
+            score = 0;
+            spawnEnemies();
+        }
     }
+
 
     public void update(Direction direction) {
         if (scoreMultiplierActive && System.currentTimeMillis() - multiplierActivatedAt > multiplierDuration) {
@@ -192,6 +191,96 @@ public class Game {
         }
     }
 
+    public void saveGameData(String filename) {
+        GameData gameData = new GameData();
+        ArrayList <Enemy> basicEnemies = new ArrayList<>();
+        ArrayList <Enemy> strongEnemies = new ArrayList<>();
+        ArrayList <Enemy> tankEnemies = new ArrayList<>();
+        ArrayList <Double> basicEnemiesX = new ArrayList<>();
+        ArrayList <Double> strongEnemiesX = new ArrayList<>();
+        ArrayList <Double> tankEnemiesX = new ArrayList<>();
+        ArrayList <Double> basicEnemiesY = new ArrayList<>();
+        ArrayList <Double> strongEnemiesY = new ArrayList<>();
+        ArrayList <Double> tankEnemiesY = new ArrayList<>();
+
+        for(Enemy e : enemies){
+            if (e instanceof BasicEnemy){
+                basicEnemies.add(e);
+                basicEnemiesX.add(e.getX());
+                basicEnemiesY.add(e.getY());
+            } else if(e instanceof StrongEnemy){
+                strongEnemies.add(e);
+                strongEnemiesX.add(e.getX());
+                strongEnemiesY.add(e.getY());
+            } else if (e instanceof  TankEnemy){
+                tankEnemies.add(e);
+                tankEnemiesX.add(e.getX());
+                tankEnemiesY.add(e.getY());
+            }
+        }
+
+        gameData.setScore(score);
+        gameData.setPlayerX(player.getX());
+        gameData.setPlayerY(player.getY());
+        gameData.setLives(player.getHealth());
+
+        gameData.setLevel(currLevel);
+        gameData.setNumMultipliers(inventory.getMultipliers().size());
+        gameData.setNumBombs(inventory.getBombs().size());
+
+        gameData.setNumBasicEnemies(basicEnemies.size());
+        gameData.setNumStrongEnemies(strongEnemies.size());
+        gameData.setNumTankEnemies(tankEnemies.size());
+
+        gameData.setBasicEnemyX(basicEnemiesX);
+        gameData.setBasicEnemyY(basicEnemiesY);
+        gameData.setStrongEnemyX(strongEnemiesX);
+        gameData.setStrongEnemyY(strongEnemiesY);
+        gameData.setTankEnemyX(tankEnemiesX);
+        gameData.setTankEnemyY(tankEnemiesY);
+
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            mapper.writeValue(new File(filename), gameData);
+        } catch (IOException e) {
+            logger.warning("Problem saving game: " + e.getMessage());
+        }
+    }
+
+    public void loadGameData(String filename) {
+        loaded = true;
+        start();
+        loaded = false;
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            GameData gameData = mapper.readValue(new File(filename), GameData.class);
+            score = gameData.getScore();
+            player.setX(gameData.getPlayerX());
+            player.setY(gameData.getPlayerY());
+            player.setHealth(gameData.getLives());
+            currLevel = gameData.getLevel();
+            for(int i = 0; i < gameData.getNumMultipliers(); i++){
+                inventory.addMult(new ScoreMultiplier(0,0));
+            }
+            for(int i = 0; i < gameData.getNumBombs(); i++){
+                inventory.addBomb(new BombProjectile(0,0));
+            }
+
+            for (int i = 0; i < gameData.getBasicEnemyX().size(); i++) {
+                enemies.add(new BasicEnemy(gameData.getBasicEnemyX().get(i), gameData.getBasicEnemyY().get(i), basicHealth, System.currentTimeMillis()));
+            }
+            for (int i = 0; i < gameData.getStrongEnemyX().size(); i++) {
+                enemies.add(new StrongEnemy(gameData.getStrongEnemyX().get(i), gameData.getStrongEnemyY().get(i), strongHealth, System.currentTimeMillis()));
+            }
+            for (int i = 0; i < gameData.getTankEnemyX().size(); i++) {
+                enemies.add(new TankEnemy(gameData.getTankEnemyX().get(i), gameData.getTankEnemyY().get(i), tankHealth, System.currentTimeMillis()));
+            }
+        } catch (IOException e) {
+            logger.warning("Problem loading game: " + e.getMessage());
+        }
+
+    }
+
     private void updateMove(int x, int shoot){
         playerMove(x);
         playerShoot(shoot);
@@ -242,8 +331,6 @@ public class Game {
     }
 
     private void spawnEnemies() {
-        enemies = new ArrayList<>();
-
         LevelConfig currLevelConfig = levels.get(currLevel);
         int basicCount = currLevelConfig.getBasicCount();
         int strongCount = currLevelConfig.getStrongCount();

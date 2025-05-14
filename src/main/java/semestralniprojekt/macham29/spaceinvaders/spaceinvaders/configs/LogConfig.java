@@ -15,8 +15,8 @@ public class LogConfig {
         ConsoleHandler handler = new ConsoleHandler();
 
         if (enableLogging) {
-            rootLogger.setLevel(Level.FINE);
-            handler.setLevel(Level.FINE);
+            rootLogger.setLevel(Level.INFO);
+            handler.setLevel(Level.INFO);
         } else {
             rootLogger.setLevel(Level.OFF);
             handler.setLevel(Level.OFF);

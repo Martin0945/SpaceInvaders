@@ -36,16 +36,18 @@ public class WinScreen {
     private final int EXIT_BUTTON_X = 325;
     private final int EXIT_BUTTON_Y = 474;
 
+    private final Image winScreenImg;
+
     public WinScreen(Game game, Scene gameScene, Stage stage) {
         this.game = game;
         this.stage = stage;
 
-        Image mainMenuImg = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
+        this.winScreenImg  = new Image(getClass().getResourceAsStream("/"+ImageId.WINSCREEN.getFileName()));
         Image playAgainImg = new Image(getClass().getResourceAsStream("/"+ImageId.PLAYAGAIN.getFileName()));
         Image showHSImg = new Image(getClass().getResourceAsStream("/"+ImageId.SHOWHIGHSCORE.getFileName()));
         Image exitImg = new Image(getClass().getResourceAsStream("/"+ImageId.EXITWIN.getFileName()));
 
-        gc.drawImage(mainMenuImg, 0, 0, ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
+        gc.drawImage(winScreenImg, 0, 0, ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
 
         ImageView playAgainBImg = new ImageView(playAgainImg);
         Button playAgainB = new Button("",playAgainBImg);
@@ -80,8 +82,8 @@ public class WinScreen {
         });
 
         exitB.setOnAction(e -> {
-            logger.info("Exiting game after pressing exit in Victory screen");
-            exit();
+            logger.info("Returning to main menu from Victory screen");
+            game.setGameState(GameState.MAIN_MENU);
         });
 
         Pane root = new Pane(canvas, playAgainB, showHSB, exitB);
@@ -89,6 +91,7 @@ public class WinScreen {
     }
 
     private void drawScore(GraphicsContext gc){
+        gc.drawImage(winScreenImg, 0, 0, ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
         gc.setFont(new Font("Arial", 40));
         gc.setFill(Color.LIGHTYELLOW);
         gc.fillText(String.valueOf(game.getScore()), 440, 309);
