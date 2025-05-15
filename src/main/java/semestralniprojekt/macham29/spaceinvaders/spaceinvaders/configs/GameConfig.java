@@ -68,7 +68,6 @@ public class GameConfig {
         return tankHealth;
     }
 
-
     public int getPlayerProjectileDMG() {
         return playerProjectileDMG;
     }

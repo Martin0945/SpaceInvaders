@@ -58,7 +58,6 @@ public class Game {
     private final int playerProjectileDMG;
     private final int bombDamage;
     private long lastShotTime = 0;
-    private final long playerShotCD = 250;
 
     private boolean movingRightB = false;
     private boolean movingRightS = true;
@@ -77,7 +76,7 @@ public class Game {
     private boolean loaded = false;
 
     public Game() {
-        this.config = ConfigLoader.load("data/config.json");
+        this.config = ConfigLoader.load();
 
         this.dropChanceB = config.dropChances.getBasic();
         this.dropChanceS = config.dropChances.getStrong();
@@ -266,13 +265,13 @@ public class Game {
                 inventory.addBomb(new BombProjectile(0,0));
             }
 
-            for (int i = 0; i < gameData.getBasicEnemyX().size(); i++) {
+            for (int i = 0; i < gameData.getNumBasicEnemies(); i++) {
                 enemies.add(new BasicEnemy(gameData.getBasicEnemyX().get(i), gameData.getBasicEnemyY().get(i), basicHealth, System.currentTimeMillis()));
             }
-            for (int i = 0; i < gameData.getStrongEnemyX().size(); i++) {
+            for (int i = 0; i < gameData.getNumStrongEnemies(); i++) {
                 enemies.add(new StrongEnemy(gameData.getStrongEnemyX().get(i), gameData.getStrongEnemyY().get(i), strongHealth, System.currentTimeMillis()));
             }
-            for (int i = 0; i < gameData.getTankEnemyX().size(); i++) {
+            for (int i = 0; i < gameData.getNumTankEnemies(); i++) {
                 enemies.add(new TankEnemy(gameData.getTankEnemyX().get(i), gameData.getTankEnemyY().get(i), tankHealth, System.currentTimeMillis()));
             }
         } catch (IOException e) {
@@ -296,6 +295,8 @@ public class Game {
 
     private void playerShoot(int shoot) {
         long currentTime = System.currentTimeMillis();
+        final long playerShotCD = 250;
+
         if (shoot > 0 && currentTime - lastShotTime >= playerShotCD) {
             getPlayerProjectiles().add(player.shoot());
             lastShotTime = currentTime;

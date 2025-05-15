@@ -23,11 +23,11 @@ public class HighScoreScene {
     private final VBox scoreBox;
     private static final Logger logger = Logger.getLogger(HighScoreScene.class.getName());
 
-    private final int VBOX_X_POS = 310;
-    private final int VBOX_Y_POS = 50;
+    private static final int VBOX_X_POS = 310;
+    private static final int VBOX_Y_POS = 50;
 
-    private final int BUTTON_X_POS = 338;
-    private final int BUTTON_Y_POS = 495;
+    private static final int BUTTON_X_POS = 338;
+    private static final int BUTTON_Y_POS = 495;
 
     public HighScoreScene(Game game, Scene gameScene, Stage stage) {
         this.game = game;

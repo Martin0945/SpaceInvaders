@@ -1,11 +1,9 @@
 package semestralniprojekt.macham29.spaceinvaders.spaceinvaders.player;
 
-import java.util.logging.Logger;
 import javafx.geometry.BoundingBox;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 
 public class Projectile {
-    private static final Logger logger = Logger.getLogger(Projectile.class.getName());
 
     public double x, y;
     public double speed;

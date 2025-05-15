@@ -17,9 +17,6 @@ import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageI
 import java.util.logging.Logger;
 
 
-import static javafx.application.Platform.exit;
-
-
 public class WinScreen {
     private static final Logger logger = Logger.getLogger(WinScreen.class.getName());
 
@@ -29,12 +26,12 @@ public class WinScreen {
     private final Canvas canvas = new Canvas(ImageId.WINSCREEN.getWidth(), ImageId.WINSCREEN.getHeight());
     private final GraphicsContext gc = canvas.getGraphicsContext2D();
 
-    private final int PLAY_AGAIN_BUTTON_X = 222;
-    private final int PLAY_AGAIN_BUTTON_Y = 320;
-    private final int SHOW_HIGHSCORE_BUTTON_X = 222;
-    private final int SHOW_HIGHSCORE_BUTTON_Y = 394;
-    private final int EXIT_BUTTON_X = 325;
-    private final int EXIT_BUTTON_Y = 474;
+    private static final int PLAY_AGAIN_BUTTON_X = 222;
+    private static final int PLAY_AGAIN_BUTTON_Y = 320;
+    private static final int SHOW_HIGHSCORE_BUTTON_X = 222;
+    private static final int SHOW_HIGHSCORE_BUTTON_Y = 394;
+    private static final int EXIT_BUTTON_X = 325;
+    private static final int EXIT_BUTTON_Y = 474;
 
     private final Image winScreenImg;
 

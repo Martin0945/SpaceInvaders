@@ -4,10 +4,8 @@ import javafx.geometry.BoundingBox;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enemies.Entity;
 
-import java.util.logging.Logger;
 
 public class Player extends Entity {
-    private static final Logger logger = Logger.getLogger(Player.class.getName());
 
     private final double speed;
 

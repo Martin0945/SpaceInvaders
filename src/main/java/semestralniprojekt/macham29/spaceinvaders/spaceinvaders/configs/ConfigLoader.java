@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class ConfigLoader {
-    public static GameConfig load(String fileName) {
+    public static GameConfig load() {
         ObjectMapper mapper = new ObjectMapper();
         try (InputStream is = new FileInputStream("data/config.json")) {
             return mapper.readValue(is, GameConfig.class);

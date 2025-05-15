@@ -26,16 +26,16 @@ public class LevelConfig {
         return tank;
     }
 
-    public void setBasic(int basicCount) {
-        this.basic = basicCount;
+    public void setBasic(int basic) {
+        this.basic = basic;
     }
 
-    public void setStrong(int strongCount) {
-        this.strong = strongCount;
+    public void setStrong(int strong) {
+        this.strong = strong;
     }
 
-    public void setTank(int tankCount) {
-        this.tank = tankCount;
+    public void setTank(int tank) {
+        this.tank = tank;
     }
 }
 

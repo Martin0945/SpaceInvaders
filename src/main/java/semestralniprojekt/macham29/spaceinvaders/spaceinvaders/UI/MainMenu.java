@@ -22,14 +22,14 @@ public class MainMenu {
     private final Stage stage;
     private static final Logger logger = Logger.getLogger(MainMenu.class.getName());
 
-    private final int START_GAME_BUTTON_X = 260;
-    private final int START_GAME_BUTTON_Y = 327;
-    private final int HIGHSCORE_BUTTON_X = 292;
-    private final int HIGHSCORE_BUTTON_Y = 410;
-    private final int EXIT_BUTTON_X = 333;
-    private final int EXIT_BUTTON_Y = 481;
-    private final int LOAD_BUTTON_X = 670;
-    private final int LOAD_BUTTON_Y = 520;
+    private static final int START_GAME_BUTTON_X = 260;
+    private static final int START_GAME_BUTTON_Y = 327;
+    private static final int HIGHSCORE_BUTTON_X = 292;
+    private static final int HIGHSCORE_BUTTON_Y = 410;
+    private static final int EXIT_BUTTON_X = 333;
+    private static final int EXIT_BUTTON_Y = 481;
+    private static final int LOAD_BUTTON_X = 670;
+    private static final int LOAD_BUTTON_Y = 520;
 
     public MainMenu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;

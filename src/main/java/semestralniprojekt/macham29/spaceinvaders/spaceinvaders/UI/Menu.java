@@ -13,7 +13,6 @@ import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.GameSt
 import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageId;
 
 import java.util.logging.Logger;
-import static javafx.application.Platform.exit;
 
 public class Menu {
     private static final Logger logger = Logger.getLogger(Menu.class.getName());
@@ -21,14 +20,14 @@ public class Menu {
     private final Scene menuScene;
     private final Stage stage;
 
-    private final int RESET_BUTTON_X = 260;
-    private final int RESET_BUTTON_Y = 325;
-    private final int RESUME_BUTTON_X = 290;
-    private final int RESUME_BUTTON_Y = 405;
-    private final int EXIT_BUTTON_X = 335;
-    private final int EXIT_BUTTON_Y = 480;
-    private final int SAVE_BUTTON_X = 670;
-    private final int SAVE_BUTTON_Y = 520;
+    private static final int RESET_BUTTON_X = 260;
+    private static final int RESET_BUTTON_Y = 325;
+    private static final int RESUME_BUTTON_X = 290;
+    private static final int RESUME_BUTTON_Y = 405;
+    private static final int EXIT_BUTTON_X = 335;
+    private static final int EXIT_BUTTON_Y = 480;
+    private static final int SAVE_BUTTON_X = 670;
+    private static final int SAVE_BUTTON_Y = 520;
 
     public Menu(Game game, Scene gameScene, Stage stage) {
         this.stage = stage;

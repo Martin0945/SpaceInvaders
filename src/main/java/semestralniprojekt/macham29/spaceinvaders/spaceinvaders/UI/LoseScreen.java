@@ -17,9 +17,6 @@ import semestralniprojekt.macham29.spaceinvaders.spaceinvaders.enumerates.ImageI
 import java.util.logging.Logger;
 
 
-import static javafx.application.Platform.exit;
-
-
 public class LoseScreen {
     private static final Logger logger = Logger.getLogger(LoseScreen.class.getName());
 
@@ -30,10 +27,10 @@ public class LoseScreen {
     private final Canvas canvas = new Canvas(ImageId.LOSESCREEN.getWidth(), ImageId.LOSESCREEN.getHeight());
     private final GraphicsContext gc = canvas.getGraphicsContext2D();
 
-    private final int EXIT_BUTTON_X = 225;
-    private final int EXIT_BUTTON_Y = 455;
-    private final int TRY_AGAIN_BUTTON_X = 225;
-    private final int TRY_AGAIN_BUTTON_Y = 335;
+    private static final int EXIT_BUTTON_X = 225;
+    private static final int EXIT_BUTTON_Y = 455;
+    private static final int TRY_AGAIN_BUTTON_X = 225;
+    private static final int TRY_AGAIN_BUTTON_Y = 335;
 
     Image mainMenuImg;
 
